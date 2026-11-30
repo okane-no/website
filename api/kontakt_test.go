@@ -64,6 +64,8 @@ func TestKontakt(t *testing.T) {
 	}{
 		{"valid enquiry is sent", valid, nil, redirectOK, 1},
 		{"missing work is rejected", func() url.Values { f := valid(); f.Del("arbeid"); return f }, nil, redirectInvalid, 0},
+		{"only work and email is enough", func() url.Values { return url.Values{"epost": {"kari@example.no"}, "arbeid": {"Timeføring"}} }, nil, redirectOK, 1},
+		{"missing email is rejected", func() url.Values { f := valid(); f.Del("epost"); return f }, nil, redirectInvalid, 0},
 		{"bad email is rejected", func() url.Values { f := valid(); f.Set("epost", "ikke-epost"); return f }, nil, redirectInvalid, 0},
 		{"display name in email is rejected", func() url.Values { f := valid(); f.Set("epost", "Kari <kari@example.no>"); return f }, nil, redirectInvalid, 0},
 		{"oversized answer is rejected", func() url.Values { f := valid(); f.Set("arbeid", strings.Repeat("a", 5001)); return f }, nil, redirectInvalid, 0},
@@ -117,6 +119,12 @@ func TestLimiterWindowSlides(t *testing.T) {
 	now = now.Add(61 * time.Second)
 	if !l.allow("a") {
 		t.Fatal("allowed again once the window has passed")
+	}
+}
+
+func TestSubjectFallsBackToEmail(t *testing.T) {
+	if got := (Enquiry{Email: "kari@example.no", Work: "x"}).subject(); got != "Ny henvendelse fra okane.no: kari@example.no" {
+		t.Errorf("subject = %q", got)
 	}
 }
 

@@ -4,7 +4,7 @@ Receives the form on okane.no/din-agent and emails each enquiry to hei@okane.no 
 
 | Path | What it does |
 |---|---|
-| `POST /api/kontakt` | Validates the form, drops bots (honeypot field `nettsted`), allows 5 submissions per address per 10 minutes, sends the email, and redirects to `/takk` or back to the form with `?feil=` |
+| `POST /api/kontakt` | Requires `arbeid` and `epost` (other fields are optional), validates the form, drops bots (honeypot field `nettsted`), allows 5 submissions per address per 10 minutes, sends the email, and redirects to `/takk` or back to the form with `?feil=` |
 | `GET /api/healthz` | Liveness and readiness |
 
 ## Configuration

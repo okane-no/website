@@ -89,7 +89,7 @@ func (h *kontaktHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 func (e Enquiry) valid() bool {
-	if e.Name == "" || e.Work == "" {
+	if e.Work == "" {
 		return false
 	}
 	addr, err := mail.ParseAddress(e.Email)
@@ -112,12 +112,18 @@ func (e Enquiry) subject() string {
 	if who == "" {
 		who = e.Name
 	}
+	if who == "" {
+		who = e.Email
+	}
 	return "Ny henvendelse fra okane.no: " + who
 }
 
 func (e Enquiry) body() string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "Navn: %s\nE-post: %s\n", e.Name, e.Email)
+	if e.Name != "" {
+		fmt.Fprintf(&b, "Navn: %s\n", e.Name)
+	}
+	fmt.Fprintf(&b, "E-post: %s\n", e.Email)
 	if e.Company != "" {
 		fmt.Fprintf(&b, "Virksomhet: %s\n", e.Company)
 	}
