@@ -13,7 +13,7 @@ const enquiry = mailto('Din egen agent', ['Hva vil dere automatisere?']);
   title="Din egen agent? · Okane"
   description="Fortell hva dere vil automatisere, eller book et møte, så svarer vi med hva en AI-agent kan ta over, hva som fortsatt bør gjøres av mennesker, og hva det vil koste."
 >
-  <Header ctaLabel="Skriv til oss" ctaHref="mailto:hei@okane.no" ctaEvent="e-post" />
+  <Header ctaLabel="Book et møte" ctaHref={booking} ctaEvent="book-mote" />
 
   <section class="hero hero--compact">
     <div class="container">
@@ -25,7 +25,7 @@ const enquiry = mailto('Din egen agent', ['Hva vil dere automatisere?']);
         <em>Fortell hva den skal gjøre.</em>
       </h1>
       <p class="hero__sub">
-        Beskriv arbeidet med egne ord, eller book et møte. Vi svarer innen en arbeidsdag med hva en agent kan ta over, hva som fortsatt bør gjøres av mennesker, og hva det vil koste.
+        Beskriv arbeidet med egne ord, eller book et møte. Vi svarer innen en arbeidsdag, og bruker svaret bare til å svare dere.
       </p>
     </div>
   </section>
@@ -43,7 +43,7 @@ const enquiry = mailto('Din egen agent', ['Hva vil dere automatisere?']);
           ></iframe>
         ) : (
           <div class="forms-pending">
-            <p>Skjemaet kommer her. Til da kan du skrive til oss direkte.</p>
+            <p>Skjemaet kommer her. Til da kan dere skrive til oss direkte.</p>
             <a href={enquiry} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="form" data-umami-event-label="e-post">Skriv til hei@okane.no</a>
           </div>
         )}
