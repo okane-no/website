@@ -6,12 +6,10 @@ import Footer from '~/components/layout/Footer.astro';
 import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
 import Zoom from '~/components/ui/Zoom.astro';
-import { mailto, prompts } from '~/lib/contact';
 import kundecase from '~/assets/produkter/henry/kundecase.webp';
 import sammenligning from '~/assets/produkter/henry/sammenligning.webp';
 import polise from '~/assets/produkter/henry/polise.webp';
 
-const demo = mailto('Demo Henry', prompts.henryDemo);
 
 const faq = [
   {
@@ -47,7 +45,7 @@ const faq = [
   breadcrumbs={[{ name: 'AI-agenter', path: '/agents' }, { name: 'Henry', path: '/agents/henry' }]}
   schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/agents/henry#app", "name": "Henry", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nb-NO", "url": "https://okane.no/agents/henry", "description": "Assistent for forsikringsrådgivere: spørsmål om vilkår med kilde, sammenligning av dekninger mellom selskaper og analyse av kundens forsikringsbevis.", "featureList": ["Spørsmål og svar om forsikringsvilkår, med dokument, side og avsnitt", "Sammenligning av dekninger side om side, bygget på godkjente fakta", "Leser kundens forsikringsbevis og sammenligner med eget selskap", "Svar på kundens innvendinger, med belegg i vilkårene", "Følger endringer i vilkårene mellom versjoner", "Kan kjøre på språkmodeller i Norge (NAIP)"], "publisher": {"@id": "https://okane.no/#org"}}]}
 >
-  <Header ctaLabel="Be om en demo" ctaHref="#kontakt" ctaEvent="demo-henry" />
+  <Header ctaLabel="Be om en demo" ctaHref="/agents/form" ctaEvent="demo-henry" />
 
   <section class="hero">
     <div class="container">
@@ -61,8 +59,7 @@ const faq = [
       </p>
 
       <div class="hero__cta">
-        <a href={demo} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="demo-henry">Be om en demo</a>
-        <a href="#sammenligning" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-sammenligning">Se en sammenligning</a>
+        <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="demo-henry">Be om en demo</a>
       </div>
 
       <div class="hero__meta">
@@ -218,8 +215,7 @@ const faq = [
   <CTA
     title="Se Henry svare på spørsmålene kundene deres stiller."
     text="Fortell hvilket selskap dere selger for og hva kundene oftest spør om, så viser vi Henry på de spørsmålene."
-    primary={{ label: 'Be om en demo', href: demo, event: 'demo-henry' }}
-    secondary={{ label: 'Les vanlige spørsmål', href: '#faq', event: 'les-faq' }}
+    primary={{ label: 'Be om en demo', href: '/agents/form', event: 'demo-henry' }}
   />
 
   <Footer />

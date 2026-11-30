@@ -1,0 +1,52 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+import { BOOKING_URL, FORMS_EMBED_URL } from '~/lib/contact';
+
+// Kept out of search (noindex, and filtered from the sitemap): crawlers can't read the embedded form,
+// and the page would compete with /agents
+---
+
+<Layout
+  title="Din egen agent? · Okane"
+  description="Fortell hva dere vil automatisere, eller book et møte, så svarer vi med hva en AI-agent kan ta over, hva som fortsatt bør gjøres av mennesker, og hva det vil koste."
+  noindex
+>
+  <Header ctaLabel="Book et møte" ctaHref={BOOKING_URL} ctaEvent="book-mote" />
+
+  <section class="hero hero--compact">
+    <div class="container">
+      <div class="hero__eyebrow">
+        <a href="/agents">AI-agenter</a>
+      </div>
+      <h1 class="hero__headline hero__headline--page">
+        <span>Din egen agent?</span><br>
+        <em>Fortell hva den skal gjøre.</em>
+      </h1>
+      <p class="hero__sub">
+        Beskriv arbeidet med egne ord, eller book et møte. Vi svarer innen en arbeidsdag, og bruker svaret bare til å svare dere.
+      </p>
+    </div>
+  </section>
+
+  <section class="block block--tight" id="skjema">
+    <div class="container form-layout">
+      <iframe
+        class="forms-embed"
+        src={FORMS_EMBED_URL}
+        title="Skjema: Hva vil dere automatisere?"
+        loading="lazy"
+        allowfullscreen
+      ></iframe>
+
+      <aside class="form-aside">
+        <h2>Heller snakke først?</h2>
+        <p>Book 30 minutter på video, så går vi gjennom arbeidet sammen og sier hva en agent kan ta over.</p>
+        <a href={BOOKING_URL} class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="form" data-umami-event-label="book-mote">Book et møte</a>
+      </aside>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

@@ -1,6 +1,6 @@
 ---
-// The header button goes to the page's own contact section and is named after the page's main
-// action: "Be om pris og plan" on service pages, "Be om en demo" on Commerce and Mailroom, and so on.
+// The header button goes to the form and is named after the page's main action: "Be om en demo" on
+// the agent pages, "Be om tilgang" on NAIP, "Beskriv oppgaven" elsewhere.
 interface Props {
   ctaLabel?: string;
   ctaHref?: string;
@@ -8,7 +8,7 @@ interface Props {
   ctaEvent?: string;
 }
 
-const { ctaLabel = 'Kontakt oss', ctaHref = '/#kontakt', ctaEvent = 'kontakt' } = Astro.props;
+const { ctaLabel = 'Beskriv oppgaven', ctaHref = '/agents/form', ctaEvent = 'automatisering' } = Astro.props;
 ---
 
 <nav class="topnav">
@@ -31,7 +31,7 @@ const { ctaLabel = 'Kontakt oss', ctaHref = '/#kontakt', ctaEvent = 'kontakt' } 
           <a href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="brage">Brage</a>
           <a href="/agents/agnes" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="agnes">Agnes</a>
           <a href="/agents/henry" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="henry">Henry</a>
-          <a href="/agents" class="navdrop__cta" data-umami-event="cta-click" data-umami-event-location="header-menu" data-umami-event-label="din-agent">Din egen agent?</a>
+          <a href="/agents/form" class="navdrop__cta" data-umami-event="cta-click" data-umami-event-location="header-menu" data-umami-event-label="din-agent">Din egen agent?</a>
         </div>
       </div>
       <div class="navdrop">
@@ -70,13 +70,11 @@ const { ctaLabel = 'Kontakt oss', ctaHref = '/#kontakt', ctaEvent = 'kontakt' } 
       <a href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="brage">Brage</a>
       <a href="/agents/agnes" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="agnes">Agnes</a>
       <a href="/agents/henry" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="henry">Henry</a>
-      <a href="/agents" class="mobilenav__cta" data-umami-event="cta-click" data-umami-event-location="header-menu" data-umami-event-label="din-agent">Din egen agent?</a>
+      <a href="/agents/form" class="mobilenav__cta" data-umami-event="cta-click" data-umami-event-location="header-menu" data-umami-event-label="din-agent">Din egen agent?</a>
       <div class="mobilenav__label">Integrasjoner</div>
       <a href="/integrations/altinn/correspondence" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="altinn-meldinger">Altinn Meldinger</a>
       <div class="mobilenav__label">Tjenester</div>
       <a href="/services/naip" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="naip">AI-plattform</a>
-      <div class="mobilenav__label" data-nb="Selskapet" data-en="Company">Selskapet</div>
-      <a href={ctaHref} data-nb="Kontakt" data-en="Contact">Kontakt</a>
     </div>
   </div>
 </nav>

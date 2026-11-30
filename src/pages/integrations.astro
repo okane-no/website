@@ -5,9 +5,7 @@ import Footer from '~/components/layout/Footer.astro';
 import Proof from '~/components/sections/Proof.astro';
 import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
-import { mailto, prompts } from '~/lib/contact';
 
-const contact = mailto('Integrasjoner', prompts.project);
 
 const faq = [
   {
@@ -35,7 +33,7 @@ const faq = [
   breadcrumbs={[{ name: 'Integrasjoner', path: '/integrations' }]}
   schema={[{"@type": "Service", "@id": "https://okane.no/integrations#service", "name": "Systemintegrasjon", "serviceType": "Systemintegrasjon", "url": "https://okane.no/integrations", "description": "Integrasjoner mot Altinn, regnskap, ERP og betaling, bygget og driftet av Okane.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
-  <Header ctaLabel="Be om pris og plan" ctaHref="#kontakt" ctaEvent="pris-og-plan" />
+  <Header ctaLabel="Be om pris og plan" ctaHref="/agents/form" ctaEvent="pris-og-plan" />
 
   <section class="hero">
     <div class="container">
@@ -53,7 +51,7 @@ const faq = [
       </p>
 
       <div class="hero__cta">
-        <a href={contact} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
+        <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
         <a href="/integrations/altinn/correspondence" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-altinn-meldinger">Se Altinn Meldinger</a>
       </div>
     </div>
@@ -113,7 +111,7 @@ const faq = [
   <CTA
     title="Hvilke systemer krangler hos dere?"
     text="Fortell oss hvor data i dag flyttes for hånd, så svarer vi med hvordan vi ville automatisert det."
-    primary={{ label: 'Be om pris og plan', href: contact, event: 'pris-og-plan' }}
+    primary={{ label: 'Be om pris og plan', href: '/agents/form', event: 'pris-og-plan' }}
     secondary={{ label: 'Les om Altinn Meldinger', href: '/integrations/altinn/correspondence', event: 'se-altinn-integrasjon' }}
   />
 

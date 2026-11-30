@@ -4,9 +4,7 @@ import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
 import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
-import { mailto, prompts } from '~/lib/contact';
 
-const contact = mailto('AI-agent', prompts.agent);
 
 const faq = [
   {
@@ -34,7 +32,7 @@ const faq = [
   breadcrumbs={[{ name: 'AI-agenter', path: '/agents' }]}
   schema={[{"@type": "Service", "@id": "https://okane.no/agents#service", "name": "AI-agenter", "serviceType": "Utvikling av AI-agenter", "url": "https://okane.no/agents", "description": "Utvikling og drift av AI-agenter for én oppgave om gangen, koblet til virksomhetens egne systemer.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
-  <Header ctaLabel="Be om pris og plan" ctaHref="#kontakt" ctaEvent="pris-og-plan" />
+  <Header ctaLabel="Beskriv oppgaven" ctaHref="/agents/form" ctaEvent="automatisering" />
 
   <section class="hero">
     <div class="container">
@@ -48,8 +46,7 @@ const faq = [
       </p>
 
       <div class="hero__cta">
-        <a href={contact} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
-        <a href="#slik" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-slik">Se hvordan vi bygger</a>
+        <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="automatisering">Fortell hva dere vil automatisere</a>
       </div>
     </div>
   </section>
@@ -136,9 +133,6 @@ const faq = [
         </div>
       </div>
 
-      <p class="block__note reveal">
-        <a href="/agents/brage">Brage</a>, <a href="/agents/agnes">Agnes</a> og <a href="/agents/henry">Henry</a> er bygget på denne måten.
-      </p>
     </div>
   </section>
 
@@ -180,13 +174,48 @@ const faq = [
     </div>
   </section>
 
+  <section class="block">
+    <div class="container">
+      <header class="block__header reveal">
+        <div class="block__sub-wrap">
+          <h2 class="block__title">Se en agent i arbeid,<br>eller beskriv arbeidet deres.</h2>
+          <p class="block__sub">
+            Hver av agentene våre er bygget for ett fagområde, slik vi bygger en for dere.
+          </p>
+        </div>
+      </header>
+
+      <div class="pcards pcards--four reveal">
+        <a class="pcard" href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="ai-agents" data-umami-event-label="brage">
+          <h3>Brage</h3>
+          <p>Fyller ut Altinn-skjema fra virksomhetens egne dokumenter, med kilde på hvert felt.</p>
+          <span class="pcard__link">Se Brage</span>
+        </a>
+        <a class="pcard" href="/agents/agnes" data-umami-event="nav-product" data-umami-event-location="ai-agents" data-umami-event-label="agnes">
+          <h3>Agnes</h3>
+          <p>Gjør hvitvaskingskontrollen og følger kundene løpende.</p>
+          <span class="pcard__link">Se Agnes</span>
+        </a>
+        <a class="pcard" href="/agents/henry" data-umami-event="nav-product" data-umami-event-location="ai-agents" data-umami-event-label="henry">
+          <h3>Henry</h3>
+          <p>Finner svaret i forsikringsvilkårene mens kunden venter.</p>
+          <span class="pcard__link">Se Henry</span>
+        </a>
+        <a class="pcard pcard--invite" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="ai-agents" data-umami-event-label="din-agent">
+          <h3>Din egen agent?</h3>
+          <p>Fortell hva dere gjør for hånd i dag, så foreslår vi hvor en agent bør begynne.</p>
+          <span class="pcard__link">Fortell hva dere vil automatisere</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <FAQ title="Før dere setter i gang." sub="Det vi oftest får spørsmål om før vi bygger en agent." items={faq} />
 
   <CTA
     title="Velg én oppgave å starte med."
     text="Send noen linjer om oppgaven, så får dere et forslag med pris og plan."
-    primary={{ label: 'Be om pris og plan', href: contact, event: 'pris-og-plan' }}
-    secondary={{ label: 'Les vanlige spørsmål', href: '#faq', event: 'les-faq' }}
+    primary={{ label: 'Fortell hva dere vil automatisere', href: '/agents/form', event: 'automatisering' }}
   />
 
   <Footer />
