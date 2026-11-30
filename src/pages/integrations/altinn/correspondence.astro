@@ -4,15 +4,13 @@ import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
 import CTA from '~/components/sections/CTA.astro';
 import { mailto, prompts } from '~/lib/contact';
-import { brageForms } from '~/data/brage-skjema';
 
-const contact = mailto('Altinn-integrasjon', prompts.altinn);
-const authorities = new Set(brageForms.map((f) => f.authority)).size;
+const contact = mailto('Altinn Meldinger', prompts.altinn);
 ---
 
 <Layout
-  title="Altinn-integrasjon for bedrifter · Okane"
-  description="Okane bygger integrasjoner mot Altinn 3: post fra Altinn-innboksen, innsending med systembruker og Maskinporten, og oppslag i Enhetsregisteret."
+  title="Altinn Meldinger: meldinger fra Altinn rett inn i egne systemer · Okane"
+  description="Vi henter meldinger og vedlegg fra Altinn-innboksen for alle selskapene dere har ansvar for, og leverer dem i arkivet, saksbehandlingssystemet, SharePoint eller e-posten."
 >
   <Header ctaLabel="Be om pris og plan" ctaHref="#kontakt" ctaEvent="pris-og-plan" />
 
@@ -23,79 +21,137 @@ const authorities = new Set(brageForms.map((f) => f.authority)).size;
       </div>
 
       <h1 class="hero__headline hero__headline--page">
-        <span>Altinn-integrasjon</span><br>
-        <em>for bedrifter.</em>
+        <span>Meldinger fra Altinn,</span><br>
+        <em>rett inn i systemene deres.</em>
       </h1>
 
       <p class="hero__sub">
-        Okane bygger integrasjoner mot Altinn 3. Vi henter post og vedlegg fra Altinn-innboksen automatisk, sender inn skjema med systembruker og Maskinporten, og slår opp selskaper i Enhetsregisteret. Vi drifter dette selv i Digital Mailroom og Brage, så integrasjonen din bygger på kode som allerede kjører i produksjon.
+        Vi henter meldinger og vedlegg fra Altinn-innboksen for alle selskapene dere har ansvar for, og leverer dem der dere jobber: i arkivet, saksbehandlingssystemet, SharePoint eller e-posten. Ingen må logge inn i Altinn for å se om noe har kommet.
       </p>
 
       <div class="hero__cta">
         <a href={contact} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
-        <a href="/mailroom" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-mailroom">Se Digital Mailroom</a>
+        <a href="#slik" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-slik">Se hvordan det virker</a>
       </div>
-      <p class="updated">Sist oppdatert 24. november 2026</p>
+
+      <div class="hero__meta">
+        <span><b>Alle selskapene</b> i én oversikt</span>
+        <span><b>Uleste</b> til noen har lest dem</span>
+        <span><b>Historikk</b> på hver melding</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="slik">
+    <div class="container">
+      <header class="block__header reveal">
+        <div class="block__sub-wrap">
+          <h2 class="block__title">Slik virker det.</h2>
+          <p class="block__sub">
+            Én godkjenning per selskap. Etter det kommer meldingene av seg selv.
+          </p>
+        </div>
+      </header>
+
+      <div class="caps caps--steps reveal">
+        <div class="cap">
+          <div class="cap__num">1</div>
+          <div class="cap__body">
+            <h4>Godkjenn tilgangen</h4>
+            <p>Noen som forvalter selskapets tilganger i Altinn, godkjenner en systembruker. Det gjøres én gang per selskap og kan trekkes tilbake når som helst.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__num">2</div>
+          <div class="cap__body">
+            <h4>Meldingene hentes</h4>
+            <p>Nye meldinger og vedlegg hentes fortløpende for alle selskapene, fra Skatteetaten, NAV, Brønnøysundregistrene, kommunene og andre avsendere.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__num">3</div>
+          <div class="cap__body">
+            <h4>Levert der dere jobber</h4>
+            <p>Regler dere bestemmer avgjør hvor hver melding havner og hvem som får beskjed, etter selskap, avsender eller type melding.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__num">4</div>
+          <div class="cap__body">
+            <h4>Sporbart</h4>
+            <p>Hver melding har en historikk: når den kom, når den ble hentet, hvor den ble levert og hvem som har åpnet den.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="block">
     <div class="container">
       <div class="qa reveal">
-        <h2>Hva er en systembruker i Altinn?</h2>
+        <h2>Hva er meldinger i Altinn?</h2>
         <div class="qa__body">
-          <p>En systembruker lar et fagsystem handle på vegne av et selskap i Altinn, med akkurat de tjenestene selskapet har godkjent. Leverandøren registrerer systemet i Altinns systemregister med rettighetene det trenger. Selskapet godkjenner forespørselen én gang, og deretter henter systemet tilgang gjennom Maskinporten som selskapets systembruker.</p>
-          <p>Godkjenningen gjøres av en person som forvalter selskapets tilganger i Altinn, og den kan trekkes tilbake der. Brage ber bare om tjenesten den sender inn til, for eksempel aksjonærregisteroppgaven hos Skatteetaten.</p>
+          <p>Etater og andre avsendere sender brev til virksomheter gjennom Altinn: vedtak, varsler, purringer og bekreftelser. De havner i selskapets innboks i Altinn, og noen må logge inn for å se dem. Har dere ansvar for mange selskaper, er det mange innbokser å følge med på.</p>
         </div>
       </div>
 
       <div class="qa reveal">
-        <h2>Hvordan henter man post automatisk fra Altinn?</h2>
+        <h2>Kan vi hente meldinger for mange selskaper?</h2>
         <div class="qa__body">
-          <p>Med en integrasjon som følger med på selskapets innboks i Altinn, laster ned nye meldinger og vedlegg og legger dem der de skal. <a href="/mailroom">Digital Mailroom</a> gjør dette: den overvåker Altinn-innboksen, arkiverer meldingene og ruter dem til rett person etter regler dere styrer selv.</p>
-          <p>Post fra EHF og e-post kan gå inn i samme strøm, så alt som kommer inn, har én rutine og én historikk.</p>
+          <p>Ja. Hvert selskap godkjenner tilgangen én gang, og deretter hentes meldingene for alle i samme oppsett. Regnskapsbyråer, inkassoselskaper og konsern får alt i én oversikt, med selskapet tydelig merket på hver melding.</p>
         </div>
       </div>
 
       <div class="qa reveal">
-        <h2>Hvilke skjema kan sendes inn via API?</h2>
+        <h2>Blir meldingene markert som lest i Altinn?</h2>
         <div class="qa__body">
-          <p>Mange skjema i Altinn kan sendes inn maskinelt, enten gjennom etatens eget API eller gjennom Altinn 3-appen for skjemaet. Skatteetaten har egne API-er for blant annet aksjonærregisteroppgaven.</p>
-          <p><a href="/agents/brage">Brage</a> sender aksjonærregisteroppgaven (RF-1086) gjennom Skatteetatens API, med hovedskjema, ett underskjema per aksjonær og bekreftelse, og viser Skatteetatens kvittering. Brage fyller ut {brageForms.length} skjema fra {authorities} etater.</p>
+          <p>Nei, ikke når vi henter dem. Meldingene står som uleste i Altinn til noen faktisk har åpnet dem, så det fortsatt er tydelig hva som er nytt. Vil dere at avsenderen skal se at meldingen er mottatt, kan det slås på.</p>
         </div>
       </div>
 
       <div class="qa reveal">
-        <h2>Hva trenger vi fra dere (Maskinporten-klient, delegering)?</h2>
+        <h2>Hvor kan meldingene leveres?</h2>
         <div class="qa__body">
-          <p>Sender vi inn med vårt system, trenger dere bare å godkjenne systembrukeren i Altinn. Skal integrasjonen kjøre som deres eget system, trenger dere også en Maskinporten-klient. Vi hjelper med det som trengs:</p>
           <ul>
-            <li>Organisasjonsnummer for selskapene integrasjonen skal gjelde.</li>
-            <li>En person som kan godkjenne systembrukeren i Altinn for hvert selskap.</li>
-            <li>For eget system: en Maskinporten-klient i Digdirs samarbeidsportal, med tilgangene (scopes) Digdir og etaten gir for tjenesten.</li>
-            <li>Tid til å teste i Altinns testmiljø med syntetiske selskaper fra Tenor før vi går i produksjon.</li>
+            <li>Et arkiv- eller saksbehandlingssystem, gjennom systemets API.</li>
+            <li>SharePoint eller et filområde, sortert etter selskap og avsender.</li>
+            <li>E-post til rett person eller en felles postkasse.</li>
+            <li>Egne systemer, gjennom et API vi lager for dere.</li>
           </ul>
         </div>
       </div>
 
       <div class="qa reveal">
-        <h2>Kan dere slå opp selskaper i Enhetsregisteret?</h2>
+        <h2>Hva er en systembruker i Altinn?</h2>
         <div class="qa__body">
-          <p>Ja. Brønnøysundregistrene har et åpent API for Enhetsregisteret. Brage slår opp navn, adresse, næringskode, roller og registrert aksjekapital når en kjøring starter, og lenker til selskapets side hos Brønnøysundregistrene så alle kan sjekke oppslaget.</p>
+          <p>En systembruker lar et fagsystem handle på vegne av et selskap i Altinn, med akkurat de tjenestene selskapet har godkjent. Leverandøren registrerer systemet i Altinns systemregister med rettighetene det trenger. Selskapet godkjenner forespørselen én gang, og deretter henter systemet tilgang gjennom Maskinporten som selskapets systembruker.</p>
+          <p>Godkjenningen gjøres av en person som forvalter selskapets tilganger i Altinn, og den kan trekkes tilbake der.</p>
         </div>
       </div>
 
       <div class="qa reveal">
-        <h2>Hva koster en Altinn-integrasjon?</h2>
+        <h2>Hva trenger vi fra dere?</h2>
         <div class="qa__body">
-          <p>Pris etter et kort møte. Den avhenger av hvilke Altinn-tjenester integrasjonen skal bruke, hvor mange selskaper den gjelder og hvilke systemer den skal kobles til. Du får en fast pris før vi starter.</p>
+          <ul>
+            <li>Organisasjonsnummer for selskapene meldingene skal hentes for.</li>
+            <li>En person som kan godkjenne systembrukeren i Altinn for hvert selskap.</li>
+            <li>Hvor meldingene skal leveres, og hvem som skal få beskjed om hva.</li>
+            <li>Tid til å teste i Altinns testmiljø med syntetiske selskaper før vi går i produksjon.</li>
+          </ul>
         </div>
       </div>
 
       <div class="qa reveal">
-        <h2>Ferdig produkt eller skreddersydd?</h2>
+        <h2>Hva koster det?</h2>
         <div class="qa__body">
-          <p>Skal post fra Altinn hentes og fordeles, finnes det ferdig i <a href="/mailroom">Digital Mailroom</a>. Skal skjema fylles ut fra egne dokumenter og sendes inn, er det <a href="/agents/brage">Brage</a>. Skal Altinn kobles til egne fagsystemer, bygger vi integrasjonen på den samme koden.</p>
+          <p>Det avhenger av hvor mange selskaper det gjelder og hvor meldingene skal leveres. Etter et kort møte får dere et forslag med pris.</p>
+        </div>
+      </div>
+
+      <div class="qa reveal">
+        <h2>Kan dere også sende inn til Altinn?</h2>
+        <div class="qa__body">
+          <p>Ja. <a href="/agents/brage">Brage</a> fyller ut skjema fra virksomhetens egne dokumenter og sender dem inn med systembruker, etter at en saksbehandler har godkjent.</p>
         </div>
       </div>
 
@@ -103,10 +159,10 @@ const authorities = new Set(brageForms.map((f) => f.authority)).size;
         <h2>Hvor kan jeg lese mer?</h2>
         <div class="qa__body">
           <ul>
+            <li><a href="https://docs.altinn.studio/en/correspondence/">Meldingstjenesten i Altinn 3</a> hos Altinn</li>
+            <li><a href="https://docs.altinn.studio/en/dialogporten/">Dialogporten</a> hos Altinn</li>
             <li><a href="https://docs.altinn.studio/en/authorization/guides/system-vendor/system-user/">Systembruker for systemleverandører</a> hos Altinn</li>
             <li><a href="https://docs.digdir.no/docs/Maskinporten/maskinporten_protocol_jwtgrant">Maskinporten og JWT-grant</a> hos Digdir</li>
-            <li><a href="https://www.skatteetaten.no/samarbeidspartnere/sluttbrukersystemer/aksjonarregisteroppgaven-sbs/">Aksjonærregisteroppgaven for sluttbrukersystemer</a> hos Skatteetaten</li>
-            <li><a href="https://data.brreg.no/enhetsregisteret/api/dokumentasjon/no/index.html">API-et for Enhetsregisteret</a> hos Brønnøysundregistrene</li>
           </ul>
         </div>
       </div>
@@ -114,10 +170,10 @@ const authorities = new Set(brageForms.map((f) => f.authority)).size;
   </section>
 
   <CTA
-    title="Hva skal dere hente fra eller sende til Altinn?"
-    text="Fortell oss hvilke tjenester og systemer det gjelder, så svarer vi med hvordan vi ville bygget det."
+    title="Hvor mange innbokser følger dere med på?"
+    text="Fortell hvor mange selskaper det gjelder og hvor meldingene skal havne, så svarer vi med hvordan vi ville satt det opp."
     primary={{ label: 'Be om pris og plan', href: contact, event: 'pris-og-plan' }}
-    secondary={{ label: 'Se Brage', href: '/agents/brage', event: 'se-brage' }}
+    secondary={{ label: 'Se hvordan det virker', href: '#slik', event: 'se-slik' }}
   />
 
   <Footer />
