@@ -626,6 +626,8 @@ footer { padding: var(--space-16) 0 var(--space-12); border-top: 1px solid var(-
 .footer__col-title { font-size: var(--text-sm); font-weight: 700; color: var(--text-primary); margin-bottom: var(--space-3); }
 .footer__col .footer__col-title a { display: inline; padding: 0; margin: 0; font: inherit; color: inherit; }
 .footer__col .footer__cta { color: var(--text-link); font-weight: 600; }
+.footer__blog { display: inline-block; margin-top: var(--space-4); font-size: var(--text-md); color: var(--text-secondary); }
+.footer__blog:hover { color: var(--text-primary); }
 .footer__col a { display: block; font-size: var(--text-md); color: var(--text-secondary); padding: 4px 0; }
 .footer__col a:hover { color: var(--text-primary); text-decoration: none; }
 .footer__legal { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
