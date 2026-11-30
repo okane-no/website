@@ -1,7 +1,7 @@
 ---
 title: 'Privat språkmodell: Microsoft Foundry eller NAIP?'
 description: 'To måter å bruke språkmodeller på uten at dokumentene havner i en åpen KI-tjeneste: i deres egen Azure med Microsoft Foundry, eller hos en norsk leverandør med NAIP.'
-date: 2026-11-30
+date: 2026-11-20
 tag: 'Språkmodeller'
 cta:
   text: 'Fortell hva dere vil automatisere'
