@@ -498,6 +498,8 @@ section.block { padding: var(--space-24) 0; border-top: 1px solid var(--border-s
 .block__sub-wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-12); align-items: end; }
 .block__title { font-size: clamp(var(--text-2xl), 4.8vw, var(--text-4xl)); font-weight: 800; letter-spacing: var(--tracking-display); line-height: 1.0; text-wrap: balance; }
 .block__sub { font-size: var(--text-base); color: var(--text-secondary); max-width: 34em; text-wrap: pretty; line-height: 1.55; }
+/* A one-line follow-up under a section, such as the links after the steps on /ai-agents */
+.block__note { margin-top: var(--space-10); font-size: var(--text-md); color: var(--text-secondary); max-width: 44em; }
 @media (max-width: 880px) { .block__sub-wrap { grid-template-columns: 1fr; gap: var(--space-5); } }
 
 /* Service rows */

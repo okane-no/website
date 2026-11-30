@@ -2,9 +2,6 @@
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
-import Products from '~/components/sections/Products.astro';
-import Principles from '~/components/sections/Principles.astro';
-import Process from '~/components/sections/Process.astro';
 import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
 import { mailto, prompts } from '~/lib/contact';
@@ -13,49 +10,45 @@ const contact = mailto('AI-agent', prompts.agent);
 
 const faq = [
   {
-    q: 'Hva skjer når agenten tar feil?',
-    a: 'Vi bygger agentene slik vi har bygget <a href="/brage">Brage</a>. De oppgir kilden og hvor sikre de er, lar felt stå tomme når de ikke finner belegg. Der en feil koster mye, godkjenner et menneske før noe sendes.',
+    q: 'Hvor lang tid tar det?',
+    a: 'En første versjon kjører i et testmiljø i løpet av første uke. Hvor lang tid det tar til den er i drift, avhenger av oppgaven og systemene, og står i forslaget.',
+  },
+  {
+    q: 'Hva trenger dere fra oss?',
+    a: 'Noen som gjør arbeidet i dag og kan bruke et par timer i arbeidsmøtet og i piloten, et utvalg av dokumentene eller dataene agenten skal jobbe med, og en kontaktperson for tilgangene.',
+  },
+  {
+    q: 'Hva om agenten ikke blir god nok?',
+    a: 'Vi måler i piloten hvor ofte agenten har rett. Holder den ikke mål på en del av oppgaven, blir den delen hos fagfolkene, og dere vet det før agenten settes i drift.',
   },
   {
     q: 'Hvem ser hva?',
     a: 'Agenten følger tilgangene dere allerede har, så hver person bare får svar fra dokumenter og data de selv har tilgang til.',
   },
-  {
-    q: 'Kan agenten kjøre på våre egne servere?',
-    a: 'Ja. Agentene kan bruke en privat språkmodell, så dokumentene blir i deres egen infrastruktur. <a href="/brage/private-ai">Slik kjører Brage på egne servere</a>, med søkeindeksen laget lokalt.',
-  },
-  {
-    q: 'Hva koster en AI-agent?',
-    a: 'Det avhenger av hva agenten skal gjøre. Etter et arbeidsmøte får dere et forslag med pris for å bygge og drifte agenten, og et anslag for bruken av språkmodellen.',
-  },
 ];
 ---
 
 <Layout
-  title="AI-agenter for bedrifter, koblet til egne data · Okane"
-  description="AI-agenter som gjør rutinearbeid i systemene dine, med tilgangsstyring og full logg over hva de gjorde og hvorfor."
-  schema={[{"@type": "Service", "name": "AI-agenter", "serviceType": "Utvikling av AI-agenter", "url": "https://okane.no/ai-agents", "description": "AI-agenter som gjør rutinearbeid i bedriftens systemer, med logg og tilgangsstyring.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
+  title="AI-agenter bygget for deres arbeid · Okane"
+  description="Vi bygger en AI-agent for én oppgave dere gjør for hånd i dag, kobler den til systemene dere bruker og kjører den i deres sky, på egne servere eller i Norge."
+  schema={[{"@type": "Service", "name": "AI-agenter", "serviceType": "Utvikling av AI-agenter", "url": "https://okane.no/ai-agents", "description": "Utvikling og drift av AI-agenter for én oppgave om gangen, koblet til virksomhetens egne systemer.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
   <Header ctaLabel="Be om pris og plan" ctaHref="#kontakt" ctaEvent="pris-og-plan" />
 
   <section class="hero">
     <div class="container">
-      <div class="hero__eyebrow">
-        <a href="/#tjenester" data-nb="Tjenester" data-en="Services">Tjenester</a>
-      </div>
-
       <h1 class="hero__headline hero__headline--page">
-        <span>Agenter som tar rutinearbeidet</span><br>
-        <em>og viser hva de gjorde.</em>
+        <span>Én oppgave dere gjør for hånd.</span><br>
+        <em>En agent som gjør den.</em>
       </h1>
 
       <p class="hero__sub">
-        Vi bygger AI-agenter som svarer på spørsmål, fyller ut skjema og holder systemene dine oppdatert. Hver handling logges med kilde, og et menneske godkjenner der det trengs. Brage, Agnes og Henry er bygget på samme måte, og alle kan kjøre på NAIP, språkmodellene vi drifter i Norge.
+        Vi starter med én oppgave, bygger en agent som gjør den, og kobler den til systemene dere allerede bruker. Første versjon kjører på deres egne data i løpet av første uke.
       </p>
 
       <div class="hero__cta">
         <a href={contact} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
-        <a href="#produkter" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-produktene">Se agentene våre</a>
+        <a href="#slik" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-slik">Se hvordan vi bygger</a>
       </div>
     </div>
   </section>
@@ -64,9 +57,97 @@ const faq = [
     <div class="container">
       <header class="block__header reveal">
         <div class="block__sub-wrap">
-          <h2 class="block__title">Automatisering du kan stole på.</h2>
+          <h2 class="block__title">Det en agent<br>kan ta over.</h2>
           <p class="block__sub">
-            Agentene gjør arbeid i systemene dine og logger hva de gjorde og hvorfor.
+            Den beste første oppgaven gjøres ofte, følger faste regler og finnes i dokumenter eller systemer dere allerede har.
+          </p>
+        </div>
+      </header>
+
+      <div class="caps caps--steps reveal">
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Skjema og rapporter</h4>
+            <p>Fyller ut skjema og rapporter fra dokumentene deres, med kilde på hvert felt.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Svar fra egne dokumenter</h4>
+            <p>Finner svaret i avtaler, protokoller og rutiner, og viser hvilket dokument det står i.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Henvendelser</h4>
+            <p>Svarer på vanlige henvendelser i deres tone, og sender resten videre til rett person.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Arbeid mellom systemer</h4>
+            <p>Flytter og kontrollerer data mellom systemene, steg for steg, og sier fra når noe ikke stemmer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="slik">
+    <div class="container">
+      <header class="block__header reveal">
+        <div class="block__sub-wrap">
+          <h2 class="block__title">Slik bygger vi<br>en agent.</h2>
+          <p class="block__sub">
+            Agenten blir god på deres arbeid fordi den bygges sammen med dem som gjør det i dag.
+          </p>
+        </div>
+      </header>
+
+      <div class="caps caps--steps reveal">
+        <div class="cap">
+          <div class="cap__num">1</div>
+          <div class="cap__body">
+            <h4>Velg oppgaven</h4>
+            <p>I et arbeidsmøte finner vi oppgaven som gir mest tilbake, og hvor lang tid den tar i dag.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__num">2</div>
+          <div class="cap__body">
+            <h4>Første versjon</h4>
+            <p>Agenten kjører på et utvalg av deres egne dokumenter og data i et testmiljø i løpet av første uke.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__num">3</div>
+          <div class="cap__body">
+            <h4>Pilot med fagfolkene</h4>
+            <p>Agenten foreslår, fagfolkene retter. Vi måler hvor ofte den har rett, og forbedrer den der den bommer.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__num">4</div>
+          <div class="cap__body">
+            <h4>I drift</h4>
+            <p>Dere bestemmer hva agenten gjør på egen hånd. Vi overvåker den og holder den oppdatert.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="block__note reveal">
+        <a href="/brage">Brage</a>, <a href="/agnes">Agnes</a> og <a href="/henry">Henry</a> er bygget på denne måten.
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <header class="block__header reveal">
+        <div class="block__sub-wrap">
+          <h2 class="block__title">Der systemene<br>deres allerede er.</h2>
+          <p class="block__sub">
+            Agenten kobles til systemene dere bruker, og kjører der det passer dere. Språkmodellen er en innstilling som kan endres senere.
           </p>
         </div>
       </header>
@@ -74,45 +155,37 @@ const faq = [
       <div class="caps reveal">
         <div class="cap">
           <div class="cap__body">
-            <h4>Skjema og rapporter</h4>
-            <p>Agenter som fyller ut skjema og rapporter fra dokumentene dine, med kilde på hvert felt.</p>
+            <h4>I deres sky</h4>
+            <p>I Azure eller skyen dere allerede bruker, med tilgangene og loggene deres IT-avdeling kjenner.</p>
           </div>
         </div>
         <div class="cap">
           <div class="cap__body">
-            <h4>Kundeservice</h4>
-            <p>Svar på vanlige henvendelser i din tone, med full logg og eskalering til mennesker når det trengs.</p>
+            <h4>På egne servere</h4>
+            <p>Med en privat språkmodell, så dokumentene og spørsmålene aldri forlater huset. <a href="/brage/private-ai">Slik gjør Brage det.</a></p>
           </div>
         </div>
         <div class="cap">
           <div class="cap__body">
-            <h4>Automatiserte arbeidsflyter</h4>
-            <p>Flertrinns prosesser på tvers av systemene dine, overvåket og sporbare fra start til slutt.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Trygghet og kontroll</h4>
-            <p>Agenten ser bare data den har fått tilgang til, og du ser hva den gjorde og hvorfor.</p>
+            <h4>På NAIP</h4>
+            <p>Språkmodeller driftet i Norge av et norsk selskap, når dere ikke vil drifte modellen selv. <a href="/naip">Les om NAIP.</a></p>
           </div>
         </div>
       </div>
+
+      <p class="block__note reveal">
+        Agenten kobles til ERP og regnskap, SharePoint og Microsoft 365, CRM og egne API-er. <a href="/integrations">Les om integrasjonene.</a>
+      </p>
     </div>
   </section>
 
-  <Products />
-
-  <Principles />
-
-  <Process />
-
-  <FAQ title="Spørsmål om AI-agenter." sub="Det vi oftest får spørsmål om før en agent. Lurer du på noe annet, er det bare å spørre." items={faq} />
+  <FAQ title="Før dere setter i gang." sub="Det vi oftest får spørsmål om før vi bygger en agent." items={faq} />
 
   <CTA
-    title="Hva gjør dere på repeat?"
-    text="Beskriv rutinearbeidet, så svarer vi med hva en agent kan ta over, og hva som fortsatt bør gjøres av mennesker."
+    title="Velg én oppgave å starte med."
+    text="Fortell hva dere gjør for hånd i dag, så foreslår vi hvor en agent bør begynne og hva det vil koste."
     primary={{ label: 'Be om pris og plan', href: contact, event: 'pris-og-plan' }}
-    secondary={{ label: 'Se agentene våre', href: '#produkter', event: 'se-produktene' }}
+    secondary={{ label: 'Les vanlige spørsmål', href: '#faq', event: 'les-faq' }}
   />
 
   <Footer />
