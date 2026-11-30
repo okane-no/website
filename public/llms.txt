@@ -4,10 +4,10 @@
 
 ## AI-agenter
 
-- [Brage](https://okane.no/brage): fyller ut offentlige skjema i Altinn, som aksjonærregisteroppgaven, fra virksomhetens egne dokumenter, med kilde på hvert felt. En saksbehandler godkjenner før noe sendes inn.
-- [Brage: privat språkmodell på egne dokumenter](https://okane.no/brage/private-ai): spørsmål og svar på dokumenter i SharePoint og filområder, med kilde til hver påstand. Hver person får bare svar fra dokumenter Entra ID-gruppene gir tilgang til.
-- [Agnes](https://okane.no/agnes): AI-agent for antihvitvasking. Gjør kundetiltak etter hvitvaskingsloven, sjekker sanksjoner og PEP, følger kundene løpende og lager utkast til rapport til Økokrim. Den hvitvaskingsansvarlige tar vurderingene.
-- [Henry](https://okane.no/henry): assistent for forsikringsrådgivere. Svarer på spørsmål om dekning, egenandel og unntak med henvisning til vilkårene, og sammenligner selskapene side om side.
+- [Brage](https://okane.no/agents/brage): fyller ut offentlige skjema i Altinn, som aksjonærregisteroppgaven, fra virksomhetens egne dokumenter, med kilde på hvert felt. En saksbehandler godkjenner før noe sendes inn.
+- [Brage: privat språkmodell på egne dokumenter](https://okane.no/agents/brage/private-ai): spørsmål og svar på dokumenter i SharePoint og filområder, med kilde til hver påstand. Hver person får bare svar fra dokumenter Entra ID-gruppene gir tilgang til.
+- [Agnes](https://okane.no/agents/agnes): AI-agent for antihvitvasking. Gjør kundetiltak etter hvitvaskingsloven, sjekker sanksjoner og PEP, følger kundene løpende og lager utkast til rapport til Økokrim. Den hvitvaskingsansvarlige tar vurderingene.
+- [Henry](https://okane.no/agents/henry): assistent for forsikringsrådgivere. Svarer på spørsmål om dekning, egenandel og unntak med henvisning til vilkårene, og sammenligner selskapene side om side.
 - [Slik bygger vi AI-agenter](https://okane.no/agents): agenter for kundens eget fagområde, koblet til systemene de allerede bruker.
 
 ## Plattform

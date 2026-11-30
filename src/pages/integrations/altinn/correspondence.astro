@@ -61,7 +61,7 @@ const authorities = new Set(brageForms.map((f) => f.authority)).size;
         <h2>Hvilke skjema kan sendes inn via API?</h2>
         <div class="qa__body">
           <p>Mange skjema i Altinn kan sendes inn maskinelt, enten gjennom etatens eget API eller gjennom Altinn 3-appen for skjemaet. Skatteetaten har egne API-er for blant annet aksjonærregisteroppgaven.</p>
-          <p><a href="/brage">Brage</a> sender aksjonærregisteroppgaven (RF-1086) gjennom Skatteetatens API, med hovedskjema, ett underskjema per aksjonær og bekreftelse, og viser Skatteetatens kvittering. Brage fyller ut {brageForms.length} skjema fra {authorities} etater.</p>
+          <p><a href="/agents/brage">Brage</a> sender aksjonærregisteroppgaven (RF-1086) gjennom Skatteetatens API, med hovedskjema, ett underskjema per aksjonær og bekreftelse, og viser Skatteetatens kvittering. Brage fyller ut {brageForms.length} skjema fra {authorities} etater.</p>
         </div>
       </div>
 
@@ -95,7 +95,7 @@ const authorities = new Set(brageForms.map((f) => f.authority)).size;
       <div class="qa reveal">
         <h2>Ferdig produkt eller skreddersydd?</h2>
         <div class="qa__body">
-          <p>Skal post fra Altinn hentes og fordeles, finnes det ferdig i <a href="/mailroom">Digital Mailroom</a>. Skal skjema fylles ut fra egne dokumenter og sendes inn, er det <a href="/brage">Brage</a>. Skal Altinn kobles til egne fagsystemer, bygger vi integrasjonen på den samme koden.</p>
+          <p>Skal post fra Altinn hentes og fordeles, finnes det ferdig i <a href="/mailroom">Digital Mailroom</a>. Skal skjema fylles ut fra egne dokumenter og sendes inn, er det <a href="/agents/brage">Brage</a>. Skal Altinn kobles til egne fagsystemer, bygger vi integrasjonen på den samme koden.</p>
         </div>
       </div>
 
@@ -117,7 +117,7 @@ const authorities = new Set(brageForms.map((f) => f.authority)).size;
     title="Hva skal dere hente fra eller sende til Altinn?"
     text="Fortell oss hvilke tjenester og systemer det gjelder, så svarer vi med hvordan vi ville bygget det."
     primary={{ label: 'Be om pris og plan', href: contact, event: 'pris-og-plan' }}
-    secondary={{ label: 'Se Brage', href: '/brage', event: 'se-brage' }}
+    secondary={{ label: 'Se Brage', href: '/agents/brage', event: 'se-brage' }}
   />
 
   <Footer />

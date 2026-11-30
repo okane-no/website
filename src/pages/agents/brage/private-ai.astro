@@ -58,7 +58,7 @@ const questions = [
   },
 ];
 
-const url = 'https://okane.no/brage/private-ai';
+const url = 'https://okane.no/agents/brage/private-ai';
 const plain = (html: string) => html.replace(/<[^>]+>/g, '').trim();
 const schema = [
   {
@@ -68,14 +68,14 @@ const schema = [
     name: 'Privat språkmodell på egne dokumenter',
     inLanguage: 'nb-NO',
     dateModified: '2026-11-24',
-    about: { '@id': 'https://okane.no/brage#app' },
+    about: { '@id': 'https://okane.no/agents/brage#app' },
     publisher: { '@id': 'https://okane.no/#org' },
   },
   {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Okane', item: 'https://okane.no/' },
-      { '@type': 'ListItem', position: 2, name: 'Brage', item: 'https://okane.no/brage' },
+      { '@type': 'ListItem', position: 2, name: 'Brage', item: 'https://okane.no/agents/brage' },
       { '@type': 'ListItem', position: 3, name: 'Privat språkmodell', item: url },
     ],
   },
@@ -103,7 +103,7 @@ const schema = [
   <section class="hero">
     <div class="container">
       <div class="hero__eyebrow">
-        <a href="/brage">Brage</a>
+        <a href="/agents/brage">Brage</a>
       </div>
 
       <h1 class="hero__headline hero__headline--page">
@@ -317,7 +317,7 @@ const schema = [
   <Proof
     title="De samme dokumentene fyller ut skjemaene."
     text="Brage bruker indeksen til mer enn spørsmål og svar. Den fyller ut skjema i Altinn, som aksjonærregisteroppgaven, med kilde på hvert felt. En saksbehandler godkjenner før noe sendes."
-    href="/brage"
+    href="/agents/brage"
     label="Se skjemaene i Brage"
     event="se-brage"
     image={skjema}

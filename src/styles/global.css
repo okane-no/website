@@ -767,7 +767,7 @@ footer { padding: var(--space-16) 0 var(--space-12); border-top: 1px solid var(-
   .forms-table td[data-label]::before { content: attr(data-label) ": "; color: var(--text-tertiary); }
 }
 
-/* Getting started on /brage */
+/* Getting started on /agents/brage */
 .start-terms { margin-top: var(--space-10); font-size: var(--text-base); color: var(--text-secondary); max-width: 40em; line-height: 1.55; }
 .cta .cta__aside { margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--border-default); font-size: var(--text-md); max-width: 40em; }
 .forms-wrap { margin-top: var(--space-10); }
@@ -779,7 +779,7 @@ footer { padding: var(--space-16) 0 var(--space-12); border-top: 1px solid var(-
 .nowrap { white-space: nowrap; }
 .qa:first-child { border-top: 0; padding-top: 0; }
 
-/* Where the data lives, on /brage/private-ai */
+/* Where the data lives, on /agents/brage/private-ai */
 .where-wrap { margin-top: var(--space-10); }
 .where-table th[scope="row"] { width: 22%; text-align: left; font-weight: 600; color: var(--text-primary); vertical-align: top; }
 .where-table td { color: var(--text-secondary); vertical-align: top; }
