@@ -25,4 +25,4 @@ export const prompts = {
 // FORMS_EMBED_URL is the src of the iframe from Microsoft Forms (Collect responses > Embed).
 export const FORMS_EMBED_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=dU1S7uV58keDb9gGg12C9AqyyjzXfpdHtfUpFJQvC0BUNkIzM1BTWFRQNTFQRFYyQVpHRUJFQlNWOS4u&embed=true';
 // BOOKING_URL is the public link to the Bookings page in Outlook (Bookings with me).
-export const BOOKING_URL = '';
+export const BOOKING_URL = 'https://bookings.cloud.microsoft/book/okane@okane.no/';
