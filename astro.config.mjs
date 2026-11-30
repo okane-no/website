@@ -8,8 +8,8 @@ export default defineConfig({
   // nginx serves pages without a trailing slash, so canonical and sitemap URLs use the same form
   trailingSlash: 'never',
   integrations: [
-    // The blog stays out of the sitemap until it has posts
-    sitemap({ filter: (page) => !page.includes('/blog') }),
+    // The blog stays out until it has posts, and the form page is noindex
+    sitemap({ filter: (page) => !page.includes('/blog') && !page.includes('/agents/form') }),
     icon({
       include: {
         tabler: ['*'],

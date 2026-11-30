@@ -3,9 +3,7 @@ import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
 import CTA from '~/components/sections/CTA.astro';
-import { mailto, prompts } from '~/lib/contact';
 
-const contact = mailto('Altinn Meldinger', prompts.altinn);
 ---
 
 <Layout
@@ -14,7 +12,7 @@ const contact = mailto('Altinn Meldinger', prompts.altinn);
   breadcrumbs={[{ name: 'Integrasjoner', path: '/integrations' }, { name: 'Altinn Meldinger', path: '/integrations/altinn/correspondence' }]}
   schema={[{"@type": "Service", "@id": "https://okane.no/integrations/altinn/correspondence#service", "name": "Altinn Meldinger", "serviceType": "Altinn-integrasjon", "url": "https://okane.no/integrations/altinn/correspondence", "description": "Henter meldinger og vedlegg fra Altinn for mange selskaper og leverer dem i virksomhetens egne systemer.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
-  <Header ctaLabel="Be om pris og plan" ctaHref="#kontakt" ctaEvent="pris-og-plan" />
+  <Header ctaLabel="Be om pris og plan" ctaHref="/agents/form" ctaEvent="pris-og-plan" />
 
   <section class="hero">
     <div class="container">
@@ -32,8 +30,7 @@ const contact = mailto('Altinn Meldinger', prompts.altinn);
       </p>
 
       <div class="hero__cta">
-        <a href={contact} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
-        <a href="#slik" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-slik">Se hvordan det virker</a>
+        <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
       </div>
 
       <div class="hero__meta">
@@ -174,8 +171,7 @@ const contact = mailto('Altinn Meldinger', prompts.altinn);
   <CTA
     title="Hvor mange innbokser følger dere med på?"
     text="Fortell hvor mange selskaper det gjelder og hvor meldingene skal havne, så svarer vi med hvordan vi ville satt det opp."
-    primary={{ label: 'Be om pris og plan', href: contact, event: 'pris-og-plan' }}
-    secondary={{ label: 'Se hvordan det virker', href: '#slik', event: 'se-slik' }}
+    primary={{ label: 'Be om pris og plan', href: '/agents/form', event: 'pris-og-plan' }}
   />
 
   <Footer />

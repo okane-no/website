@@ -1,6 +1,5 @@
 ---
 // The closing section on every page. The header button links here (#kontakt).
-import { mailto, prompts } from '~/lib/contact';
 
 interface Action {
   label: string;
@@ -19,8 +18,8 @@ interface Props {
 const {
   title = 'Fortell oss hva dere vil bygge.',
   text = 'Send noen linjer om hva dere trenger, så svarer vi med hvordan vi ville løst det og hva det vil koste.',
-  primary = { label: 'Be om pris og plan', href: mailto('Prosjekt', prompts.project), event: 'pris-og-plan' },
-  secondary = { label: 'Les vanlige spørsmål', href: '#faq', event: 'les-faq' },
+  primary = { label: 'Fortell hva dere vil automatisere', href: '/agents/form', event: 'automatisering' },
+  secondary,
 } = Astro.props;
 ---
 

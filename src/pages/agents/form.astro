@@ -2,18 +2,18 @@
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
-import { BOOKING_URL, FORMS_EMBED_URL, mailto } from '~/lib/contact';
+import { BOOKING_URL, FORMS_EMBED_URL } from '~/lib/contact';
 
-// Until the Microsoft 365 pages exist, both fall back to an email so the page still works
-const booking = BOOKING_URL || mailto('Book et møte', ['Hva vil dere automatisere?', 'Når passer det for dere?']);
-const enquiry = mailto('Din egen agent', ['Hva vil dere automatisere?']);
+// Kept out of search (noindex, and filtered from the sitemap): crawlers can't read the embedded form,
+// and the page would compete with /agents
 ---
 
 <Layout
   title="Din egen agent? · Okane"
   description="Fortell hva dere vil automatisere, eller book et møte, så svarer vi med hva en AI-agent kan ta over, hva som fortsatt bør gjøres av mennesker, og hva det vil koste."
+  noindex
 >
-  <Header ctaLabel="Book et møte" ctaHref={booking} ctaEvent="book-mote" />
+  <Header ctaLabel="Book et møte" ctaHref={BOOKING_URL} ctaEvent="book-mote" />
 
   <section class="hero hero--compact">
     <div class="container">
@@ -32,27 +32,18 @@ const enquiry = mailto('Din egen agent', ['Hva vil dere automatisere?']);
 
   <section class="block block--tight" id="skjema">
     <div class="container form-layout">
-      <div>
-        {FORMS_EMBED_URL ? (
-          <iframe
-            class="forms-embed"
-            src={FORMS_EMBED_URL}
-            title="Skjema: Hva vil dere automatisere?"
-            loading="lazy"
-            allowfullscreen
-          ></iframe>
-        ) : (
-          <div class="forms-pending">
-            <p>Skjemaet kommer her. Til da kan dere skrive til oss direkte.</p>
-            <a href={enquiry} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="form" data-umami-event-label="e-post">Skriv til hei@okane.no</a>
-          </div>
-        )}
-      </div>
+      <iframe
+        class="forms-embed"
+        src={FORMS_EMBED_URL}
+        title="Skjema: Hva vil dere automatisere?"
+        loading="lazy"
+        allowfullscreen
+      ></iframe>
 
       <aside class="form-aside">
         <h2>Heller snakke først?</h2>
         <p>Book 30 minutter på video, så går vi gjennom arbeidet sammen og sier hva en agent kan ta over.</p>
-        <a href={booking} class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="form" data-umami-event-label="book-mote">Book et møte</a>
+        <a href={BOOKING_URL} class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="form" data-umami-event-label="book-mote">Book et møte</a>
       </aside>
     </div>
   </section>

@@ -4,9 +4,7 @@ import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
 import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
-import { mailto, prompts } from '~/lib/contact';
 
-const access = mailto('Tilgang til NAIP', prompts.naip);
 
 // Every layer a request passes through, top to bottom, as naip.okane.no lists them
 const stack = [
@@ -61,7 +59,7 @@ const faq = [
   breadcrumbs={[{ name: 'NAIP', path: '/services/naip' }]}
   schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/services/naip#app", "name": "NAIP", "alternateName": "Norwegian AI Platform", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "url": "https://okane.no/services/naip", "sameAs": ["https://naip.okane.no/"], "description": "OpenAI-kompatibelt API for åpne språkmodeller, driftet i Norge av et norsk selskap.", "featureList": ["Chat completions, strømming og verktøykall", "Embeddings og reranking", "Strukturert output med JSON Schema", "API-nøkler, kvoter og rate limits per team", "Ingen lagring av innhold", "Priser i kroner"], "publisher": {"@id": "https://okane.no/#org"}}]}
 >
-  <Header ctaLabel="Be om tilgang" ctaHref="#kontakt" ctaEvent="tilgang-naip" />
+  <Header ctaLabel="Be om tilgang" ctaHref="/agents/form" ctaEvent="tilgang-naip" />
 
   <section class="hero">
     <div class="container">
@@ -75,7 +73,7 @@ const faq = [
       </p>
 
       <div class="hero__cta">
-        <a href={access} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="tilgang-naip">Be om tilgang</a>
+        <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="tilgang-naip">Be om tilgang</a>
         <a href="https://naip.okane.no/" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="naip-site">Les mer på naip.okane.no</a>
       </div>
 
@@ -160,7 +158,7 @@ const faq = [
   <CTA
     title="Bygg der dataene deres hører hjemme."
     text="Fortell hva dere vil bygge og hvilke modeller dere bruker i dag, så får dere en API-nøkkel og et forslag til modell."
-    primary={{ label: 'Be om tilgang', href: access, event: 'tilgang-naip' }}
+    primary={{ label: 'Be om tilgang', href: '/agents/form', event: 'tilgang-naip' }}
     secondary={{ label: 'Les mer på naip.okane.no', href: 'https://naip.okane.no/', event: 'naip-site' }}
   />
 
