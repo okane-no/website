@@ -725,11 +725,17 @@ footer { padding: var(--space-16) 0 var(--space-12); border-top: 1px solid var(-
 .prose h2 { font-size: var(--text-xl); font-weight: 700; margin: var(--space-10) 0 var(--space-4); letter-spacing: -0.02em; }
 .prose h3 { font-size: var(--text-lg); font-weight: 700; margin: var(--space-8) 0 var(--space-3); }
 .prose ul, .prose ol { margin: 0 0 var(--space-5); padding-left: 1.4em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
 .prose li { margin-bottom: var(--space-2); }
 .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .prose blockquote { margin: 0 0 var(--space-5); padding-left: var(--space-5); border-left: 3px solid var(--accent-bg); color: var(--text-secondary); font-style: italic; }
 .prose code { font-family: var(--font-mono); font-size: 0.88em; background: var(--bg-muted); padding: 2px 6px; border-radius: var(--radius-xs); }
 .prose pre { background: var(--bg-muted); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: var(--space-4); overflow-x: auto; margin: 0 0 var(--space-5); }
+.prose table { width: 100%; border-collapse: collapse; margin: var(--space-4) 0 var(--space-6); font-size: var(--text-md); line-height: 1.5; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-3) var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+.prose th { font-weight: 700; color: var(--text-primary); border-bottom-color: var(--border-default); }
+.prose td:first-child { font-weight: 600; }
 .prose pre code { background: transparent; padding: 0; }
 .prose img { border-radius: var(--radius-md); }
 
