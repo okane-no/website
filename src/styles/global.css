@@ -558,7 +558,6 @@ section.block { padding: var(--space-24) 0; border-top: 1px solid var(--border-s
 .platform p { font-size: var(--text-base); color: var(--text-secondary); line-height: 1.55; }
 .platform .pcard__link { margin: 0; padding: 0; }
 @media (max-width: 880px) { .platform { grid-template-columns: 1fr; gap: var(--space-3); padding: var(--space-6); } }
-.pcards__more { margin-top: var(--space-10); font-size: var(--text-md); color: var(--text-secondary); max-width: 44em; }
 
 /* Page hero headline (product pages) */
 .hero__headline--page { font-size: clamp(44px, 7.4vw, var(--text-5xl)); }
