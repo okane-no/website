@@ -17,7 +17,7 @@ const faq = [
   },
   {
     q: 'Kan dere hente post og sende skjema i Altinn?',
-    a: 'Ja. Vi henter post fra Altinn i Digital Mailroom og sender inn skjema med systembruker i Brage. <a href="/altinn-integrasjon">Slik bygger vi Altinn-integrasjoner</a>.',
+    a: 'Ja. Vi henter post fra Altinn i Digital Mailroom og sender inn skjema med systembruker i Brage. <a href="/integrations/altinn/correspondence">Slik bygger vi Altinn-integrasjoner</a>.',
   },
   {
     q: 'Hva skjer når en integrasjon feiler?',
@@ -33,7 +33,7 @@ const faq = [
 <Layout
   title="Altinn-integrasjon og systemintegrasjon · Okane"
   description="Vi kobler Altinn, Tripletex, Fiken, PowerOffice og Visma til systemene dine, så data flyter automatisk og sporbart. Pris før oppstart."
-  schema={[{"@type": "Service", "name": "Systemintegrasjon", "serviceType": "Systemintegrasjon", "url": "https://okane.no/integrasjoner", "description": "Integrasjoner mot Altinn, regnskap, ERP og betaling, bygget og driftet av Okane.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
+  schema={[{"@type": "Service", "name": "Systemintegrasjon", "serviceType": "Systemintegrasjon", "url": "https://okane.no/integrations", "description": "Integrasjoner mot Altinn, regnskap, ERP og betaling, bygget og driftet av Okane.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
   <Header ctaLabel="Be om pris og plan" ctaHref="#kontakt" ctaEvent="pris-og-plan" />
 
@@ -74,7 +74,7 @@ const faq = [
         <div class="cap">
           <div class="cap__body">
             <h4>Altinn</h4>
-            <p>Vi henter og arkiverer post fra Altinn automatisk, og sender inn skjema med systembruker og Maskinporten. <a href="/altinn-integrasjon">Mer om Altinn-integrasjon</a>.</p>
+            <p>Vi henter og arkiverer post fra Altinn automatisk, og sender inn skjema med systembruker og Maskinporten. <a href="/integrations/altinn/correspondence">Mer om Altinn-integrasjon</a>.</p>
           </div>
         </div>
         <div class="cap">
@@ -115,7 +115,7 @@ const faq = [
     title="Hvilke systemer krangler hos deg?"
     text="Fortell oss hvor data i dag flyttes for hånd, så svarer vi med hvordan vi ville automatisert det."
     primary={{ label: 'Be om pris og plan', href: contact, event: 'pris-og-plan' }}
-    secondary={{ label: 'Les om Altinn-integrasjon', href: '/altinn-integrasjon', event: 'se-altinn-integrasjon' }}
+    secondary={{ label: 'Les om Altinn-integrasjon', href: '/integrations/altinn/correspondence', event: 'se-altinn-integrasjon' }}
   />
 
   <Footer />

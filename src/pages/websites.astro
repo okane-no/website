@@ -34,7 +34,7 @@ const faq = [
 <Layout
   title="Nettsider for bedrifter, raske og synlige i søk · Okane"
   description="Raske, tilgjengelige nettsider for bedrifter, bygget for å bli funnet i søk og enkle å oppdatere selv. Vi blir med videre i drift."
-  schema={[{"@type": "Service", "name": "Nettsider", "serviceType": "Utvikling av nettsider", "url": "https://okane.no/nettsider", "description": "Raske, tilgjengelige nettsider for bedrifter, enkle å oppdatere selv.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
+  schema={[{"@type": "Service", "name": "Nettsider", "serviceType": "Utvikling av nettsider", "url": "https://okane.no/websites", "description": "Raske, tilgjengelige nettsider for bedrifter, enkle å oppdatere selv.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
   <Header ctaLabel="Be om pris og plan" ctaHref="#kontakt" ctaEvent="pris-og-plan" />
 
@@ -55,7 +55,7 @@ const faq = [
 
       <div class="hero__cta">
         <a href={contact} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
-        <a href="/prosjekter" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-prosjektene">Se prosjektene</a>
+        <a href="/projects" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-prosjektene">Se prosjektene</a>
       </div>
     </div>
   </section>
@@ -118,7 +118,7 @@ const faq = [
     title="Klar for en nettside dere styrer selv?"
     text="Send oss adressen til dagens nettside, så svarer vi med hva vi ville gjort annerledes og hva det vil koste."
     primary={{ label: 'Be om pris og plan', href: contact, event: 'pris-og-plan' }}
-    secondary={{ label: 'Se prosjektene', href: '/prosjekter', event: 'se-prosjektene' }}
+    secondary={{ label: 'Se prosjektene', href: '/projects', event: 'se-prosjektene' }}
   />
 
   <Footer />

@@ -9,7 +9,7 @@ export default defineConfig({
   trailingSlash: 'never',
   integrations: [
     // The blog stays out of the sitemap until it has posts
-    sitemap({ filter: (page) => !page.includes('/blogg') }),
+    sitemap({ filter: (page) => !page.includes('/blog') }),
     icon({
       include: {
         tabler: ['*'],

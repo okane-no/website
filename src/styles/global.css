@@ -739,7 +739,7 @@ footer { padding: var(--space-16) 0 var(--space-12); border-top: 1px solid var(-
 .proof__shot img { display: block; width: 100%; height: auto; }
 @media (max-width: 880px) { .proof { grid-template-columns: 1fr; gap: var(--space-8); } }
 
-/* Question-and-answer sections, as on /altinn-integrasjon */
+/* Question-and-answer sections, as on /integrations/altinn/correspondence */
 .qa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-12); padding: var(--space-10) 0; border-top: 1px solid var(--border-subtle); }
 .qa:last-child { border-bottom: 1px solid var(--border-subtle); }
 .qa h2 { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
@@ -777,7 +777,7 @@ footer { padding: var(--space-16) 0 var(--space-12); border-top: 1px solid var(-
 .nowrap { white-space: nowrap; }
 .qa:first-child { border-top: 0; padding-top: 0; }
 
-/* Where the data lives, on /brage/privat-ki */
+/* Where the data lives, on /brage/private-ai */
 .where-wrap { margin-top: var(--space-10); }
 .where-table th[scope="row"] { width: 22%; text-align: left; font-weight: 600; color: var(--text-primary); vertical-align: top; }
 .where-table td { color: var(--text-secondary); vertical-align: top; }

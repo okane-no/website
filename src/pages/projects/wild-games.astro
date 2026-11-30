@@ -15,14 +15,14 @@ const contact = mailto('Nettbutikk', prompts.project);
 <Layout
   title="Wild Games: Shopify-nettbutikk for samlere · Okane"
   description="Nettbutikk for Wild Games, en spesialbutikk for Magic: The Gathering, bygget på Shopify med stort sortiment av singles, boosters og tilbehør."
-  schema={[{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Forside", "item": "https://okane.no/"}, {"@type": "ListItem", "position": 2, "name": "Prosjekter", "item": "https://okane.no/prosjekter"}, {"@type": "ListItem", "position": 3, "name": "Wild Games", "item": "https://okane.no/prosjekter/wild-games"}]}]}
+  schema={[{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Forside", "item": "https://okane.no/"}, {"@type": "ListItem", "position": 2, "name": "Prosjekter", "item": "https://okane.no/projects"}, {"@type": "ListItem", "position": 3, "name": "Wild Games", "item": "https://okane.no/projects/wild-games"}]}]}
 >
   <Header ctaLabel="Be om pris og plan" ctaHref="#kontakt" ctaEvent="pris-og-plan" />
 
   <section class="hero">
     <div class="container">
       <div class="hero__eyebrow">
-        <a href="/prosjekter" data-nb="Prosjekter" data-en="Projects">Prosjekter</a>
+        <a href="/projects" data-nb="Prosjekter" data-en="Projects">Prosjekter</a>
       </div>
 
       <h1 class="hero__headline hero__headline--page">
@@ -36,7 +36,7 @@ const contact = mailto('Nettbutikk', prompts.project);
 
       <div class="hero__cta">
         <a href="https://www.wildgames.no/" target="_blank" rel="noopener" class="btn btn--primary btn--lg" data-nb="Besøk wildgames.no" data-en="Visit wildgames.no">Besøk wildgames.no</a>
-        <a href="/prosjekter" class="btn btn--secondary btn--lg" data-nb="Alle prosjekter" data-en="All projects">Alle prosjekter</a>
+        <a href="/projects" class="btn btn--secondary btn--lg" data-nb="Alle prosjekter" data-en="All projects">Alle prosjekter</a>
       </div>
 
       <div class="hero__meta">
@@ -112,7 +112,7 @@ const contact = mailto('Nettbutikk', prompts.project);
     title="Vil du ha en nettbutikk som denne?"
     text="Fortell oss hva du selger, så svarer vi med plattformvalg, plan og pris."
     primary={{ label: 'Be om pris og plan', href: contact, event: 'pris-og-plan' }}
-    secondary={{ label: 'Les om netthandel', href: '/netthandel', event: 'se-netthandel' }}
+    secondary={{ label: 'Les om netthandel', href: '/ecommerce', event: 'se-netthandel' }}
   />
 
   <Footer />

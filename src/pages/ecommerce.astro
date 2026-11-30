@@ -14,7 +14,7 @@ const contact = mailto('Netthandel', prompts.project);
 const faq = [
   {
     q: 'Shopify eller Okane Commerce?',
-    a: 'Shopify passer når standardkassen og appene dekker behovet, som for <a href="/prosjekter/wild-games">Wild Games</a>. <a href="/commerce">Okane Commerce</a> passer når nettbutikk, fysisk kasse og lager skal være ett system. Vi anbefaler etter et arbeidsmøte, når vi vet hva dere selger og hvordan.',
+    a: 'Shopify passer når standardkassen og appene dekker behovet, som for <a href="/projects/wild-games">Wild Games</a>. <a href="/commerce">Okane Commerce</a> passer når nettbutikk, fysisk kasse og lager skal være ett system. Vi anbefaler etter et arbeidsmøte, når vi vet hva dere selger og hvordan.',
   },
   {
     q: 'Trenger vi egen avtale med Vipps og Klarna?',
@@ -34,7 +34,7 @@ const faq = [
 <Layout
   title="Nettbutikk med Vipps, Klarna og regnskap · Okane"
   description="Vi bygger nettbutikker på Shopify eller skreddersydd, med Vipps, Klarna, frakt og regnskap koblet sammen. Pris før vi starter, og vi blir med i drift."
-  schema={[{"@type": "Service", "name": "Netthandel", "serviceType": "Utvikling av nettbutikk", "url": "https://okane.no/netthandel", "description": "Nettbutikker med Vipps, Klarna, frakt og regnskap, på Shopify eller skreddersydd.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
+  schema={[{"@type": "Service", "name": "Netthandel", "serviceType": "Utvikling av nettbutikk", "url": "https://okane.no/ecommerce", "description": "Nettbutikker med Vipps, Klarna, frakt og regnskap, på Shopify eller skreddersydd.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
   <Header ctaLabel="Be om pris og plan" ctaHref="#kontakt" ctaEvent="pris-og-plan" />
 
@@ -55,7 +55,7 @@ const faq = [
 
       <div class="hero__cta">
         <a href={contact} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
-        <a href="/prosjekter/wild-games" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-wild-games">Se Wild Games-butikken</a>
+        <a href="/projects/wild-games" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-wild-games">Se Wild Games-butikken</a>
       </div>
     </div>
   </section>
@@ -140,7 +140,7 @@ const faq = [
   <Proof
     title="Wild Games selger Magic-kort fra en Shopify-butikk vi har bygget."
     text="Wild Games er en spesialbutikk for Magic: The Gathering, med singles, boosters, commander-decks og tilbehør. Nettbutikken drives side om side med den fysiske butikken, og Wild Games styrer produkter og kampanjer selv."
-    href="/prosjekter/wild-games"
+    href="/projects/wild-games"
     label="Se Wild Games-butikken"
     event="se-wild-games"
     image={wgForside}

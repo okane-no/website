@@ -37,7 +37,7 @@ const fmt = (d: Date) =>
     <div class="container">
       <div class="post-list reveal">
         {posts.map((post) => (
-          <a class="post" href={`/blogg/${post.id}`}>
+          <a class="post" href={`/blog/${post.id}`}>
             <div class="post__date mono">{fmt(post.data.date)}</div>
             <div class="post__body">
               <h3>{post.data.title}</h3>
