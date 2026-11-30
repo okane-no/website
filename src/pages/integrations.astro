@@ -17,7 +17,7 @@ const faq = [
   },
   {
     q: 'Kan dere hente post og sende skjema i Altinn?',
-    a: 'Ja. Vi henter post fra Altinn i Digital Mailroom og sender inn skjema med systembruker i Brage. <a href="/integrations/altinn/correspondence">Slik bygger vi Altinn-integrasjoner</a>.',
+    a: 'Ja. Vi henter meldinger fra Altinn for alle selskapene dere har ansvar for, og <a href="/agents/brage">Brage</a> sender inn skjema med systembruker. <a href="/integrations/altinn/correspondence">Slik henter vi meldinger fra Altinn</a>.',
   },
   {
     q: 'Hva skjer når en integrasjon feiler?',
@@ -25,7 +25,7 @@ const faq = [
   },
   {
     q: 'Hva koster en integrasjon?',
-    a: 'Du får en fast pris etter et arbeidsmøte, før vi starter. Drift av integrasjonen kan fortsette på en løpende avtale.',
+    a: 'Det avhenger av systemene og hvor mye data som skal flyte. Etter et arbeidsmøte får dere et forslag med pris, og driften kan fortsette på en løpende avtale.',
   },
 ];
 ---
@@ -54,7 +54,7 @@ const faq = [
 
       <div class="hero__cta">
         <a href={contact} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
-        <a href="/mailroom" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-mailroom">Se Digital Mailroom</a>
+        <a href="/integrations/altinn/correspondence" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-altinn-meldinger">Se Altinn Meldinger</a>
       </div>
     </div>
   </section>
@@ -100,11 +100,11 @@ const faq = [
   </section>
 
   <Proof
-    title="Digital Mailroom er Altinn-integrasjonen vi drifter selv."
-    text="Den henter post og vedlegg fra Altinn-innboksen, tar imot EHF og e-post i samme strøm og ruter alt til rett person. Canon selger den som Altinn Downloader. Integrasjonen vi bygger for deg, står på samme kode og samme drift."
-    href="/mailroom"
-    label="Se Digital Mailroom"
-    event="se-mailroom"
+    title="Meldinger fra Altinn, for alle selskapene deres."
+    text="Altinn Meldinger henter meldinger og vedlegg fra Altinn-innboksen og leverer dem i arkivet, saksbehandlingssystemet, SharePoint eller e-posten. Meldingene står som uleste i Altinn til noen har åpnet dem."
+    href="/integrations/altinn/correspondence"
+    label="Se Altinn Meldinger"
+    event="se-altinn-meldinger"
   />
 
   <Process />
