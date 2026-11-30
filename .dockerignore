@@ -5,3 +5,4 @@ dist
 k8s
 *.md
 .env*
+api

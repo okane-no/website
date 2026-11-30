@@ -1,0 +1,68 @@
+# Receives the contact form and emails each enquiry through Microsoft Graph.
+# The Secret website-api-graph is created by hand (see api/README.md) and is not in git.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: website-api
+  namespace: ecommerce-test
+  labels:
+    app: website-api
+spec:
+  # One replica: the rate limiter is in memory, and a second pod would double what one visitor may send
+  replicas: 1
+  selector:
+    matchLabels:
+      app: website-api
+  template:
+    metadata:
+      labels:
+        app: website-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/okane-no/website-api:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: MAIL_SENDER
+              value: hei@okane.no
+            - name: MAIL_TO
+              value: hei@okane.no
+          envFrom:
+            - secretRef:
+                name: website-api-graph
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          readinessProbe:
+            httpGet:
+              path: /api/healthz
+              port: 8080
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/healthz
+              port: 8080
+            periodSeconds: 30
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+      imagePullSecrets:
+        - name: ghcr-credentials
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: website-api
+  namespace: ecommerce-test
+spec:
+  selector:
+    app: website-api
+  ports:
+    - port: 80
+      targetPort: 8080

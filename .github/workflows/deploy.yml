@@ -6,6 +6,7 @@ on:
 
 env:
   IMAGE: ghcr.io/okane-no/website
+  API_IMAGE: ghcr.io/okane-no/website-api
 
 jobs:
   deploy:
@@ -38,6 +39,27 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: api/go.mod
+          cache: false
+
+      - name: Test the contact endpoint
+        working-directory: api
+        run: go test ./...
+
+      - name: Build and push contact endpoint image
+        uses: docker/build-push-action@v6
+        with:
+          context: api
+          push: true
+          tags: |
+            ${{ env.API_IMAGE }}:${{ github.sha }}
+            ${{ env.API_IMAGE }}:latest
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,scope=api,mode=max
+
       - name: Set up kubeconfig
         run: |
           mkdir -p $HOME/.kube
@@ -53,3 +75,7 @@ jobs:
             website=${{ env.IMAGE }}:${{ github.sha }} \
             -n ecommerce-test
           kubectl rollout status deployment/website -n ecommerce-test --timeout=3m
+          kubectl set image deployment/website-api \
+            api=${{ env.API_IMAGE }}:${{ github.sha }} \
+            -n ecommerce-test
+          kubectl rollout status deployment/website-api -n ecommerce-test --timeout=3m

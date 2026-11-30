@@ -19,6 +19,13 @@ spec:
     - host: okane.no
       http:
         paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: website-api
+                port:
+                  number: 80
           - path: /
             pathType: Prefix
             backend:
@@ -39,6 +46,13 @@ spec:
     - host: okane-website.marensiuspettersen.no
       http:
         paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: website-api
+                port:
+                  number: 80
           - path: /
             pathType: Prefix
             backend:

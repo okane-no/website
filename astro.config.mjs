@@ -18,5 +18,9 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // In production the ingress sends /api to the contact endpoint; in dev, run it with `go run .` in api/
+    server: {
+      proxy: { '/api': 'http://127.0.0.1:8080' },
+    },
   },
 });
