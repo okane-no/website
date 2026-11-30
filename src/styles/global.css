@@ -363,6 +363,9 @@ p { margin: 0; }
 .navdrop:hover .navdrop__menu,
 .navdrop:focus-within .navdrop__menu { display: flex; }
 .navdrop__menu a { display: block; padding: 8px 12px; }
+/* The invitation after the list of agents: set apart so it is not read as a fourth one */
+.navdrop__menu .navdrop__cta { margin-top: var(--space-1); padding-top: 10px; border-top: 1px solid var(--border-subtle); font-weight: 600; color: var(--text-link); }
+.navdrop__menu .navdrop__cta:hover { color: var(--text-link-hover); }
 .topnav__right { display: flex; align-items: center; gap: var(--space-2); }
 .lang {
   display: flex; align-items: center; padding: 2px; gap: 2px;
@@ -399,6 +402,7 @@ p { margin: 0; }
 .topnav__mobile .container { padding-bottom: var(--space-5); }
 .topnav__mobile a { display: block; padding: 10px 0; color: var(--text-secondary); }
 .topnav__mobile a:hover { color: var(--text-primary); text-decoration: none; }
+.topnav__mobile .mobilenav__cta { font-weight: 600; color: var(--text-link); }
 .mobilenav__label {
   margin: var(--space-4) 0 var(--space-1);
   font-size: var(--text-sm); font-weight: 600; color: var(--text-tertiary);
