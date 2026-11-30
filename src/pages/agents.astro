@@ -1,0 +1,193 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+import FAQ from '~/components/sections/FAQ.astro';
+import CTA from '~/components/sections/CTA.astro';
+import { mailto, prompts } from '~/lib/contact';
+
+const contact = mailto('AI-agent', prompts.agent);
+
+const faq = [
+  {
+    q: 'Hvor lang tid tar det?',
+    a: 'En første versjon kjører i et testmiljø i løpet av første uke. Hvor lang tid det tar til den er i drift, avhenger av oppgaven og systemene, og står i forslaget.',
+  },
+  {
+    q: 'Hva trenger dere fra oss?',
+    a: '<ul><li>Noen som gjør arbeidet i dag og kan sette av et par timer til arbeidsmøtet og piloten.</li><li>Et utvalg av dokumentene eller dataene agenten skal jobbe med.</li><li>En kontaktperson for tilgangene.</li></ul>',
+  },
+  {
+    q: 'Hva om agenten ikke blir god nok?',
+    a: 'Vi måler i piloten hvor ofte agenten har rett. Holder den ikke mål på en del av oppgaven, blir den delen hos fagfolkene, og dere vet det før agenten settes i drift.',
+  },
+  {
+    q: 'Hvem ser hva?',
+    a: 'Agenten følger tilgangene dere allerede har, så hver person bare får svar fra dokumenter og data de selv har tilgang til.',
+  },
+];
+---
+
+<Layout
+  title="AI-agenter for bedrifter, bygget for deres arbeid · Okane"
+  description="Vi bygger en AI-agent for én oppgave dere gjør for hånd i dag, kobler den til systemene dere bruker og drifter den i deres sky, på egne servere eller på NAIP."
+  breadcrumbs={[{ name: 'AI-agenter', path: '/agents' }]}
+  schema={[{"@type": "Service", "@id": "https://okane.no/agents#service", "name": "AI-agenter", "serviceType": "Utvikling av AI-agenter", "url": "https://okane.no/agents", "description": "Utvikling og drift av AI-agenter for én oppgave om gangen, koblet til virksomhetens egne systemer.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
+>
+  <Header ctaLabel="Be om pris og plan" ctaHref="#kontakt" ctaEvent="pris-og-plan" />
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__headline hero__headline--page">
+        <span>Dere velger oppgaven.</span><br>
+        <em>Vi bygger agenten.</em>
+      </h1>
+
+      <p class="hero__sub">
+        Vi starter med én oppgave, bygger en agent som gjør den, og kobler den til systemene dere allerede bruker. Første versjon kjører på deres egne data i løpet av første uke.
+      </p>
+
+      <div class="hero__cta">
+        <a href={contact} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
+        <a href="#slik" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-slik">Se hvordan vi bygger</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <header class="block__header reveal">
+        <div class="block__sub-wrap">
+          <h2 class="block__title">Hva kan en<br>agent gjøre?</h2>
+          <p class="block__sub">
+            Den beste første oppgaven gjøres ofte, følger faste regler og bygger på dokumenter eller systemer dere allerede har.
+          </p>
+        </div>
+      </header>
+
+      <div class="caps caps--steps reveal">
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Skjema og rapporter</h4>
+            <p>Fyller ut skjema og rapporter fra dokumentene deres, med kilde på hvert felt.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Svar fra egne dokumenter</h4>
+            <p>Finner svaret i avtaler, protokoller og rutiner, og viser hvilket dokument det står i.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Henvendelser</h4>
+            <p>Svarer på vanlige henvendelser i deres tone, og sender resten videre til rett person.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Arbeid mellom systemer</h4>
+            <p>Flytter og kontrollerer data mellom systemene, steg for steg, og sier fra når noe ikke stemmer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="slik">
+    <div class="container">
+      <header class="block__header reveal">
+        <div class="block__sub-wrap">
+          <h2 class="block__title">Slik bygger vi<br>en agent.</h2>
+          <p class="block__sub">
+            Agenten blir god på deres arbeid fordi den bygges sammen med dem som gjør det i dag.
+          </p>
+        </div>
+      </header>
+
+      <div class="caps caps--steps reveal">
+        <div class="cap">
+          <div class="cap__num">1</div>
+          <div class="cap__body">
+            <h4>Velg oppgaven</h4>
+            <p>I et arbeidsmøte finner vi oppgaven som gir mest tilbake, og hvor lang tid den tar i dag.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__num">2</div>
+          <div class="cap__body">
+            <h4>Første versjon</h4>
+            <p>Agenten kjører på et utvalg av deres egne dokumenter og data i et testmiljø i løpet av første uke.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__num">3</div>
+          <div class="cap__body">
+            <h4>Pilot med fagfolkene</h4>
+            <p>Agenten foreslår, fagfolkene retter. Vi måler hvor ofte den har rett, og forbedrer den der den bommer.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__num">4</div>
+          <div class="cap__body">
+            <h4>I drift</h4>
+            <p>Dere bestemmer hva agenten gjør på egen hånd. Vi overvåker den og holder den oppdatert.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="block__note reveal">
+        <a href="/agents/brage">Brage</a>, <a href="/agents/agnes">Agnes</a> og <a href="/agents/henry">Henry</a> er bygget på denne måten.
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <header class="block__header reveal">
+        <div class="block__sub-wrap">
+          <h2 class="block__title">Der systemene<br>deres allerede er.</h2>
+          <p class="block__sub">
+            Agenten kobles til systemene dere bruker, og kjører der det passer dere. Språkmodellen er en innstilling som kan endres senere.
+          </p>
+        </div>
+      </header>
+
+      <div class="caps reveal">
+        <div class="cap">
+          <div class="cap__body">
+            <h4>I deres sky</h4>
+            <p>I Azure eller skyen dere allerede bruker, med tilgangene og loggene deres IT-avdeling kjenner.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>På egne servere</h4>
+            <p>Med en privat språkmodell, så dokumentene og spørsmålene aldri forlater huset. <a href="/agents/brage/private-ai">Slik gjør Brage det.</a></p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>På NAIP</h4>
+            <p>Språkmodeller driftet i Norge av et norsk selskap, når dere ikke vil drifte modellen selv. <a href="/services/naip">Les om NAIP.</a></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="block__note reveal">
+        Agenten kobles til ERP og regnskap, SharePoint og Microsoft 365, CRM og egne API-er. <a href="/integrations">Les om integrasjonene.</a>
+      </p>
+    </div>
+  </section>
+
+  <FAQ title="Før dere setter i gang." sub="Det vi oftest får spørsmål om før vi bygger en agent." items={faq} />
+
+  <CTA
+    title="Velg én oppgave å starte med."
+    text="Send noen linjer om oppgaven, så får dere et forslag med pris og plan."
+    primary={{ label: 'Be om pris og plan', href: contact, event: 'pris-og-plan' }}
+    secondary={{ label: 'Les vanlige spørsmål', href: '#faq', event: 'les-faq' }}
+  />
+
+  <Footer />
+</Layout>

@@ -1,25 +1,23 @@
 # Okane
 
-> Okane AS (organisasjonsnummer 938 401 934, Tønsberg) er et norsk konsulenthus som bygger og drifter nettsider, nettbutikker, mobilapper, Altinn-integrasjoner og AI-agenter for norske bedrifter. Vi drifter egne produkter i produksjon, og kunden eier koden, dataene og infrastrukturen.
+> Okane AS (organisasjonsnummer 938 401 934, Tønsberg) bygger og drifter AI-agenter for norske virksomheter. Hver agent er laget for ett fagområde, oppgir kilden for svarene sine, og kan kjøre i kundens egen sky, på egne servere eller på språkmodeller driftet i Norge.
 
-## Produkter
+## AI-agenter
 
-- [Digital Mailroom](https://okane.no/mailroom): digitalt postmottak som henter post fra Altinn, EHF og e-post og ruter den til rett person. Selges også gjennom Canon som Altinn Downloader.
-- [Brage](https://okane.no/brage): fyller ut offentlige skjema i Altinn, som aksjonærregisteroppgaven, fra virksomhetens egne dokumenter, med kilde på hvert felt. En saksbehandler godkjenner før noe sendes inn.
-- [Brage: privat språkmodell på egne dokumenter](https://okane.no/brage/privat-ki): spørsmål og svar på dokumenter i SharePoint og filområder, med kilde til hver påstand. Språkmodellen kan kjøre i Ollama på kundens egne servere eller i egen sky, med søkeindeks laget lokalt, eller på OpenAI eller et OpenAI-kompatibelt endepunkt kunden velger. Hver person får bare svar fra dokumenter Entra ID-gruppene gir tilgang til..
-- [Okane Commerce](https://okane.no/commerce): nettbutikk, kasse og lager i ett system for norske merkevarer, med Vipps, Klarna, frakt og regnskap.
+- [Brage](https://okane.no/agents/brage): fyller ut offentlige skjema i Altinn, som aksjonærregisteroppgaven, fra virksomhetens egne dokumenter, med kilde på hvert felt. En saksbehandler godkjenner før noe sendes inn.
+- [Brage: privat språkmodell på egne dokumenter](https://okane.no/agents/brage/private-ai): spørsmål og svar på dokumenter i SharePoint og filområder, med kilde til hver påstand. Hver person får bare svar fra dokumenter Entra ID-gruppene gir tilgang til.
+- [Agnes](https://okane.no/agents/agnes): AI-agent for antihvitvasking. Gjør kundetiltak etter hvitvaskingsloven, sjekker sanksjoner og PEP, følger kundene løpende og lager utkast til rapport til Økokrim. Den hvitvaskingsansvarlige tar vurderingene.
+- [Henry](https://okane.no/agents/henry): AI-agent for forsikringsrådgivere. Svarer på spørsmål om dekning, egenandel og unntak med henvisning til vilkårene, og sammenligner selskapene side om side.
+- [Slik bygger vi AI-agenter](https://okane.no/agents): agenter for kundens eget fagområde, koblet til systemene de allerede bruker.
 
-## Tjenester
+## Plattform
 
-- [Integrasjoner](https://okane.no/integrasjoner): Altinn, Tripletex, Fiken, PowerOffice, Visma, Vipps og Klarna koblet til bedriftens systemer.
-- [Netthandel](https://okane.no/netthandel): nettbutikker på Shopify eller skreddersydd.
-- [Nettsider](https://okane.no/nettsider): raske, tilgjengelige nettsider som er enkle å oppdatere selv.
-- [Mobilapper](https://okane.no/mobilapper): apper for iOS og Android fra én kodebase.
-- [AI-agenter](https://okane.no/ai-agenter): agenter som gjør rutinearbeid i bedriftens systemer, med logg og tilgangsstyring.
+- [NAIP, Norwegian AI Platform](https://okane.no/services/naip): åpne språkmodeller bak et OpenAI-kompatibelt API, driftet i Norge av et norsk selskap. Agentene kan kjøre på den.
 
-## Arbeid
+## Integrasjoner
 
-- [Prosjekter](https://okane.no/prosjekter): nettbutikker, plattformer og integrasjoner vi har levert.
+- [Integrasjoner](https://okane.no/integrations): ERP og regnskap, SharePoint og Microsoft 365, CRM og egne API-er koblet til agentene og resten av systemene.
+- [Altinn Meldinger](https://okane.no/integrations/altinn/correspondence): henter meldinger og vedlegg fra Altinn-innboksen for alle selskapene dere har ansvar for, og leverer dem i arkiv, saksbehandlingssystem, SharePoint eller e-post. Innsending gjør Brage.
 
 ## Kontakt
 

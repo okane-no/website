@@ -11,10 +11,12 @@ export function mailto(subject: string, prompts: string[] = []) {
 // The prompts for each kind of request
 export const prompts = {
   project: ['Hva vil dere bygge?', 'Når trenger dere det?', 'Omtrentlig budsjett (valgfritt):'],
-  commerce: ['Hva selger dere, og hvor (nett, butikk eller begge)?', 'Hvilken plattform bruker dere i dag?', 'Når passer det med 20 minutter på video?'],
-  mailroom: ['Hvor kommer posten fra i dag (Altinn, EHF, e-post)?', 'Hvor mange selskaper tar dere imot post for?', 'Når passer det med en demo?'],
   brageStart: ['Hvilke skjema sender dere inn i dag?', 'Hvor ligger dokumentene (SharePoint, filområde)?', 'Hvor mange selskaper?'],
   brageQa: ['Hvor ligger dokumentene (SharePoint, filområde)?', 'Hvor skal språkmodellen kjøre (egne servere, egen sky, OpenAI)?', 'Omtrent hvor mange skal bruke Brage?'],
   brageDemo:['Hvilke skjema sender dere inn i dag?', 'Når passer det med en demo?'],
   altinn: ['Hva vil dere hente fra eller sende til Altinn?', 'Hvilke systemer skal det kobles til?', 'Når trenger dere det?'],
+  agent: ['Hvilket arbeid vil dere automatisere?', 'Hvor ligger dokumentene og dataene som trengs?', 'Hvor skal språkmodellen kjøre (NAIP, egne servere, annet)?'],
+  agnesDemo: ['Hva slags virksomhet er dere (regnskap, revisjon, advokat, eiendom, finans)?', 'Omtrent hvor mange kunder følger dere opp?', 'Når passer det med en demo?'],
+  henryDemo: ['Hvilket selskap selger dere for?', 'Hvor mange rådgivere er dere?', 'Når passer det med en demo?'],
+  naip: ['Hva skal dere bygge på NAIP?', 'Hvilke modeller bruker dere i dag?', 'Omtrent hvor mye trafikk (forespørsler eller tokens per måned)?'],
 };

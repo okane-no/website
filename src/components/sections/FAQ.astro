@@ -14,34 +14,30 @@ interface Props {
 
 const defaults: Item[] = [
   {
-    q: 'Hva koster det?',
-    a: 'Det avhenger av omfanget, men du får alltid en konkret pris før vi starter, og vi sier ifra før noe endrer seg.',
+    q: 'Hva skjer når agenten tar feil?',
+    a: 'Agenten viser kilden for hvert svar og hvert felt. Finner den ikke belegg, lar den feltet stå tomt, så en feil er lett å se. Der en feil koster mye, stopper oppgaven for godkjenning før noe sendes.',
   },
   {
-    q: 'Hvem eier koden?',
-    a: 'Du. Alt vi bygger for deg leveres med full tilgang til kildekode, data og infrastruktur. Ingen innlåsing.',
+    q: 'Sender dere dataene våre til OpenAI?',
+    a: 'Bare hvis dere velger det. Agentene kan kjøre på <a href="/services/naip">NAIP</a>, der modellene, maskinvaren og driften er i Norge, i deres egen sky eller på deres egne servere.',
   },
   {
-    q: 'Kan dere ta over et eksisterende system?',
-    a: 'Ja. Vi starter med en gjennomgang av det du har, så du får en ærlig vurdering av tilstanden og en plan for veien videre.',
+    q: 'Hva koster en AI-agent?',
+    a: 'Det avhenger av hva agenten skal gjøre. Etter et arbeidsmøte får dere et forslag med pris for å bygge og drifte agenten, og et anslag for bruken av språkmodellen. Brage, Agnes og Henry har egne abonnement.',
   },
   {
     q: 'Tilbyr dere drift og vedlikehold?',
-    a: 'Ja. Vi drifter egne produkter hver dag, så overvåking og beredskap er allerede på plass. Etter lansering kan vi fortsette på en løpende avtale.',
-  },
-  {
-    q: 'Hvilke teknologier bruker dere?',
-    a: 'Moderne, men kjedelige med vilje. Velprøvd åpen kildekode fremfor eksperimenter, slik at løsningen kan vedlikeholdes av flere enn oss.',
+    a: 'Ja. Vi drifter egne produkter i produksjon i dag, så overvåking og beredskap er allerede på plass. Etter lansering kan vi fortsette på en løpende avtale.',
   },
   {
     q: 'Hvor raskt kan dere starte?',
-    a: 'Send noen linjer i dag, så har du svar innen en arbeidsdag. Et konkret forslag kommer som regel innen en uke.',
+    a: 'Send noen linjer i dag, så har dere svar innen en arbeidsdag. Et konkret forslag kommer som regel innen en uke.',
   },
 ];
 
 const {
   title = 'Det folk lurer på.',
-  sub = 'Rett på sak. Lurer du på noe annet, er det bare å spørre.',
+  sub = 'Rett på sak. Lurer dere på noe annet, er det bare å spørre.',
   items = defaults,
 } = Astro.props;
 ---

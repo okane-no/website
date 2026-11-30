@@ -3,23 +3,31 @@ import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
 import Hero from '~/components/sections/Hero.astro';
-import Services from '~/components/sections/Services.astro';
 import Products from '~/components/sections/Products.astro';
-import Process from '~/components/sections/Process.astro';
+import Principles from '~/components/sections/Principles.astro';
+import Services from '~/components/sections/Services.astro';
 import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
+import { mailto, prompts } from '~/lib/contact';
+
+const agent = mailto('Automatisering', prompts.agent);
 ---
 
 <Layout
-  title="Okane – IT-byrå i Vestfold for nett, apper og Altinn"
-  description="Konsulenthus i Tønsberg som bygger nettsider, nettbutikker, apper og Altinn-integrasjoner, og drifter dem etterpå. Pris før vi starter."
+  title="Okane – AI-agenter for norske virksomheter"
+  description="Okane bygger AI-agenter for norsk fagarbeid, med kilde på hvert svar: Brage for Altinn-skjema, Agnes for antihvitvasking og Henry for forsikringsvilkår."
 >
   <Header ctaLabel="Kontakt oss" ctaHref="#kontakt" ctaEvent="kontakt" />
   <Hero />
-  <Process />
-  <Services />
   <Products />
+  <Principles />
+  <Services />
   <FAQ />
-  <CTA />
+  <CTA
+    title="Hva gjør dere på repeat?"
+    text="Beskriv arbeidet, så svarer vi innen en arbeidsdag med et forslag og en pris."
+    primary={{ label: 'Fortell hva dere vil automatisere', href: agent, event: 'automatisering' }}
+    secondary={{ label: 'Les vanlige spørsmål', href: '#faq', event: 'les-faq' }}
+  />
   <Footer />
 </Layout>

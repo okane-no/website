@@ -1,0 +1,184 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+import FAQ from '~/components/sections/FAQ.astro';
+import CTA from '~/components/sections/CTA.astro';
+import { mailto, prompts } from '~/lib/contact';
+
+const demo = mailto('Demo Agnes', prompts.agnesDemo);
+
+const faq = [
+  {
+    q: 'Erstatter Agnes den hvitvaskingsansvarlige?',
+    a: 'Nei. Agnes gjør undersøkelsene og dokumenterer dem. Risikoklassifiseringen, avslag på kundeforhold og rapporter til Økokrim avgjøres av en person hos dere.',
+  },
+  {
+    q: 'Hvilke kilder sjekker Agnes mot?',
+    a: 'Enhetsregisteret og registeret over reelle rettighetshavere, sanksjonslistene fra FN, EU og norske myndigheter, og PEP-data fra leverandøren dere bruker. Hvert treff viser kilden og hvorfor det slo ut.',
+  },
+  {
+    q: 'Sender Agnes rapporter til Økokrim selv?',
+    a: 'Nei. Agnes lager utkastet med transaksjonene og mønsteret den fant. En person hos dere går gjennom det og sender.',
+  },
+  {
+    q: 'Kan Agnes kobles til systemene vi har?',
+    a: 'Ja. Agnes kan lese kundelisten fra CRM eller regnskapssystemet og transaksjoner fra bank eller klientkonto. Vi setter opp <a href="/integrations">integrasjonene</a> som trengs.',
+  },
+  {
+    q: 'Hvor ligger kundeopplysningene?',
+    a: 'Agnes kan kjøre på <a href="/services/naip">NAIP</a>, med språkmodellene og driften i Norge, eller på deres egne servere. Opplysningene om kundene deres forlater ikke infrastrukturen dere har valgt.',
+  },
+];
+---
+
+<Layout
+  title="Agnes – AI-agent for hvitvasking, kundetiltak og PEP-sjekk"
+  description="Agnes gjør kundetiltak etter hvitvaskingsloven, sjekker PEP og sanksjoner, følger kundene løpende og lager utkast til rapport til Økokrim."
+  breadcrumbs={[{ name: 'AI-agenter', path: '/agents' }, { name: 'Agnes', path: '/agents/agnes' }]}
+  schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/agents/agnes#app", "name": "Agnes", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nb-NO", "url": "https://okane.no/agents/agnes", "description": "AI-agent for antihvitvasking: kundetiltak, sanksjons- og PEP-sjekk, løpende oppfølging og utkast til rapport til Økokrim.", "featureList": ["Kundetiltak med roller og reelle rettighetshavere fra Enhetsregisteret", "Sjekk mot sanksjonslister og PEP", "Risikovurdering med kilde på hvert punkt", "Løpende oppfølging av kunder", "Utkast til rapport om mistenkelige transaksjoner til Økokrim", "Kan kjøre på språkmodeller i Norge (NAIP)"], "publisher": {"@id": "https://okane.no/#org"}}]}
+>
+  <Header ctaLabel="Be om en demo" ctaHref="#kontakt" ctaEvent="demo-agnes" />
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__headline hero__headline--page">
+        <span>Agnes gjør kundetiltakene.</span><br>
+        <em>Dere vurderer risikoen.</em>
+      </h1>
+
+      <p class="hero__sub">
+        Agnes er en AI-agent for virksomheter med plikter etter hvitvaskingsloven. Den henter roller og reelle rettighetshavere, sjekker kunden mot sanksjons- og PEP-lister og foreslår et risikonivå med kilde på hvert punkt. Etterpå følger den kundene videre og sier fra når noe endrer seg.
+      </p>
+
+      <div class="hero__cta">
+        <a href={demo} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="demo-agnes">Be om en demo</a>
+        <a href="#hva" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-agnes">Se hva Agnes gjør</a>
+      </div>
+
+      <div class="hero__meta">
+        <span><b>Kilde</b> på hvert punkt</span>
+        <span><b>Løpende</b> oppfølging</span>
+        <span><b>Språkmodell</b> i Norge</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="hva">
+    <div class="container">
+      <header class="block__header reveal">
+        <div class="block__sub-wrap">
+          <h2 class="block__title">Fra ny kunde<br>til løpende oppfølging.</h2>
+          <p class="block__sub">
+            Hvitvaskingsloven krever at dere kjenner kunden, følger med på den og dokumenterer hva dere gjorde. Agnes gjør undersøkelsene og skriver dokumentasjonen mens den jobber.
+          </p>
+        </div>
+      </header>
+
+      <div class="caps reveal">
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Kundetiltak ved oppstart</h4>
+            <p>Agnes slår opp selskapet i Enhetsregisteret, henter roller og reelle rettighetshavere og sammenligner med det kunden selv har oppgitt. Avvik vises før kundeforholdet starter.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Sanksjoner og PEP</h4>
+            <p>Hver person og hvert selskap sjekkes mot sanksjonslister og PEP-data. Et treff viser hvorfor det slo ut, og falske treff lukkes med en begrunnelse som blir stående.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Risikovurdering med kilde</h4>
+            <p>Agnes foreslår et risikonivå ut fra bransje, land, eierstruktur og betalingsmåte, og viser kilden for hver faktor. Den hvitvaskingsansvarlige godkjenner eller endrer.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Løpende oppfølging</h4>
+            <p>Nye eiere, endrede roller, konkurs eller en ny oppføring på en sanksjonsliste. Agnes følger med og sier fra om kundene der risikoen har endret seg.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Mistenkelige transaksjoner</h4>
+            <p>Agnes ser etter mønstre som oppdeling under terskelbeløpet og betaling fra ukjente tredjeparter, og lager utkast til rapport til Økokrim med transaksjonene og datoene.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Dokumentasjonen ligger klar</h4>
+            <p>Hva som ble sjekket, når, mot hvilken kilde og hvem som godkjente. Når tilsynet spør, er det ett oppslag unna.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <header class="block__header reveal">
+        <div class="block__sub-wrap">
+          <h2 class="block__title">For dem loven<br>gir rapporteringsplikt.</h2>
+          <p class="block__sub">
+            Agnes er satt opp for de vanligste kundeforholdene i hver bransje, med sjekkpunktene loven og veiledningene krever.
+          </p>
+        </div>
+      </header>
+
+      <div class="svc__tags reveal">
+        <span class="chip">Regnskapsførere</span>
+        <span class="chip">Revisorer</span>
+        <span class="chip">Advokater</span>
+        <span class="chip">Eiendomsmeglere</span>
+        <span class="chip">Finans og inkasso</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <header class="block__header reveal">
+        <div class="block__sub-wrap">
+          <h2 class="block__title">Agnes forbereder.<br>Dere avgjør.</h2>
+          <p class="block__sub">
+            En hvitvaskingssak tåler ikke gjetning. Agnes er bygget for å holde fakta, vurdering og beslutning fra hverandre.
+          </p>
+        </div>
+      </header>
+
+      <div class="caps reveal">
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Fakta skilt fra vurdering</h4>
+            <p>Et utkast til rapport inneholder bare det dokumentene viser: hvem betalte hva, når og hvordan. Antakelser fra interne notater holdes utenfor.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Ingen varsling av kunden</h4>
+            <p>Agnes kontakter aldri kunden om en undersøkelse, og flagger e-poster og notater som kan bryte forbudet mot å varsle.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Dere velger hva som går av seg selv</h4>
+            <p>Løpende sjekker av kunder med lav risiko kan kjøre helt automatisk. Høy risiko, avslag og rapporter går alltid til en person.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FAQ title="Spørsmål om Agnes." sub="Det hvitvaskingsansvarlige og ledere spør om før de tar i bruk Agnes." items={faq} />
+
+  <CTA
+    title="Se Agnes gjøre kundetiltak på et kundeforhold som ligner deres."
+    text="Fortell hva slags virksomhet dere er og hvor mange kunder dere følger opp, så viser vi Agnes på et typisk kundeforhold."
+    primary={{ label: 'Be om en demo', href: demo, event: 'demo-agnes' }}
+    secondary={{ label: 'Les vanlige spørsmål', href: '#faq', event: 'les-faq' }}
+  />
+
+  <Footer />
+</Layout>

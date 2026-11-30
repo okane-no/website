@@ -26,28 +26,30 @@ const { ctaLabel = 'Kontakt oss', ctaHref = '/#kontakt', ctaEvent = 'kontakt' } 
 
     <div class="topnav__links">
       <div class="navdrop">
-        <a href="/#tjenester" data-nb="Tjenester" data-en="Services">Tjenester</a>
+        <a href="/agents">AI-agenter</a>
         <div class="navdrop__menu">
-          <a href="/nettsider" data-nb="Nettsider" data-en="Websites">Nettsider</a>
-          <a href="/netthandel" data-nb="Netthandel" data-en="E-commerce">Netthandel</a>
-          <a href="/mobilapper" data-nb="Mobilapper" data-en="Mobile apps">Mobilapper</a>
-          <a href="/integrasjoner" data-nb="Integrasjoner" data-en="Integrations">Integrasjoner</a>
-          <a href="/ai-agenter" data-nb="AI-agenter" data-en="AI agents">AI-agenter</a>
+          <a href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="brage">Brage</a>
+          <a href="/agents/agnes" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="agnes">Agnes</a>
+          <a href="/agents/henry" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="henry">Henry</a>
+          <a href="/agents" class="navdrop__cta" data-umami-event="cta-click" data-umami-event-location="header-menu" data-umami-event-label="din-agent">Din egen agent?</a>
         </div>
       </div>
       <div class="navdrop">
-        <a href="/#produkter" data-nb="Produkter" data-en="Products">Produkter</a>
+        <a href="/integrations">Integrasjoner</a>
         <div class="navdrop__menu">
-          <a href="/commerce" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="commerce">Okane Commerce</a>
-          <a href="/mailroom" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="mailroom">Digital Mailroom</a>
-          <a href="/brage" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="brage">Brage</a>
+          <a href="/integrations/altinn/correspondence" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="altinn-meldinger">Altinn Meldinger</a>
         </div>
       </div>
-      <a href="/prosjekter" data-nb="Prosjekter" data-en="Projects">Prosjekter</a>
+      <div class="navdrop">
+        <a href="/services/naip">Tjenester</a>
+        <div class="navdrop__menu">
+          <a href="/services/naip" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="naip">AI-plattform</a>
+        </div>
+      </div>
     </div>
 
     <div class="topnav__right">
-      <button class="theme-btn" id="theme-btn" aria-label="Toggle theme" title="Toggle theme">
+      <button class="theme-btn" id="theme-btn" aria-label="Bytt tema" title="Bytt tema">
         <svg id="theme-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
           <path d="M8 1.5v1.2M8 13.3v1.2M2.46 2.46l.85.85M12.69 12.69l.85.85M1.5 8h1.2M13.3 8h1.2M2.46 13.54l.85-.85M12.69 3.31l.85-.85"/>
           <circle cx="8" cy="8" r="3"/>
@@ -64,18 +66,16 @@ const { ctaLabel = 'Kontakt oss', ctaHref = '/#kontakt', ctaEvent = 'kontakt' } 
 
   <div class="topnav__mobile" id="mobile-menu">
     <div class="container">
-      <div class="mobilenav__label" data-nb="Tjenester" data-en="Services">Tjenester</div>
-      <a href="/nettsider" data-nb="Nettsider" data-en="Websites">Nettsider</a>
-      <a href="/netthandel" data-nb="Netthandel" data-en="E-commerce">Netthandel</a>
-      <a href="/mobilapper" data-nb="Mobilapper" data-en="Mobile apps">Mobilapper</a>
-      <a href="/integrasjoner" data-nb="Integrasjoner" data-en="Integrations">Integrasjoner</a>
-      <a href="/ai-agenter" data-nb="AI-agenter" data-en="AI agents">AI-agenter</a>
-      <div class="mobilenav__label" data-nb="Produkter" data-en="Products">Produkter</div>
-      <a href="/commerce" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="commerce">Okane Commerce</a>
-      <a href="/mailroom" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="mailroom">Digital Mailroom</a>
-      <a href="/brage" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="brage">Brage</a>
+      <div class="mobilenav__label">AI-agenter</div>
+      <a href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="brage">Brage</a>
+      <a href="/agents/agnes" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="agnes">Agnes</a>
+      <a href="/agents/henry" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="henry">Henry</a>
+      <a href="/agents" class="mobilenav__cta" data-umami-event="cta-click" data-umami-event-location="header-menu" data-umami-event-label="din-agent">Din egen agent?</a>
+      <div class="mobilenav__label">Integrasjoner</div>
+      <a href="/integrations/altinn/correspondence" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="altinn-meldinger">Altinn Meldinger</a>
+      <div class="mobilenav__label">Tjenester</div>
+      <a href="/services/naip" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="naip">AI-plattform</a>
       <div class="mobilenav__label" data-nb="Selskapet" data-en="Company">Selskapet</div>
-      <a href="/prosjekter" data-nb="Prosjekter" data-en="Projects">Prosjekter</a>
       <a href={ctaHref} data-nb="Kontakt" data-en="Contact">Kontakt</a>
     </div>
   </div>
