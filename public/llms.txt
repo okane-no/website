@@ -12,7 +12,7 @@
 
 ## Plattform
 
-- [NAIP, Norwegian AI Platform](https://okane.no/naip): åpne språkmodeller bak et OpenAI-kompatibelt API, driftet i Norge av et norsk selskap. Agentene kan kjøre på den.
+- [NAIP, Norwegian AI Platform](https://okane.no/services/naip): åpne språkmodeller bak et OpenAI-kompatibelt API, driftet i Norge av et norsk selskap. Agentene kan kjøre på den.
 
 ## Integrasjoner
 
