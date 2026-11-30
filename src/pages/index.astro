@@ -8,9 +8,6 @@ import Principles from '~/components/sections/Principles.astro';
 import Services from '~/components/sections/Services.astro';
 import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
-import { mailto, prompts } from '~/lib/contact';
-
-const agent = mailto('Automatisering', prompts.agent);
 ---
 
 <Layout
@@ -26,7 +23,7 @@ const agent = mailto('Automatisering', prompts.agent);
   <CTA
     title="Hva gjør dere på repeat?"
     text="Beskriv arbeidet, så svarer vi innen en arbeidsdag med et forslag og en pris."
-    primary={{ label: 'Fortell hva dere vil automatisere', href: agent, event: 'automatisering' }}
+    primary={{ label: 'Fortell hva dere vil automatisere', href: '/form', event: 'automatisering' }}
     secondary={{ label: 'Les vanlige spørsmål', href: '#faq', event: 'les-faq' }}
   />
   <Footer />
