@@ -803,7 +803,7 @@ footer { padding: var(--space-16) 0 var(--space-12); border-top: 1px solid var(-
 .privat-note p { font-size: var(--text-base); color: var(--text-secondary); line-height: 1.55; max-width: 38em; }
 .cap__body p a { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Din egen agent? (/form): an embedded Microsoft Form beside a booking link */
+/* Din egen agent? (/agents/form): an embedded Microsoft Form beside a booking link */
 .hero--compact { padding-bottom: var(--space-10); }
 section.block.block--tight { padding-top: var(--space-12); }
 .form-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
