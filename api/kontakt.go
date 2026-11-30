@@ -32,9 +32,9 @@ type Mailer interface {
 // works without JavaScript and the static site needs no client code to show the outcome.
 const (
 	redirectOK      = "/takk"
-	redirectInvalid = "/deres-agent?feil=skjema#skjema"
-	redirectFailed  = "/deres-agent?feil=sending#skjema"
-	redirectLimited = "/deres-agent?feil=grense#skjema"
+	redirectInvalid = "/din-agent?feil=skjema#skjema"
+	redirectFailed  = "/din-agent?feil=sending#skjema"
+	redirectLimited = "/din-agent?feil=grense#skjema"
 )
 
 type kontaktHandler struct {
@@ -112,7 +112,7 @@ func (e Enquiry) subject() string {
 	if who == "" {
 		who = e.Name
 	}
-	return "Deres agent? Henvendelse fra " + who
+	return "Ny henvendelse fra okane.no: " + who
 }
 
 func (e Enquiry) body() string {
@@ -128,7 +128,7 @@ func (e Enquiry) body() string {
 	if e.Systems != "" {
 		fmt.Fprintf(&b, "\nSystemer dere bruker i dag:\n%s\n", e.Systems)
 	}
-	b.WriteString("\nSendt fra skjemaet på okane.no/deres-agent. Svar på denne e-posten for å svare avsenderen.\n")
+	b.WriteString("\nSendt fra skjemaet på okane.no/din-agent. Svar på denne e-posten for å svare avsenderen.\n")
 	return b.String()
 }
 

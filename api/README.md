@@ -1,6 +1,6 @@
 # Contact endpoint
 
-Receives the form on okane.no/deres-agent and emails each enquiry to hei@okane.no through Microsoft Graph. Replying to the email in Outlook answers the visitor.
+Receives the form on okane.no/din-agent and emails each enquiry to hei@okane.no through Microsoft Graph. Replying to the email in Outlook answers the visitor.
 
 | Path | What it does |
 |---|---|

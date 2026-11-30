@@ -128,7 +128,7 @@ func TestBodyCarriesTheAnswers(t *testing.T) {
 			t.Errorf("body misses %q", want)
 		}
 	}
-	if got := e.subject(); got != "Deres agent? Henvendelse fra Eksempel AS" {
+	if got := e.subject(); got != "Ny henvendelse fra okane.no: Eksempel AS" {
 		t.Errorf("subject = %q", got)
 	}
 }
