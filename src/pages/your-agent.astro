@@ -1,0 +1,105 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+---
+
+<Layout
+  title="Din egen agent? · Okane"
+  description="Fortell hva dere vil automatisere, så svarer vi med hva en AI-agent kan ta over, hva som fortsatt bør gjøres av mennesker, og hva det vil koste."
+>
+  <Header ctaLabel="Skriv til oss" ctaHref="mailto:hei@okane.no" ctaEvent="e-post" />
+
+  <section class="hero hero--compact">
+    <div class="container">
+      <div class="hero__eyebrow">
+        <a href="/ai-agents">AI-agenter</a>
+      </div>
+      <h1 class="hero__headline hero__headline--page">
+        <span>Din egen agent?</span><br>
+        <em>Fortell hva den skal gjøre.</em>
+      </h1>
+      <p class="hero__sub">
+        Beskriv arbeidet med egne ord. Vi svarer innen en arbeidsdag med hva en agent kan ta over, hva som fortsatt bør gjøres av mennesker, og hva det vil koste.
+      </p>
+    </div>
+  </section>
+
+  <section class="block block--tight" id="skjema">
+    <div class="container form-layout">
+      <form class="form" method="post" action="/api/kontakt" data-umami-event="skjema-sendt">
+        <p class="form__error" id="form-error" role="alert" hidden></p>
+
+        <div class="field">
+          <label for="arbeid">Hva vil dere automatisere?</label>
+          <textarea id="arbeid" name="arbeid" rows="6" required maxlength="5000" placeholder="For eksempel: Vi fører timer fra e-post inn i regnskapet for hånd, og det tar en dag i uka."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="systemer">Hvilke systemer bruker dere i dag? <span class="field__optional">Valgfritt</span></label>
+          <textarea id="systemer" name="systemer" rows="3" maxlength="2000" placeholder="For eksempel: Tripletex, SharePoint, Outlook"></textarea>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="navn">Navn</label>
+            <input id="navn" name="navn" type="text" required maxlength="200" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="epost">E-post</label>
+            <input id="epost" name="epost" type="email" required maxlength="200" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="virksomhet">Virksomhet <span class="field__optional">Valgfritt</span></label>
+            <input id="virksomhet" name="virksomhet" type="text" maxlength="200" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="telefon">Telefon <span class="field__optional">Valgfritt</span></label>
+            <input id="telefon" name="telefon" type="tel" maxlength="50" autocomplete="tel" />
+          </div>
+        </div>
+
+        <!-- Hidden from people; the endpoint drops anything that fills it in -->
+        <div class="field field--trap" aria-hidden="true">
+          <label for="nettsted">Nettsted</label>
+          <input id="nettsted" name="nettsted" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--lg">Send</button>
+        <p class="form__note">Vi bruker opplysningene bare til å svare deg. <a href="/privacy">Les om personvern</a>.</p>
+      </form>
+
+      <aside class="form-aside">
+        <h2>Dette skjer etterpå</h2>
+        <ol>
+          <li><b>Svar innen en arbeidsdag.</b> Vi leser det dere har skrevet og spør om det vi trenger å vite.</li>
+          <li><b>Et arbeidsmøte.</b> Vi ser på arbeidet og systemene sammen med dem som gjør det i dag.</li>
+          <li><b>Et forslag med pris.</b> Hva agenten tar over, hva som blir hos dere, og hva det koster å bygge og drifte.</li>
+        </ol>
+        <p>Vil du heller skrive selv? <a href="mailto:hei@okane.no">hei@okane.no</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<script is:inline>
+  // The endpoint redirects back here with ?feil= when a submission fails
+  (function () {
+    var messages = {
+      skjema: 'Noe mangler i skjemaet. Fyll ut hva dere vil automatisere, navnet ditt og en gyldig e-postadresse.',
+      sending: 'Vi fikk ikke sendt skjemaet. Prøv igjen om litt, eller skriv til hei@okane.no.',
+      grense: 'Du har sendt flere skjema på kort tid. Vent noen minutter, eller skriv til hei@okane.no.',
+    };
+    var key = new URLSearchParams(location.search).get('feil');
+    var el = document.getElementById('form-error');
+    if (key && messages[key] && el) {
+      el.textContent = messages[key];
+      el.hidden = false;
+    }
+  })();
+</script>

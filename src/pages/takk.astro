@@ -1,0 +1,27 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+---
+
+<Layout title="Takk · Okane" description="Vi har fått henvendelsen din og svarer innen en arbeidsdag." noindex>
+  <Header ctaLabel="Kontakt oss" ctaHref="mailto:hei@okane.no" ctaEvent="kontakt" />
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__headline hero__headline--page">
+        <span>Takk.</span><br>
+        <em>Vi har fått det.</em>
+      </h1>
+      <p class="hero__sub">
+        Vi leser det dere har skrevet og svarer innen en arbeidsdag, fra hei@okane.no. Mens du venter, kan du se hvordan agentene våre jobber.
+      </p>
+      <div class="hero__cta">
+        <a href="/#produkter" class="btn btn--primary btn--lg">Se agentene våre</a>
+        <a href="/" class="btn btn--secondary btn--lg">Til forsiden</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
