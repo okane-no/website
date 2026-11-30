@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
 
+# One deploy at a time. Parallel runs raced, and an older commit could finish rolling out after the
+# newest one. A run that has started finishes its rollout; of the runs waiting behind it, only the
+# newest is kept.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 env:
   IMAGE: ghcr.io/okane-no/website
 
