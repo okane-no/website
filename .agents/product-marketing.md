@@ -1,14 +1,14 @@
 # Product Marketing Context
 
-**Document version:** v4
+**Document version:** v5
 **Last updated:** 2026-11-30
 
 Drafted from okane.no's copy (redesign and Brage page), the product repos and what is known about Okane's customers and partners. Items marked **OPEN** need the founders' answer; nothing marked open should be stated as fact in copy.
 
 ## Product Overview
 **One-liner:** A Norwegian company that builds AI agents for professional work, with a source on every answer, and runs them in Norway.
-**What it does:** Okane builds AI agents that do routine professional work (answer from documents, fill in forms, compare terms) and stays on to run them. Two agents lead the site, with the platform under them: Brage (drafts Altinn filings from a company's documents and answers questions about them, with sources), Agnes (assistant for insurance advisors: questions about policy terms with sources, side-by-side coverage comparison, reads the customer's current policy) and NAIP (the platform, not an agent: open language models behind an OpenAI-compatible API, run in Norway by a Norwegian company; also at naip.okane.no). Digital Mailroom (sold through Canon as "Altinn Downloader") is still run and sold, as a secondary line. Okane Commerce is no longer showcased as a product (header, footer, product section); /commerce and the e-commerce service page remain. Websites, e-commerce and apps remain services but are no longer the headline.
-**Product category:** AI agents for Norwegian businesses. Buyers of custom agents search for "AI-agent", "KI-assistent", "KI på egne dokumenter". Product buyers search for the problem: Altinn-skjema, aksjonærregisteroppgave, privat språkmodell (Brage); vilkårssammenligning, forsikringsvilkår, verktøy for forsikringsrådgivere (Agnes); norsk språkmodell, OpenAI-alternativ i Norge, datasuverenitet KI (NAIP).
+**What it does:** Okane builds AI agents that do routine professional work (answer from documents, fill in forms, compare terms) and stays on to run them. Three agents lead the site, with the platform under them: Brage (drafts Altinn filings from a company's documents and answers questions about them, with sources), Agnes (AML agent for businesses covered by hvitvaskingsloven: customer due diligence with roles and beneficial owners, sanctions and PEP screening, risk assessment with sources, ongoing monitoring, draft reports to Økokrim), Henry (assistant for insurance advisors: questions about policy terms with sources, side-by-side coverage comparison, reads the customer's current policy) and NAIP (the platform, not an agent: open language models behind an OpenAI-compatible API, run in Norway by a Norwegian company; also at naip.okane.no). Digital Mailroom (sold through Canon as "Altinn Downloader") is still run and sold, as a secondary line. Okane Commerce is no longer showcased as a product (header, footer, product section); /commerce and the e-commerce service page remain. Websites, e-commerce and apps remain services but are no longer the headline.
+**Product category:** AI agents for Norwegian businesses. Buyers of custom agents search for "AI-agent", "KI-assistent", "KI på egne dokumenter". Product buyers search for the problem: Altinn-skjema, aksjonærregisteroppgave, privat språkmodell (Brage); vilkårssammenligning, forsikringsvilkår, verktøy for forsikringsrådgivere (Henry); hvitvasking, kundetiltak, AML-verktøy, PEP-sjekk, reelle rettighetshavere (Agnes); norsk språkmodell, OpenAI-alternativ i Norge, datasuverenitet KI (NAIP).
 **Product type:** Service (fixed-price projects plus ongoing operations) and B2B software (products).
 **Business model:** Projects quoted at a fixed price before work starts; most clients continue on a running operations agreement. Products are subscriptions, Digital Mailroom resold by Canon Norway. **OPEN:** price ranges, product pricing.
 
@@ -37,7 +37,8 @@ Drafted from okane.no's copy (redesign and Brage page), the product repos and wh
 | IT lead | Maintainability, security, no lock-in | Fragile integrations nobody understands | Boring, proven tech; documented; full access |
 | Partner (Canon) | A product they can sell and support | Needs a reliable supplier behind their brand | A product we run in production every day |
 | IT- or security lead (IT-sjef, sikkerhetsansvarlig, personvernombud) | Where data goes, who sees what, what the supplier can read | Staff paste documents into ChatGPT; a public AI service is a GDPR and confidentiality question nobody has answered | Brage runs on a model in your own infrastructure (Ollama) or an endpoint you choose; search follows Entra ID groups and SharePoint permissions; every answer cites its document |
-| Insurance advisor / agency lead (rådgiver, franchiseleder, megler) | Answering correctly while the customer is on the line; winning against a cheaper competitor | Terms are long, differ per insurer and change; answers rely on memory or a PDF search | Agnes answers from the terms with the clause shown, compares insurers on human-approved facts, never promises cover for a specific loss |
+| Insurance advisor / agency lead (rådgiver, franchiseleder, megler) | Answering correctly while the customer is on the line; winning against a cheaper competitor | Terms are long, differ per insurer and change; answers rely on memory or a PDF search | Henry answers from the terms with the clause shown, compares insurers on human-approved facts, never promises cover for a specific loss |
+| Hvitvaskingsansvarlig (accounting, audit, law, real estate, finance) | Meeting hvitvaskingsloven without drowning in manual checks; being ready for an inspection | Customer due diligence and monitoring done by hand in Brreg, spreadsheets and email; documentation scattered | Agnes does the checks and writes the documentation as it goes; a person decides risk, refusals and reports |
 | Developer or DPO choosing an LLM provider | Data sovereignty, OpenAI compatibility, NOK pricing | US providers fall under foreign law even in a Norwegian region | NAIP: every layer Norwegian, change one line (base_url), no content stored |
 
 ## Problems & Pain Points
@@ -56,7 +57,8 @@ Drafted from okane.no's copy (redesign and Brage page), the product repos and wh
 **Secondary:** Platforms (Shopify, WooCommerce) plus plugins; Altinn integration specialists — the platform covers part of the job and leaves the integrations.
 **Indirect:** Hiring developers in-house; doing it by hand.
 **AI search and Q&A:** Microsoft 365 Copilot (searches SharePoint, but on Microsoft's cloud and licence per seat), ChatGPT Enterprise/Team with file upload (documents leave for OpenAI), building RAG in-house — each either sends data to a US provider or needs a team to build and run.
-**Insurance advisor tools (Agnes):** the insurers' own intranets and PDF search; generic ChatGPT/Copilot (no approved comparison data, no clause citations).
+**AML tools (Agnes):** manual checks in Brreg plus spreadsheets; screening-only services that flag hits but leave the assessment and documentation to the customer.
+**Insurance advisor tools (Henry):** the insurers' own intranets and PDF search; generic ChatGPT/Copilot (no approved comparison data, no clause citations).
 **LLM APIs (NAIP):** OpenAI, Azure OpenAI and other US clouds in a Nordic region (residency without sovereignty); self-hosting open models (needs GPUs and a team).
 **Partner, not competitor:** Atlas Document Intelligence (Docned, resold by Canon). Brage and Digital Mailroom must not be positioned as inbound document capture (OCR, invoice processing, extraction, verification queues); Brage is outbound filings and Q&A.
 
@@ -85,7 +87,8 @@ Drafted from okane.no's copy (redesign and Brage page), the product repos and wh
 | "Hvem ser hva?" (Brage) | Each document keeps its access groups. Search and chat only use documents the person's Entra ID groups or a direct share allow; SharePoint permissions can be read through Graph |
 | "Finner KI-en på svar?" (Brage) | It cites the document for each claim, and says so when the documents don't hold the answer. Click the source and check |
 | "Is a local model good enough?" (Brage) | Small open models are slower and weaker than the largest cloud models; that's the trade for keeping data in-house. The model is a setting, so you can start private and change. **OPEN:** which model and hardware we recommend for a pilot |
-| "Kan Agnes si om skaden er dekket?" (Agnes) | No. It shows what the terms say and the clause; claims decides cover. Never claim otherwise |
+| "Erstatter Agnes den hvitvaskingsansvarlige?" (Agnes) | No. Agnes investigates and documents; a person decides risk class, refusals and reports to Økokrim. Never imply Agnes files reports itself |
+| "Kan Henry si om skaden er dekket?" (Henry) | No. It shows what the terms say and the clause; claims decides cover. Never claim otherwise |
 | "Kan vi bruke GPT eller Claude gjennom NAIP?" (NAIP) | No, that would send data out of Norway. Open models chosen for Norwegian |
 
 **Anti-persona:** Companies wanting the cheapest one-off site with no ongoing relationship; enterprises needing large teams and procurement frameworks; anyone looking for inbound document capture (refer to Atlas via Canon); anyone who needs OCR of scanned paper (Brage reads PDF text and DOCX only).
@@ -150,10 +153,11 @@ Drafted from okane.no's copy (redesign and Brage page), the product repos and wh
 *Decisions and tested lessons. Newest first. Keep it to about 20 active entries.*
 | Date | Learning | Evidence | Applies to | Status |
 |------|----------|----------|------------|--------|
-| 2026-11-30 | NAIP is the platform the agents run on, never shown as a third agent: it gets its own row under Brage and Agnes, and copy says "agentene kan kjøre på NAIP" | Founder correction on website PR #60 | Front page, AI-agent page, ads | active |
-| 2026-11-30 | Okane is positioned as an AI-agent company. Brage, Agnes and NAIP are presented as available products; Mailroom and web/app services move to a secondary line; Okane Commerce is dropped from the product showcase | Founder decision (website PR "AI-agent identity") | Whole site, ads, outreach | active |
-| 2026-11-30 | Agnes screenshots and copy never name real insurers next to figures; the demo uses fictitious terms, shown as "Selskap A–D" | The demo's numbers are invented; naming Tryg/If/Gjensidige/Fremtind would misstate their products | Agnes page, Agnes ads | active |
-| 2026-11-30 | "Agnes" is the public name of the insurance-advisor product (repo: insurance-agent, Linear: Insurance Intelligence) | Assumed from the founder's brief; confirm | Agnes copy | watch |
+| 2026-11-30 | NAIP is the platform the agents run on, never shown as a third agent: it gets its own row under the agents, and copy says "agentene kan kjøre på NAIP" | Founder correction on website PR #60 | Front page, AI-agent page, ads | active |
+| 2026-11-30 | Okane is positioned as an AI-agent company. Brage, Agnes, Henry and NAIP are presented as available products; Mailroom and web/app services move to a secondary line; Okane Commerce is dropped from the product showcase | Founder decision (website PR "AI-agent identity") | Whole site, ads, outreach | active |
+| 2026-11-30 | Henry screenshots and copy never name real insurers next to figures; the demo uses fictitious terms, shown as "Selskap A–D" | The demo's numbers are invented; naming Tryg/If/Gjensidige/Fremtind would misstate their products | Henry page, Henry ads | active |
+| 2026-11-30 | Agnes is the AML agent; Henry is the insurance-advisor product (repo insurance-agent, Linear "Insurance Intelligence"). Agnes has no spec or repo yet; its page is written from hvitvaskingsloven and Brage's AML workflows | Founder correction on website PR #60 | Agnes and Henry copy | active |
+| 2026-11-30 | Do not claim a fixed price or that the customer owns the code for agents. Pitch hosting instead: the agent runs where their systems are (their cloud or their own servers), or on NAIP | Founder correction on website PR #60 | Front page, AI-agent page, FAQ | active |
 | 2026-11-24 | Brage's Q&A side is marketed as "spørsmål og svar på egne dokumenter" on a private model, on its own page (/brage/privat-ki); "Org Brain" stays internal | Website PR stacked on #54; search intent differs from /brage's Altinn-form intent | Brage page, AI-agenter, ads | watch |
 | 2026-11-24 | Brage copy may claim what Brage is being built to do (all 34 forms filed, per-person access), as long as the page says it's a pilot | Founder decision: Brage is built out fast and the page must win pilot customers | Brage page, Brage ads and outreach | active |
 | 2026-11-24 | Keep Brage on outbound filings and Q&A; never pitch inbound capture | Canon resells Atlas and would drop Brage on overlap | Brage, Digital Mailroom copy | active |
@@ -161,6 +165,7 @@ Drafted from okane.no's copy (redesign and Brage page), the product repos and wh
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v5 (2026-11-30) — Agnes is the AML agent and Henry the insurance-advisor agent; AML persona, competitors and objection added; no fixed-price or code-ownership claims for agents; hosting pitched as their cloud or own servers.
 - v4 (2026-11-30) — Repositioned as an AI-agent company: one-liner, product overview and category; Agnes and NAIP added (personas, competitors, objections); learnings on the founder decision and anonymised Agnes screenshots.
 - v3 (2026-11-24) — Brage Q&A and private-LLM positioning: product overview, IT/security persona, AI competitors, differentiation, objections (OpenAI, who sees what, made-up answers, local model quality), customer language and glossary (Org Brain kept internal).
 - v2 (2026-11-24) — Learnings: Brage copy may make forward-looking claims during the pilot, by founder decision.

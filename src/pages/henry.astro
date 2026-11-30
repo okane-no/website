@@ -7,46 +7,46 @@ import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
 import Zoom from '~/components/ui/Zoom.astro';
 import { mailto, prompts } from '~/lib/contact';
-import kundecase from '~/assets/produkter/agnes/kundecase.webp';
-import sammenligning from '~/assets/produkter/agnes/sammenligning.webp';
-import polise from '~/assets/produkter/agnes/polise.webp';
+import kundecase from '~/assets/produkter/henry/kundecase.webp';
+import sammenligning from '~/assets/produkter/henry/sammenligning.webp';
+import polise from '~/assets/produkter/henry/polise.webp';
 
-const demo = mailto('Demo Agnes', prompts.agnesDemo);
+const demo = mailto('Demo Henry', prompts.henryDemo);
 
 const faq = [
   {
-    q: 'Kan Agnes si om kundens skade er dekket?',
-    a: 'Nei. Agnes forklarer hva vilkårene sier og viser punktet, men avgjør aldri om en bestemt skade er dekket. Det er skadebehandlingens jobb, og Agnes sier det til rådgiveren når spørsmålet går dit.',
+    q: 'Kan Henry si om kundens skade er dekket?',
+    a: 'Nei. Henry forklarer hva vilkårene sier og viser punktet, men avgjør aldri om en bestemt skade er dekket. Det er skadebehandlingens jobb, og Henry sier det til rådgiveren når spørsmålet går dit.',
   },
   {
     q: 'Hvor kommer vilkårene fra?',
-    a: 'Fra selskapenes vilkårsdokumenter, lastet inn med versjon og dato. Hvert svar viser hvilken versjon det bygger på, og Agnes følger med når et selskap endrer vilkårene sine.',
+    a: 'Fra selskapenes vilkårsdokumenter, lastet inn med versjon og dato. Hvert svar viser hvilken versjon det bygger på, og Henry følger med når et selskap endrer vilkårene sine.',
   },
   {
     q: 'Hvordan vet jeg at sammenligningen stemmer?',
     a: 'Sammenligningene bygger bare på fakta en person har godkjent mot vilkårsdokumentet. Språkmodellen leser og foreslår, men er aldri kilden til et tall i tabellen. Klikk en verdi for å se vilkårspunktet.',
   },
   {
-    q: 'Gir Agnes råd om pris?',
-    a: 'Nei. Pris avhenger av kunden, så Agnes holder den utenfor og minner deg om å hente tilbud før du anbefaler.',
+    q: 'Gir Henry råd om pris?',
+    a: 'Nei. Pris avhenger av kunden, så Henry holder den utenfor og minner deg om å hente tilbud før du anbefaler.',
   },
   {
     q: 'Hvor kjører språkmodellen?',
     a: 'På <a href="/naip">NAIP</a>, i Norge, med mindre dere velger noe annet. Kundens forsikringsbevis og spørsmålene dine forlater da ikke landet.',
   },
   {
-    q: 'Hvilke forsikringer dekker Agnes?',
+    q: 'Hvilke forsikringer dekker Henry?',
     a: 'Bil, hus, innbo og reise hos de største norske skadeforsikringsselskapene. Fortell oss hvilke produkter dere selger, så viser vi dem i demoen.',
   },
 ];
 ---
 
 <Layout
-  title="Agnes – vilkårene på et øyeblikk, for forsikringsrådgivere"
-  description="Agnes svarer forsikringsrådgivere om dekning, egenandel og unntak, sammenligner selskapene side om side og leser kundens forsikringsbevis. Hvert svar viser vilkårspunktet."
-  schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/agnes#app", "name": "Agnes", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nb", "url": "https://okane.no/agnes", "description": "Assistent for forsikringsrådgivere: spørsmål om vilkår med kilde, sammenligning av dekninger mellom selskaper og analyse av kundens forsikringsbevis.", "featureList": ["Spørsmål og svar om forsikringsvilkår, med dokument, side og avsnitt", "Sammenligning av dekninger side om side, bygget på godkjente fakta", "Leser kundens forsikringsbevis og sammenligner med eget selskap", "Svar på kundens innvendinger, med belegg i vilkårene", "Følger endringer i vilkårene mellom versjoner", "Kan kjøre på språkmodeller i Norge (NAIP)"], "publisher": {"@id": "https://okane.no/#org"}}]}
+  title="Henry – vilkårene på et øyeblikk, for forsikringsrådgivere"
+  description="Henry svarer forsikringsrådgivere om dekning, egenandel og unntak, sammenligner selskapene side om side og leser kundens forsikringsbevis. Hvert svar viser vilkårspunktet."
+  schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/henry#app", "name": "Henry", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nb", "url": "https://okane.no/henry", "description": "Assistent for forsikringsrådgivere: spørsmål om vilkår med kilde, sammenligning av dekninger mellom selskaper og analyse av kundens forsikringsbevis.", "featureList": ["Spørsmål og svar om forsikringsvilkår, med dokument, side og avsnitt", "Sammenligning av dekninger side om side, bygget på godkjente fakta", "Leser kundens forsikringsbevis og sammenligner med eget selskap", "Svar på kundens innvendinger, med belegg i vilkårene", "Følger endringer i vilkårene mellom versjoner", "Kan kjøre på språkmodeller i Norge (NAIP)"], "publisher": {"@id": "https://okane.no/#org"}}]}
 >
-  <Header ctaLabel="Be om en demo" ctaHref="#kontakt" ctaEvent="demo-agnes" />
+  <Header ctaLabel="Be om en demo" ctaHref="#kontakt" ctaEvent="demo-henry" />
 
   <section class="hero">
     <div class="container">
@@ -56,15 +56,15 @@ const faq = [
 
       <h1 class="hero__headline hero__headline--page">
         <span>Svaret står i vilkårene.</span><br>
-        <em>Agnes finner det mens kunden venter.</em>
+        <em>Henry finner det mens kunden venter.</em>
       </h1>
 
       <p class="hero__sub">
-        Agnes er en assistent for forsikringsrådgivere. Spør om dekning, egenandel og unntak, sammenlign selskapene side om side, eller last opp kundens forsikringsbevis og se hva kunden har i dag. Hvert svar viser vilkårspunktet det bygger på.
+        Henry er en assistent for forsikringsrådgivere. Spør om dekning, egenandel og unntak, sammenlign selskapene side om side, eller last opp kundens forsikringsbevis og se hva kunden har i dag. Hvert svar viser vilkårspunktet det bygger på.
       </p>
 
       <div class="hero__cta">
-        <a href={demo} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="demo-agnes">Be om en demo</a>
+        <a href={demo} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="demo-henry">Be om en demo</a>
         <a href="#sammenligning" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-sammenligning">Se en sammenligning</a>
       </div>
 
@@ -83,7 +83,7 @@ const faq = [
           <div class="preview__body preview__body--shot">
             <Image
               src={kundecase}
-              alt="Agnes leser behovene til en kunde med ny elbil som kjører mye i utlandet, og sammenligner leiebil, veihjelp, maskinskade, elbilbatteri og ladeutstyr hos fire selskaper"
+              alt="Henry leser behovene til en kunde med ny elbil som kjører mye i utlandet, og sammenligner leiebil, veihjelp, maskinskade, elbilbatteri og ladeutstyr hos fire selskaper"
               widths={[760, 1200, 2000, 2880]}
               sizes="(max-width: 880px) 100vw, 1100px"
               loading="eager"
@@ -100,7 +100,7 @@ const faq = [
         <div class="block__sub-wrap">
           <h2 class="block__title">Det rådgiveren spør om,<br>besvart fra vilkårene.</h2>
           <p class="block__sub">
-            Vilkårene er lange, de endres, og hvert selskap formulerer seg ulikt. Agnes har lest dem alle og viser deg punktet, så du kan svare kunden med en gang og stå for svaret.
+            Vilkårene er lange, de endres, og hvert selskap formulerer seg ulikt. Henry har lest dem alle og viser deg punktet, så du kan svare kunden med en gang og stå for svaret.
           </p>
         </div>
       </header>
@@ -109,7 +109,7 @@ const faq = [
         <div class="cap">
           <div class="cap__body">
             <h4>Spør om vilkårene</h4>
-            <p>«Dekker vi maskinskade på en ni år gammel bil?» Agnes svarer med dokument, side og avsnitt. Står det ikke i vilkårene, sier den det.</p>
+            <p>«Dekker vi maskinskade på en ni år gammel bil?» Henry svarer med dokument, side og avsnitt. Står det ikke i vilkårene, sier den det.</p>
           </div>
         </div>
         <div class="cap">
@@ -121,13 +121,13 @@ const faq = [
         <div class="cap">
           <div class="cap__body">
             <h4>Les kundens forsikringsbevis</h4>
-            <p>Last opp beviset kunden har i dag. Agnes leser bil, pris og dekninger og viser hvor deres produkt er bedre, likt eller dårligere.</p>
+            <p>Last opp beviset kunden har i dag. Henry leser bil, pris og dekninger og viser hvor deres produkt er bedre, likt eller dårligere.</p>
           </div>
         </div>
         <div class="cap">
           <div class="cap__body">
             <h4>Svar på innvendingen</h4>
-            <p>«Kunden sier konkurrenten er billigere.» Agnes finner dekningene som skiller produktene, med belegg i vilkårene, og spørsmålene du bør stille kunden.</p>
+            <p>«Kunden sier konkurrenten er billigere.» Henry finner dekningene som skiller produktene, med belegg i vilkårene, og spørsmålene du bør stille kunden.</p>
           </div>
         </div>
         <div class="cap">
@@ -139,7 +139,7 @@ const faq = [
         <div class="cap">
           <div class="cap__body">
             <h4>Følg med på endringer</h4>
-            <p>Agnes henter nye versjoner av vilkårene og viser hva som er endret, så du ikke selger på et punkt som gjaldt i fjor.</p>
+            <p>Henry henter nye versjoner av vilkårene og viser hva som er endret, så du ikke selger på et punkt som gjaldt i fjor.</p>
           </div>
         </div>
       </div>
@@ -164,7 +164,7 @@ const faq = [
             <div class="preview__url">Sammenligning</div>
           </div>
           <div class="preview__body preview__body--shot">
-            <Image src={sammenligning} alt="Agnes sammenligner standard egenandel, leiebil ved skade og veihjelp hos fire selskaper, med det beste per rad markert i grønt" widths={[760, 1200, 2000]} sizes="(max-width: 880px) 100vw, 560px" />
+            <Image src={sammenligning} alt="Henry sammenligner standard egenandel, leiebil ved skade og veihjelp hos fire selskaper, med det beste per rad markert i grønt" widths={[760, 1200, 2000]} sizes="(max-width: 880px) 100vw, 560px" />
           </div>
         </div>
         <div class="preview">
@@ -173,7 +173,7 @@ const faq = [
             <div class="preview__url">Kundens forsikringsbevis</div>
           </div>
           <div class="preview__body preview__body--shot">
-            <Image src={polise} alt="Agnes har lest kundens forsikringsbevis for en Tesla Model Y og viser for hver dekning om den er bedre, lik eller dårligere hos rådgiverens selskap" widths={[760, 1200, 2000]} sizes="(max-width: 880px) 100vw, 560px" />
+            <Image src={polise} alt="Henry har lest kundens forsikringsbevis for en Tesla Model Y og viser for hver dekning om den er bedre, lik eller dårligere hos rådgiverens selskap" widths={[760, 1200, 2000]} sizes="(max-width: 880px) 100vw, 560px" />
           </div>
         </div>
       </div>
@@ -188,7 +188,7 @@ const faq = [
         <div class="block__sub-wrap">
           <h2 class="block__title">Beslutningsstøtte.<br>Rådgiveren gir rådet.</h2>
           <p class="block__sub">
-            Agnes gjør rådgiveren raskere og tryggere i samtalen. Kunden snakker fortsatt med et menneske.
+            Henry gjør rådgiveren raskere og tryggere i samtalen. Kunden snakker fortsatt med et menneske.
           </p>
         </div>
       </header>
@@ -197,7 +197,7 @@ const faq = [
         <div class="cap">
           <div class="cap__body">
             <h4>Lover aldri dekning</h4>
-            <p>Agnes sier aldri at en bestemt skade er dekket ut fra generelle vilkår. Den viser hva vilkårene sier, og hva du må sjekke.</p>
+            <p>Henry sier aldri at en bestemt skade er dekket ut fra generelle vilkår. Den viser hva vilkårene sier, og hva du må sjekke.</p>
           </div>
         </div>
         <div class="cap">
@@ -216,12 +216,12 @@ const faq = [
     </div>
   </section>
 
-  <FAQ title="Spørsmål om Agnes." sub="Det rådgivere og ledere spør om før de tar i bruk Agnes." items={faq} />
+  <FAQ title="Spørsmål om Henry." sub="Det rådgivere og ledere spør om før de tar i bruk Henry." items={faq} />
 
   <CTA
-    title="Se Agnes svare på et av kundecasene deres."
-    text="Fortell hvilket selskap dere selger for og hva kundene oftest spør om, så viser vi Agnes på de spørsmålene."
-    primary={{ label: 'Be om en demo', href: demo, event: 'demo-agnes' }}
+    title="Se Henry svare på et av kundecasene deres."
+    text="Fortell hvilket selskap dere selger for og hva kundene oftest spør om, så viser vi Henry på de spørsmålene."
+    primary={{ label: 'Be om en demo', href: demo, event: 'demo-henry' }}
     secondary={{ label: 'Les vanlige spørsmål', href: '#faq', event: 'les-faq' }}
   />
 

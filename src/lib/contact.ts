@@ -18,6 +18,7 @@ export const prompts = {
   brageDemo:['Hvilke skjema sender dere inn i dag?', 'Når passer det med en demo?'],
   altinn: ['Hva vil dere hente fra eller sende til Altinn?', 'Hvilke systemer skal det kobles til?', 'Når trenger dere det?'],
   agent: ['Hvilket arbeid vil dere automatisere?', 'Hvor ligger dokumentene og dataene som trengs?', 'Hvor skal språkmodellen kjøre (NAIP, egne servere, annet)?'],
-  agnesDemo: ['Hvilket selskap selger dere for?', 'Hvor mange rådgivere er dere?', 'Når passer det med en demo?'],
+  agnesDemo: ['Hva slags virksomhet er dere (regnskap, revisjon, advokat, eiendom, finans)?', 'Omtrent hvor mange kunder følger dere opp?', 'Når passer det med en demo?'],
+  henryDemo: ['Hvilket selskap selger dere for?', 'Hvor mange rådgivere er dere?', 'Når passer det med en demo?'],
   naip: ['Hva skal dere bygge på NAIP?', 'Hvilke modeller bruker dere i dag?', 'Omtrent hvor mye trafikk (forespørsler eller tokens per måned)?'],
 };

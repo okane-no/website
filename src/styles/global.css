@@ -549,8 +549,6 @@ section.block { padding: var(--space-24) 0; border-top: 1px solid var(--border-s
 .codecard pre { margin: 0; padding: var(--space-5) var(--space-6); overflow-x: auto; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.7; }
 .codecard mark { background: var(--o-moss); color: inherit; border-radius: 3px; padding: 0 2px; }
 [data-theme="dark"] .codecard mark { background: #234434; }
-.pcards--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 880px) { .pcards--two { grid-template-columns: 1fr; } }
 /* NAIP sits under the agents as the platform they run on, so it gets its own row instead of a card beside them */
 .platform { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: var(--space-8); align-items: center; margin-top: var(--space-10); padding: var(--space-6) var(--space-8); background: var(--bg-subtle); border-radius: var(--radius-lg); color: var(--text-primary); }
 .platform:hover { text-decoration: none; color: var(--text-primary); }
