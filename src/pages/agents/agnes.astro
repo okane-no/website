@@ -3,7 +3,12 @@ import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
 import FAQ from '~/components/sections/FAQ.astro';
+import { Image } from 'astro:assets';
 import CTA from '~/components/sections/CTA.astro';
+import Zoom from '~/components/ui/Zoom.astro';
+import kundetiltak from '~/assets/produkter/agnes/kundetiltak.webp';
+import oppfolging from '~/assets/produkter/agnes/oppfolging.webp';
+import rapport from '~/assets/produkter/agnes/rapport.webp';
 
 
 const faq = [
@@ -58,6 +63,24 @@ const faq = [
         <span><b>Løpende</b> oppfølging</span>
         <span><b>Språkmodell</b> i Norge</span>
       </div>
+
+      <div class="hero__device">
+        <div class="preview">
+          <div class="preview__bar">
+            <div class="lights"><span></span><span></span><span></span></div>
+            <div class="preview__url">Kundetiltak</div>
+          </div>
+          <div class="preview__body preview__body--shot">
+            <Image
+              src={kundetiltak}
+              alt="Agnes har gjort kundetiltak på et eiendomsselskap: reelle rettighetshavere fra registeret, sjekk mot sanksjonslister og PEP med ett treff, og et forslag om middels risiko med kilde på hver faktor"
+              widths={[760, 1200, 2000, 2880]}
+              sizes="(max-width: 880px) 100vw, 1100px"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -110,6 +133,29 @@ const faq = [
           </div>
         </div>
       </div>
+
+      <div class="shot-pair reveal" style="margin-top: var(--space-12)">
+        <div class="preview">
+          <div class="preview__bar">
+            <div class="lights"><span></span><span></span><span></span></div>
+            <div class="preview__url">Løpende oppfølging</div>
+          </div>
+          <div class="preview__body preview__body--shot">
+            <Image src={oppfolging} alt="Agnes lister endringer hos kundene fra nattens sjekk: ny reell rettighetshaver, treff på EUs sanksjonsliste, nytt styre og kontantinnskudd like under terskelen, med risiko og status for hver" widths={[760, 1200, 2000]} sizes="(max-width: 880px) 100vw, 560px" />
+          </div>
+        </div>
+        <div class="preview">
+          <div class="preview__bar">
+            <div class="lights"><span></span><span></span><span></span></div>
+            <div class="preview__url">Rapport til Økokrim</div>
+          </div>
+          <div class="preview__body preview__body--shot">
+            <Image src={rapport} alt="Et utkast til rapport til Økokrim om tre kontantinnskudd like under terskelen, med transaksjonene, en beskrivelse som bare bygger på dokumentene, og en påminnelse om at kunden ikke skal varsles" widths={[760, 1200, 2000]} sizes="(max-width: 880px) 100vw, 560px" />
+          </div>
+        </div>
+      </div>
+
+      <p class="start-terms">Skjermbildene viser fiktive kunder og transaksjoner.</p>
     </div>
   </section>
 
@@ -177,4 +223,5 @@ const faq = [
   />
 
   <Footer />
+  <Zoom />
 </Layout>
