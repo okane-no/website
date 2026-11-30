@@ -1,0 +1,171 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+import FAQ from '~/components/sections/FAQ.astro';
+import CTA from '~/components/sections/CTA.astro';
+import { mailto, prompts } from '~/lib/contact';
+
+const access = mailto('Tilgang til NAIP', prompts.naip);
+
+// Every layer a request passes through, top to bottom, as naip.okane.no lists them
+const stack = [
+  { layer: 'Selskap', body: 'Norsk aksjeselskap med norske eiere.' },
+  { layer: 'Avtaler', body: 'Norsk rett og norsk verneting. Databehandleravtalen er på norsk.' },
+  { layer: 'Drift og support', body: 'Driftet fra Norge av folk som svarer på norsk.' },
+  { layer: 'API og plattform', body: 'Gateway, nøkler, logger og vektorlager kjører i Norge.' },
+  { layer: 'Modeller', body: 'Åpne modeller på egne servere. Ingen kall til utenlandske KI-tjenester.' },
+  { layer: 'Datasenter', body: 'På norsk jord, drevet av norsk fornybar kraft.' },
+];
+
+// The highlighted line is the only change from code written against OpenAI
+const snippet = `from openai import OpenAI
+
+client = OpenAI(
+    <mark>base_url="https://api.naip.no/v1"</mark>,
+    api_key="naip-…",
+)
+
+svar = client.chat.completions.create(
+    model="borealis-27b",
+    messages=[{"role": "user", "content": "Oppsummer vedtaket."}],
+)`;
+
+const faq = [
+  {
+    q: 'Er ikke en norsk skyregion nok?',
+    a: 'Den sørger for at dataene lagres i Norge. Men er leverandøren eid fra et annet land, kan dataene likevel være underlagt det landets lover. I NAIP er selskapet, driften og underleverandørene norske.',
+  },
+  {
+    q: 'Kan vi bruke GPT eller Claude gjennom NAIP?',
+    a: 'Nei. Da ville dataene forlatt Norge. NAIP kjører åpne modeller, valgt for norsk språk og testet på bokmål og nynorsk.',
+  },
+  {
+    q: 'Hva skjer hvis en modell er nede?',
+    a: 'Forespørselen rutes til en annen server med samme modell i det norske oppsettet. Den sendes aldri til en tjeneste utenfor Norge.',
+  },
+  {
+    q: 'Lagrer dere det vi sender?',
+    a: 'Nei. Loggen har nøkkel, modell, tid og antall tokens, men ikke innholdet i forespørselen eller svaret.',
+  },
+  {
+    q: 'Hvordan kommer vi i gang?',
+    a: 'Send oss en e-post. Dere får en API-nøkkel, og kode som bruker OpenAI-SDK-ene, virker så snart dere har byttet <code>base_url</code>.',
+  },
+];
+---
+
+<Layout
+  title="NAIP – språkmodeller driftet i Norge, med OpenAI-kompatibelt API"
+  description="NAIP gir åpne språkmodeller bak et OpenAI-kompatibelt API, der selskapet, driften, modellene og datasenteret er norske. Bytt én linje i koden."
+  schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/naip#app", "name": "NAIP", "alternateName": "Norwegian AI Platform", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "url": "https://okane.no/naip", "sameAs": ["https://naip.okane.no/"], "description": "OpenAI-kompatibelt API for åpne språkmodeller, driftet i Norge av et norsk selskap.", "featureList": ["Chat completions, strømming og verktøykall", "Embeddings og reranking", "Strukturert output med JSON Schema", "API-nøkler, kvoter og rate limits per team", "Ingen lagring av innhold", "Priser i kroner"], "publisher": {"@id": "https://okane.no/#org"}}]}
+>
+  <Header ctaLabel="Be om tilgang" ctaHref="#kontakt" ctaEvent="tilgang-naip" />
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero__eyebrow">
+        <span>Produkt fra Okane</span>
+      </div>
+
+      <h1 class="hero__headline hero__headline--page">
+        <span>Språkmodeller</span><br>
+        <em>som aldri forlater Norge.</em>
+      </h1>
+
+      <p class="hero__sub">
+        NAIP er et OpenAI-kompatibelt API der hvert ledd er norsk: selskapet dere signerer med, datasenteret, modellene og folkene som drifter dem. Brage og Agnes kan kjøre på det, og det kan agentene deres også.
+      </p>
+
+      <div class="hero__cta">
+        <a href={access} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="tilgang-naip">Be om tilgang</a>
+        <a href="https://naip.okane.no/" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="naip-site">Les mer på naip.okane.no</a>
+      </div>
+
+      <div class="hero__meta">
+        <span><b>Bytt én linje</b> i koden</span>
+        <span><b>Ingen lagring</b> av innholdet</span>
+        <span><b>Priser</b> i kroner</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <header class="block__header reveal">
+        <div class="block__sub-wrap">
+          <h2 class="block__title">Bytt én linje.</h2>
+          <p class="block__sub">
+            Bruker dere OpenAI-SDK-ene, LangChain eller AI SDK i dag? Pek dem mot NAIP. Resten av koden er uendret, og feilene kommer i OpenAIs format, så SDK-ene oppfører seg som før.
+          </p>
+        </div>
+      </header>
+
+      <div class="codecard reveal">
+        <div class="preview__bar">
+          <div class="lights"><span></span><span></span><span></span></div>
+          <div class="preview__url">app.py</div>
+        </div>
+<pre><code set:html={snippet} /></pre>
+      </div>
+
+      <div class="caps reveal">
+        <div class="cap">
+          <div class="cap__body">
+            <h4>For utviklerne</h4>
+            <p>Chat completions med strømming og verktøykall, strukturert output med JSON Schema, embeddings og reranking for søk i egne dokumenter.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>For den som har ansvaret</h4>
+            <p>API-nøkler med kvote og rate limit per team, en logg over hvem som brukte hvilken modell, og ingen lagring av innholdet.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Laget for norsk</h4>
+            <p>En kort liste åpne modeller, valgt og testet på bokmål og nynorsk, blant annet Borealis fra Nasjonalbiblioteket.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <header class="block__header reveal">
+        <div class="block__sub-wrap">
+          <h2 class="block__title">Norsk i hvert ledd.</h2>
+          <p class="block__sub">
+            En norsk skyregion avgjør hvor dataene ligger, men ikke hvem som eier leverandøren eller hvilke lover den må følge. I NAIP ligger ingen ledd i kjeden utenfor Norge.
+          </p>
+        </div>
+      </header>
+
+      <div class="table-wrap reveal">
+        <table class="table">
+          <tbody>
+            {stack.map((s) => (
+              <tr>
+                <th scope="row">{s.layer}</th>
+                <td>{s.body}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <FAQ title="Spørsmål om NAIP." sub="Det utviklere og personvernombud spør om først." items={faq} />
+
+  <CTA
+    title="Bygg der dataene deres hører hjemme."
+    text="Fortell hva dere vil bygge og hvilke modeller dere bruker i dag, så får dere en API-nøkkel og et forslag til modell."
+    primary={{ label: 'Be om tilgang', href: access, event: 'tilgang-naip' }}
+    secondary={{ label: 'Les mer på naip.okane.no', href: 'https://naip.okane.no/', event: 'naip-site' }}
+  />
+
+  <Footer />
+</Layout>
