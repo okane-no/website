@@ -14,24 +14,24 @@ interface Props {
 
 const defaults: Item[] = [
   {
-    q: 'Hva koster det?',
-    a: 'Det avhenger av omfanget, men du får alltid en konkret pris før vi starter, og vi sier ifra før noe endrer seg.',
+    q: 'Hva skjer når agenten tar feil?',
+    a: 'Du ser det før det får følger. Agenten viser kilden for hvert svar og hvert felt, lar feltet stå tomt når den ikke finner belegg, og et menneske godkjenner før noe sendes.',
+  },
+  {
+    q: 'Sender dere dataene våre til OpenAI?',
+    a: 'Bare hvis dere velger det. Agentene kan kjøre på <a href="/naip">NAIP</a>, der modellene, GPU-ene og driften er i Norge, eller på en språkmodell på deres egne servere.',
+  },
+  {
+    q: 'Hva koster en AI-agent?',
+    a: 'Du får en fast pris for å bygge agenten etter et arbeidsmøte, før vi starter. Bruken av språkmodellen kommer i tillegg, og vi anslår den i forslaget. Brage og Agnes har egne abonnement.',
   },
   {
     q: 'Hvem eier koden?',
-    a: 'Du. Alt vi bygger for deg leveres med full tilgang til kildekode, data og infrastruktur. Ingen innlåsing.',
-  },
-  {
-    q: 'Kan dere ta over et eksisterende system?',
-    a: 'Ja. Vi starter med en gjennomgang av det du har, så du får en ærlig vurdering av tilstanden og en plan for veien videre.',
+    a: 'Du. En agent vi bygger for deg, leveres med full tilgang til kildekode, data og infrastruktur. Ingen innlåsing.',
   },
   {
     q: 'Tilbyr dere drift og vedlikehold?',
-    a: 'Ja. Vi drifter egne produkter hver dag, så overvåking og beredskap er allerede på plass. Etter lansering kan vi fortsette på en løpende avtale.',
-  },
-  {
-    q: 'Hvilke teknologier bruker dere?',
-    a: 'Moderne, men kjedelige med vilje. Velprøvd åpen kildekode fremfor eksperimenter, slik at løsningen kan vedlikeholdes av flere enn oss.',
+    a: 'Ja. Vi drifter egne agenter og produkter hver dag, så overvåking og beredskap er allerede på plass. Etter lansering kan vi fortsette på en løpende avtale.',
   },
   {
     q: 'Hvor raskt kan dere starte?',

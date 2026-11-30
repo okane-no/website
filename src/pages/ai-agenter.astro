@@ -2,14 +2,14 @@
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
-import Proof from '~/components/sections/Proof.astro';
+import Products from '~/components/sections/Products.astro';
+import Principles from '~/components/sections/Principles.astro';
 import Process from '~/components/sections/Process.astro';
 import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
 import { mailto, prompts } from '~/lib/contact';
-import bragePreview from '~/assets/produkter/brage/skjema.webp';
 
-const contact = mailto('AI-agenter', prompts.project);
+const contact = mailto('AI-agent', prompts.agent);
 
 const faq = [
   {
@@ -50,12 +50,12 @@ const faq = [
       </h1>
 
       <p class="hero__sub">
-        Vi bygger AI-agenter som svarer på spørsmål, fyller ut skjema og holder systemene dine oppdatert. Hver handling logges med kilde, og et menneske godkjenner der det trengs.
+        Vi bygger AI-agenter som svarer på spørsmål, fyller ut skjema og holder systemene dine oppdatert. Hver handling logges med kilde, og et menneske godkjenner der det trengs. Brage, Agnes og NAIP er bygget på samme måte, og dere kan bruke dem som de er eller bygge videre fra dem.
       </p>
 
       <div class="hero__cta">
         <a href={contact} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
-        <a href="/brage" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-brage">Se Brage</a>
+        <a href="#produkter" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-produktene">Se agentene våre</a>
       </div>
     </div>
   </section>
@@ -100,15 +100,9 @@ const faq = [
     </div>
   </section>
 
-  <Proof
-    title="Brage fyller ut offentlige skjema fra dokumentene deres."
-    text="Brage er vår egen agent. Den fyller ut skjema i Altinn med kilde på hvert felt og svarer på spørsmål om dokumentene. En saksbehandler godkjenner før noe sendes."
-    href="/brage"
-    label="Se Brage"
-    event="se-brage"
-    image={bragePreview}
-    alt="Et utkast til aksjonærregisteroppgaven i Brage, med kilde til hvert felt"
-  />
+  <Products />
+
+  <Principles />
 
   <Process />
 
@@ -118,7 +112,7 @@ const faq = [
     title="Hva gjør folkene dine på repeat?"
     text="Beskriv rutinearbeidet, så svarer vi med hva en agent kan ta over, og hva som fortsatt bør gjøres av mennesker."
     primary={{ label: 'Be om pris og plan', href: contact, event: 'pris-og-plan' }}
-    secondary={{ label: 'Se Brage', href: '/brage', event: 'se-brage' }}
+    secondary={{ label: 'Se agentene våre', href: '#produkter', event: 'se-produktene' }}
   />
 
   <Footer />
