@@ -9,8 +9,10 @@ const contact = mailto('Altinn Meldinger', prompts.altinn);
 ---
 
 <Layout
-  title="Altinn Meldinger: meldinger fra Altinn rett inn i egne systemer · Okane"
-  description="Vi henter meldinger og vedlegg fra Altinn-innboksen for alle selskapene dere har ansvar for, og leverer dem i arkivet, saksbehandlingssystemet, SharePoint eller e-posten."
+  title="Altinn-integrasjon for meldinger og vedlegg · Okane"
+  description="Vi henter meldinger og vedlegg fra Altinn for alle selskapene dere har ansvar for, og leverer dem i arkivet, saksbehandlingssystemet eller SharePoint."
+  breadcrumbs={[{ name: 'Integrasjoner', path: '/integrations' }, { name: 'Altinn Meldinger', path: '/integrations/altinn/correspondence' }]}
+  schema={[{"@type": "Service", "@id": "https://okane.no/integrations/altinn/correspondence#service", "name": "Altinn Meldinger", "serviceType": "Altinn-integrasjon", "url": "https://okane.no/integrations/altinn/correspondence", "description": "Henter meldinger og vedlegg fra Altinn for mange selskaper og leverer dem i virksomhetens egne systemer.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
   <Header ctaLabel="Be om pris og plan" ctaHref="#kontakt" ctaEvent="pris-og-plan" />
 
@@ -26,7 +28,7 @@ const contact = mailto('Altinn Meldinger', prompts.altinn);
       </h1>
 
       <p class="hero__sub">
-        Vi henter meldinger og vedlegg fra Altinn-innboksen for alle selskapene dere har ansvar for, og leverer dem der dere jobber: i arkivet, saksbehandlingssystemet, SharePoint eller e-posten. Ingen må logge inn i Altinn for å se om noe har kommet.
+        Vi henter meldinger og vedlegg fra Altinn-innboksen for alle selskapene dere har ansvar for, og leverer dem der dere jobber: i arkivet, saksbehandlingssystemet, SharePoint eller e-posten. Ingen trenger å logge inn i Altinn for å se om noe har kommet.
       </p>
 
       <div class="hero__cta">
@@ -36,7 +38,7 @@ const contact = mailto('Altinn Meldinger', prompts.altinn);
 
       <div class="hero__meta">
         <span><b>Alle selskapene</b> i én oversikt</span>
-        <span><b>Uleste</b> til noen har lest dem</span>
+        <span><b>Uleste</b> til noen åpner dem</span>
         <span><b>Historikk</b> på hver melding</span>
       </div>
     </div>
@@ -65,14 +67,14 @@ const contact = mailto('Altinn Meldinger', prompts.altinn);
           <div class="cap__num">2</div>
           <div class="cap__body">
             <h4>Meldingene hentes</h4>
-            <p>Nye meldinger og vedlegg hentes fortløpende for alle selskapene, fra Skatteetaten, NAV, Brønnøysundregistrene, kommunene og andre avsendere.</p>
+            <p>Nye meldinger og vedlegg hentes fortløpende for alle selskapene, fra Skatteetaten, Nav, Brønnøysundregistrene, kommunene og andre avsendere.</p>
           </div>
         </div>
         <div class="cap">
           <div class="cap__num">3</div>
           <div class="cap__body">
             <h4>Levert der dere jobber</h4>
-            <p>Regler dere bestemmer avgjør hvor hver melding havner og hvem som får beskjed, etter selskap, avsender eller type melding.</p>
+            <p>Dere setter regler for hvor hver melding havner og hvem som får beskjed, etter selskap, avsender eller type melding.</p>
           </div>
         </div>
         <div class="cap">

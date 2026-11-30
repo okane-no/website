@@ -31,9 +31,10 @@ const faq = [
 ---
 
 <Layout
-  title="Altinn-integrasjon og systemintegrasjon · Okane"
-  description="Vi kobler Altinn, Tripletex, Fiken, PowerOffice og Visma til systemene dine, så data flyter automatisk og sporbart. Pris før oppstart."
-  schema={[{"@type": "Service", "name": "Systemintegrasjon", "serviceType": "Systemintegrasjon", "url": "https://okane.no/integrations", "description": "Integrasjoner mot Altinn, regnskap, ERP og betaling, bygget og driftet av Okane.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
+  title="Systemintegrasjon: ERP, regnskap og Altinn · Okane"
+  description="Vi kobler AI-agentene og resten av systemene deres sammen: Altinn, Tripletex, Fiken, PowerOffice, Visma og SharePoint. Forslag med pris før oppstart."
+  breadcrumbs={[{ name: 'Integrasjoner', path: '/integrations' }]}
+  schema={[{"@type": "Service", "@id": "https://okane.no/integrations#service", "name": "Systemintegrasjon", "serviceType": "Systemintegrasjon", "url": "https://okane.no/integrations", "description": "Integrasjoner mot Altinn, regnskap, ERP og betaling, bygget og driftet av Okane.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
   <Header ctaLabel="Be om pris og plan" ctaHref="#kontakt" ctaEvent="pris-og-plan" />
 
@@ -49,7 +50,7 @@ const faq = [
       </h1>
 
       <p class="hero__sub">
-        Vi kobler systemene dine sammen så data flyter dit de skal, automatisk og sporbart. Altinn er spesialfeltet vårt. Vi henter post fra Altinn og sender inn skjema med systembruker, i egne produkter vi drifter selv.
+        Vi kobler agentene og resten av systemene deres sammen, så data flyter automatisk dit de skal. Altinn er spesialfeltet vårt: Altinn Meldinger henter meldingene, og Brage sender inn skjema med systembruker. Begge drifter vi selv.
       </p>
 
       <div class="hero__cta">
@@ -74,25 +75,25 @@ const faq = [
         <div class="cap">
           <div class="cap__body">
             <h4>Altinn</h4>
-            <p>Vi henter og arkiverer post fra Altinn automatisk, og sender inn skjema med systembruker og Maskinporten. <a href="/integrations/altinn/correspondence">Mer om Altinn-integrasjon</a>.</p>
+            <p>Vi henter og arkiverer post fra Altinn automatisk, og sender inn skjema med systembruker og Maskinporten. <a href="/integrations/altinn/correspondence">Mer om Altinn Meldinger</a>.</p>
           </div>
         </div>
         <div class="cap">
           <div class="cap__body">
             <h4>ERP og regnskap</h4>
-            <p>Tripletex, Fiken, PowerOffice, Visma og flere. Ordrer, faktura og lager i synk begge veier.</p>
+            <p>Tripletex, Fiken, PowerOffice, Visma og flere. Ordrer, fakturaer og lager synkronisert begge veier.</p>
           </div>
         </div>
         <div class="cap">
           <div class="cap__body">
             <h4>Betaling</h4>
-            <p>Vipps, Klarna og kort koblet til systemene dine, med avstemming mot regnskapet.</p>
+            <p>Vipps, Klarna og kort koblet til systemene deres, med avstemming mot regnskapet.</p>
           </div>
         </div>
         <div class="cap">
           <div class="cap__body">
             <h4>Egne API-er</h4>
-            <p>Vi bygger og dokumenterer API-er slik at systemene dine kan brukes av andre, trygt og versjonert.</p>
+            <p>Vi bygger og dokumenterer API-er med versjoner og tilgangsstyring, så andre systemer kan bruke deres.</p>
           </div>
         </div>
       </div>
@@ -109,13 +110,13 @@ const faq = [
 
   <Process />
 
-  <FAQ title="Spørsmål om integrasjoner." sub="Det vi oftest får spørsmål om før en integrasjon. Lurer du på noe annet, er det bare å spørre." items={faq} />
+  <FAQ title="Spørsmål om integrasjoner." sub="Det vi oftest får spørsmål om før en integrasjon. Lurer dere på noe annet, er det bare å spørre." items={faq} />
 
   <CTA
-    title="Hvilke systemer krangler hos deg?"
+    title="Hvilke systemer krangler hos dere?"
     text="Fortell oss hvor data i dag flyttes for hånd, så svarer vi med hvordan vi ville automatisert det."
     primary={{ label: 'Be om pris og plan', href: contact, event: 'pris-og-plan' }}
-    secondary={{ label: 'Les om Altinn-integrasjon', href: '/integrations/altinn/correspondence', event: 'se-altinn-integrasjon' }}
+    secondary={{ label: 'Les om Altinn Meldinger', href: '/integrations/altinn/correspondence', event: 'se-altinn-integrasjon' }}
   />
 
   <Footer />

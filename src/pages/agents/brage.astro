@@ -16,11 +16,12 @@ const demo = mailto('Demo Brage', prompts.brageDemo);
 ---
 
 <Layout
-  title="Brage – Altinn-skjema og KI på egne dokumenter"
-  description="Brage fyller ut skjema i Altinn fra virksomhetens egne dokumenter og svarer på spørsmål om dem, med kilde. Språkmodellen kan kjøre på egne servere, og ingenting sendes uten godkjenning."
+  title="Brage – AI-agent for Altinn-skjema og KI på egne dokumenter"
+  description="Brage fyller ut Altinn-skjema som aksjonærregisteroppgaven fra egne dokumenter, med kilde på hvert felt. Ingenting sendes før dere har godkjent."
   image="/og/brage.png"
   imageAlt="Brage: et utkast til aksjonærregisteroppgaven med kilde på hvert felt"
-  schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/agents/brage#app", "name": "Brage", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nb", "url": "https://okane.no/agents/brage", "description": "Fyller ut offentlige skjema i Altinn fra virksomhetens egne dokumenter, med kilde på hvert felt. En saksbehandler godkjenner før innsending.", "featureList": ["Fyller ut skjema i Altinn fra egne dokumenter, med kilde på hvert felt", "Sender aksjonærregisteroppgaven (RF-1086) til Skatteetaten med systembruker i Altinn", "Spørsmål og svar på egne dokumenter, med kilde til hver påstand", "Leser dokumenter fra SharePoint gjennom Microsoft Graph og fra filområder", "Hver person får bare svar fra dokumenter Entra ID-gruppene eller en direkte deling gir tilgang til", "Kan kjøre på en privat språkmodell i Ollama, i egen infrastruktur", "Hybrid søk med vektorer (pgvector) og fulltekst"], "publisher": {"@id": "https://okane.no/#org"}}]}
+  breadcrumbs={[{ name: 'AI-agenter', path: '/agents' }, { name: 'Brage', path: '/agents/brage' }]}
+  schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/agents/brage#app", "name": "Brage", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nb-NO", "url": "https://okane.no/agents/brage", "description": "Fyller ut offentlige skjema i Altinn fra virksomhetens egne dokumenter, med kilde på hvert felt. En saksbehandler godkjenner før innsending.", "featureList": ["Fyller ut skjema i Altinn fra egne dokumenter, med kilde på hvert felt", "Sender aksjonærregisteroppgaven (RF-1086) til Skatteetaten med systembruker i Altinn", "Spørsmål og svar på egne dokumenter, med kilde til hver påstand", "Leser dokumenter fra SharePoint gjennom Microsoft Graph og fra filområder", "Hver person får bare svar fra dokumenter Entra ID-gruppene eller en direkte deling gir tilgang til", "Kan kjøre på en privat språkmodell i Ollama, i egen infrastruktur", "Hybrid søk med vektorer (pgvector) og fulltekst"], "publisher": {"@id": "https://okane.no/#org"}}]}
 >
   <Header ctaLabel="Be om en demo" ctaHref="#kontakt" ctaEvent="demo-brage" />
 
@@ -28,7 +29,7 @@ const demo = mailto('Demo Brage', prompts.brageDemo);
     <div class="container">
       <h1 class="hero__headline hero__headline--page">
         <span data-nb="Skjemaene fylles ut." data-en="The forms fill themselves.">Skjemaene fylles ut.</span><br>
-        <em data-nb="Du godkjenner." data-en="You approve.">Du godkjenner.</em>
+        <em data-nb="Dere godkjenner." data-en="You approve.">Dere godkjenner.</em>
       </h1>
 
       <p class="hero__sub" data-nb="Opplysningene ligger allerede i dokumentene deres. Brage fyller ut skjemaet i Altinn fra dem og viser hvor hvert tall kommer fra, og en saksbehandler godkjenner før noe sendes. Ansatte kan også stille spørsmål til dokumentene og få svar med kilde. Språkmodellen kan kjøre på deres egne servere." data-en="The information is already in your documents. Brage fills in the Altinn form from them and shows where every figure comes from, and a case worker approves before anything is sent. Staff can also ask the documents questions and get answers with sources. The language model can run on your own servers.">
@@ -39,6 +40,7 @@ const demo = mailto('Demo Brage', prompts.brageDemo);
         <a href={demo} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="demo-brage">Be om en demo</a>
         <a href={start} class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="start-brage">Prøv på egne dokumenter</a>
       </div>
+      <p class="start-terms">Det første skjemaet setter vi opp på deres egne dokumenter. Dere betaler først når dere vil fortsette.</p>
 
       <div class="hero__meta">
         <span><b data-nb="34 skjema" data-en="34 forms">34 skjema</b> <span data-nb="fra 17 etater" data-en="from 17 agencies">fra 17 etater</span></span>
@@ -71,8 +73,8 @@ const demo = mailto('Demo Brage', prompts.brageDemo);
       <header class="block__header reveal">
         <div class="block__sub-wrap">
           <h2 class="block__title" data-nb="Fra dokumenter&lt;br&gt;til innsendt skjema." data-en="From documents&lt;br&gt;to a filed form.">Fra dokumenter<br>til innsendt skjema.</h2>
-          <p class="block__sub" data-nb="Brage gjør grovarbeidet og lar fagpersonen ta beslutningene. Alt den fyller ut kan spores tilbake til et dokument." data-en="Brage does the groundwork and leaves the decisions to the professional. Everything it fills in can be traced back to a document.">
-            Brage gjør grovarbeidet og lar fagpersonen ta beslutningene. Alt den fyller ut kan spores tilbake til et dokument.
+          <p class="block__sub" data-nb="Brage fyller ut, fagpersonen bestemmer. Alt den fyller ut kan spores tilbake til et dokument." data-en="Brage does the groundwork and leaves the decisions to the professional. Everything it fills in can be traced back to a document.">
+            Brage fyller ut, fagpersonen bestemmer. Alt den fyller ut kan spores tilbake til et dokument.
           </p>
         </div>
       </header>
@@ -87,12 +89,12 @@ const demo = mailto('Demo Brage', prompts.brageDemo);
         <div class="cap">
           <div class="cap__body">
             <h4 data-nb="Kontroller per skjema" data-en="Checks for each form">Kontroller per skjema</h4>
-            <p data-nb="Aksjer som må gå opp, mva som må stemme med grunnlaget, frister som må holdes. Feilene vises før noen godkjenner." data-en="Shares that must reconcile, VAT that must match its base, deadlines that must be met. Errors show before anyone approves.">Aksjer som må gå opp, mva som må stemme med grunnlaget, frister som må holdes. Feilene vises før noen godkjenner.</p>
+            <p data-nb="Aksjeantall som må gå opp, mva som må stemme med grunnlaget, frister som må holdes. Feilene vises før noen godkjenner." data-en="Shares that must reconcile, VAT that must match its base, deadlines that must be met. Errors show before anyone approves.">Aksjeantall som må gå opp, mva som må stemme med grunnlaget, frister som må holdes. Feilene vises før noen godkjenner.</p>
           </div>
         </div>
         <div class="cap">
           <div class="cap__body">
-            <h4 data-nb="Du har siste ord" data-en="You have the final say">Du har siste ord</h4>
+            <h4 data-nb="Dere har siste ord" data-en="You have the final say">Dere har siste ord</h4>
             <p data-nb="Rett et felt, eller be agenten sjekke noe på nytt. En person godkjenner før noe sendes, og alle endringer står i historikken." data-en="Correct a field, or ask the agent to check something again. A person approves before anything is sent, and every change is in the history.">Rett et felt, eller be agenten sjekke noe på nytt. En person godkjenner før noe sendes, og alle endringer står i historikken.</p>
           </div>
         </div>
@@ -123,8 +125,8 @@ const demo = mailto('Demo Brage', prompts.brageDemo);
       <header class="block__header reveal">
         <div class="block__sub-wrap">
           <h2 class="block__title" data-nb="KI på egne dokumenter.&lt;br&gt;Dataene blir hos dere." data-en="AI on your own documents.&lt;br&gt;The data stays with you.">KI på egne dokumenter.<br>Dataene blir hos dere.</h2>
-          <p class="block__sub" data-nb="Svaret ligger i en protokoll eller avtale et sted i SharePoint, men du må vite hvor du skal lete. Spør Brage på norsk, så får du svaret med lenke til dokumentet det bygger på. Hvem kjøpte aksjer i juni, og til hvilken pris? Hva sier leieavtalen om oppsigelse?" data-en="The answer is in a set of minutes or an agreement somewhere in SharePoint, but you have to know where to look. Ask Brage in Norwegian and get the answer with a link to the document behind it. Who bought shares in June, and at what price? What does the lease say about termination?">
-            Svaret ligger i en protokoll eller avtale et sted i SharePoint, men du må vite hvor du skal lete. Spør Brage på norsk, så får du svaret med lenke til dokumentet det bygger på. Hvem kjøpte aksjer i juni, og til hvilken pris? Hva sier leieavtalen om oppsigelse?
+          <p class="block__sub" data-nb="Svaret ligger i en protokoll eller avtale et sted i SharePoint, men noen må vite hvor de skal lete. Spør Brage på norsk, så får dere svaret med lenke til dokumentet det bygger på. Hvem kjøpte aksjer i juni, og til hvilken pris? Hva sier leieavtalen om oppsigelse?" data-en="The answer is in a set of minutes or an agreement somewhere in SharePoint, but you have to know where to look. Ask Brage in Norwegian and get the answer with a link to the document behind it. Who bought shares in June, and at what price? What does the lease say about termination?">
+            Svaret ligger i en protokoll eller avtale et sted i SharePoint, men noen må vite hvor de skal lete. Spør Brage på norsk, så får dere svaret med lenke til dokumentet det bygger på. Hvem kjøpte aksjer i juni, og til hvilken pris? Hva sier leieavtalen om oppsigelse?
           </p>
         </div>
       </header>
@@ -147,7 +149,7 @@ const demo = mailto('Demo Brage', prompts.brageDemo);
       <div class="caps brain-caps reveal">
         <div class="cap">
           <div class="cap__body">
-            <h4>Svar du kan sjekke</h4>
+            <h4>Svar dere kan sjekke</h4>
             <p>Brage søker både på ord og på mening, og svarer bare ut fra utdragene den finner. Hver påstand lenker til dokumentet. Står svaret ikke i dokumentene, sier Brage det.</p>
           </div>
         </div>
@@ -167,7 +169,7 @@ const demo = mailto('Demo Brage', prompts.brageDemo);
 
       <div class="privat-note reveal">
         <p>Se hvor dataene ligger, hvilke modeller Brage kan bruke, og hva IT pleier å spørre om.</p>
-        <a href="/agents/brage/private-ai" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="sporsmal" data-umami-event-label="se-privat-ki">Les om privat KI i Brage</a>
+        <a href="/agents/brage/private-ai" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="sporsmal" data-umami-event-label="se-privat-ki">Les om privat språkmodell i Brage</a>
       </div>
     </div>
   </section>
@@ -223,7 +225,7 @@ const demo = mailto('Demo Brage', prompts.brageDemo);
           <div class="cap__num">1</div>
           <div class="cap__body">
             <h4>Velg skjemaene</h4>
-            <p>Vi setter opp Brage på skjemaene dere sender inn i dag, for ett selskap eller for alle dere fører.</p>
+            <p>Vi setter opp Brage på skjemaene dere sender inn i dag.</p>
           </div>
         </div>
         <div class="cap">
@@ -237,7 +239,7 @@ const demo = mailto('Demo Brage', prompts.brageDemo);
           <div class="cap__num">3</div>
           <div class="cap__body">
             <h4>Gi Brage en systembruker</h4>
-            <p>Noen som forvalter selskapets rettigheter i Altinn, godkjenner Brage én gang per selskap.</p>
+            <p>Noen som forvalter selskapets tilganger i Altinn, godkjenner Brage én gang per selskap.</p>
           </div>
         </div>
         <div class="cap">

@@ -28,23 +28,24 @@ const faq = [
   },
   {
     q: 'Gir Henry råd om pris?',
-    a: 'Nei. Pris avhenger av kunden, så Henry holder den utenfor og minner deg om å hente tilbud før du anbefaler.',
+    a: 'Nei. Pris avhenger av kunden, så Henry holder den utenfor og minner rådgiveren om å hente tilbud før en anbefaling.',
   },
   {
     q: 'Hvor kjører språkmodellen?',
-    a: 'På <a href="/services/naip">NAIP</a>, i Norge, med mindre dere velger noe annet. Kundens forsikringsbevis og spørsmålene dine forlater da ikke landet.',
+    a: 'På <a href="/services/naip">NAIP</a>, i Norge, med mindre dere velger noe annet. Kundens forsikringsbevis og spørsmålene deres forlater da ikke landet.',
   },
   {
     q: 'Hvilke forsikringer dekker Henry?',
-    a: 'Bil, hus, innbo og reise hos de største norske skadeforsikringsselskapene. Fortell oss hvilke produkter dere selger, så viser vi dem i demoen.',
+    a: 'Bil, hus, innbo og reise. Vi laster inn vilkårene til selskapene dere sammenligner med, og viser dem i demoen.',
   },
 ];
 ---
 
 <Layout
-  title="Henry – vilkårene på et øyeblikk, for forsikringsrådgivere"
-  description="Henry svarer forsikringsrådgivere om dekning, egenandel og unntak, sammenligner selskapene side om side og leser kundens forsikringsbevis. Hvert svar viser vilkårspunktet."
-  schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/agents/henry#app", "name": "Henry", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nb", "url": "https://okane.no/agents/henry", "description": "Assistent for forsikringsrådgivere: spørsmål om vilkår med kilde, sammenligning av dekninger mellom selskaper og analyse av kundens forsikringsbevis.", "featureList": ["Spørsmål og svar om forsikringsvilkår, med dokument, side og avsnitt", "Sammenligning av dekninger side om side, bygget på godkjente fakta", "Leser kundens forsikringsbevis og sammenligner med eget selskap", "Svar på kundens innvendinger, med belegg i vilkårene", "Følger endringer i vilkårene mellom versjoner", "Kan kjøre på språkmodeller i Norge (NAIP)"], "publisher": {"@id": "https://okane.no/#org"}}]}
+  title="Henry – sammenlign forsikringsvilkår, for forsikringsrådgivere"
+  description="Henry svarer forsikringsrådgivere om dekning, egenandel og unntak, og sammenligner forsikringsvilkår side om side. Hvert svar viser vilkårspunktet."
+  breadcrumbs={[{ name: 'AI-agenter', path: '/agents' }, { name: 'Henry', path: '/agents/henry' }]}
+  schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/agents/henry#app", "name": "Henry", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nb-NO", "url": "https://okane.no/agents/henry", "description": "Assistent for forsikringsrådgivere: spørsmål om vilkår med kilde, sammenligning av dekninger mellom selskaper og analyse av kundens forsikringsbevis.", "featureList": ["Spørsmål og svar om forsikringsvilkår, med dokument, side og avsnitt", "Sammenligning av dekninger side om side, bygget på godkjente fakta", "Leser kundens forsikringsbevis og sammenligner med eget selskap", "Svar på kundens innvendinger, med belegg i vilkårene", "Følger endringer i vilkårene mellom versjoner", "Kan kjøre på språkmodeller i Norge (NAIP)"], "publisher": {"@id": "https://okane.no/#org"}}]}
 >
   <Header ctaLabel="Be om en demo" ctaHref="#kontakt" ctaEvent="demo-henry" />
 
@@ -56,7 +57,7 @@ const faq = [
       </h1>
 
       <p class="hero__sub">
-        Henry er en assistent for forsikringsrådgivere. Spør om dekning, egenandel og unntak, sammenlign selskapene side om side, eller last opp kundens forsikringsbevis og se hva kunden har i dag. Hvert svar viser vilkårspunktet det bygger på.
+        Henry er en AI-agent for forsikringsrådgivere. Spør om dekning, egenandel og unntak, sammenlign selskapene side om side, eller last opp kundens forsikringsbevis og se hva kunden har i dag. Hvert svar viser vilkårspunktet det bygger på.
       </p>
 
       <div class="hero__cta">
@@ -66,7 +67,7 @@ const faq = [
 
       <div class="hero__meta">
         <span><b>Kilde</b> på hvert svar</span>
-        <span><b>Fire selskaper</b> side om side</span>
+        <span><b>Selskapene</b> side om side</span>
         <span><b>Språkmodell</b> i Norge</span>
       </div>
 
@@ -96,7 +97,7 @@ const faq = [
         <div class="block__sub-wrap">
           <h2 class="block__title">Det rådgiveren spør om,<br>besvart fra vilkårene.</h2>
           <p class="block__sub">
-            Vilkårene er lange, de endres, og hvert selskap formulerer seg ulikt. Henry har lest dem alle og viser deg punktet, så du kan svare kunden med en gang og stå for svaret.
+            Vilkårene er lange, de endres, og hvert selskap formulerer seg ulikt. Henry har lest vilkårene og viser punktet, så rådgiveren kan svare kunden med en gang og stå for svaret.
           </p>
         </div>
       </header>
@@ -123,19 +124,19 @@ const faq = [
         <div class="cap">
           <div class="cap__body">
             <h4>Svar på innvendingen</h4>
-            <p>«Kunden sier konkurrenten er billigere.» Henry finner dekningene som skiller produktene, med belegg i vilkårene, og spørsmålene du bør stille kunden.</p>
+            <p>«Kunden sier konkurrenten er billigere.» Henry finner dekningene som skiller produktene, med belegg i vilkårene, og spørsmålene rådgiveren bør stille kunden.</p>
           </div>
         </div>
         <div class="cap">
           <div class="cap__body">
             <h4>Forklar det enkelt</h4>
-            <p>Be om en forklaring av maskinskade eller bonustap som kunden forstår, uten fagspråk og uten å love mer enn vilkårene gjør.</p>
+            <p>Be om en forklaring av maskinskade eller bonustap på vanlig norsk, som holder seg til det vilkårene lover.</p>
           </div>
         </div>
         <div class="cap">
           <div class="cap__body">
             <h4>Følg med på endringer</h4>
-            <p>Henry henter nye versjoner av vilkårene og viser hva som er endret, så du ikke selger på et punkt som gjaldt i fjor.</p>
+            <p>Henry henter nye versjoner av vilkårene og viser hva som er endret, så rådgiverne selger på vilkårene som gjelder i dag.</p>
           </div>
         </div>
       </div>
@@ -148,7 +149,7 @@ const faq = [
         <div class="block__sub-wrap">
           <h2 class="block__title">Side om side,<br>og bare det som er godkjent.</h2>
           <p class="block__sub">
-            Språkmodellen leser vilkårene og foreslår fakta. En person godkjenner dem mot dokumentet før de kommer inn i en sammenligning. Derfor kan du vise kunden tabellen.
+            Språkmodellen leser vilkårene og foreslår fakta. En person godkjenner dem mot dokumentet før de kommer inn i en sammenligning. Derfor kan rådgiveren vise kunden tabellen.
           </p>
         </div>
       </header>
@@ -193,13 +194,13 @@ const faq = [
         <div class="cap">
           <div class="cap__body">
             <h4>Lover aldri dekning</h4>
-            <p>Henry sier aldri at en bestemt skade er dekket ut fra generelle vilkår. Den viser hva vilkårene sier, og hva du må sjekke.</p>
+            <p>Henry sier aldri at en bestemt skade er dekket ut fra generelle vilkår. Den viser hva vilkårene sier, og hva rådgiveren må sjekke.</p>
           </div>
         </div>
         <div class="cap">
           <div class="cap__body">
             <h4>Sier fra når noe mangler</h4>
-            <p>Mangler kundens særvilkår, eller sier to dokumenter forskjellige ting, står det i svaret i stedet for å bli gjettet bort.</p>
+            <p>Mangler kundens særvilkår, eller sier to dokumenter forskjellige ting, står det i svaret.</p>
           </div>
         </div>
         <div class="cap">
@@ -215,7 +216,7 @@ const faq = [
   <FAQ title="Spørsmål om Henry." sub="Det rådgivere og ledere spør om før de tar i bruk Henry." items={faq} />
 
   <CTA
-    title="Se Henry svare på et av kundecasene deres."
+    title="Se Henry svare på spørsmålene kundene deres stiller."
     text="Fortell hvilket selskap dere selger for og hva kundene oftest spør om, så viser vi Henry på de spørsmålene."
     primary={{ label: 'Be om en demo', href: demo, event: 'demo-henry' }}
     secondary={{ label: 'Les vanlige spørsmål', href: '#faq', event: 'les-faq' }}

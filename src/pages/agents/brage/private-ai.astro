@@ -42,7 +42,7 @@ const questions = [
   },
   {
     q: 'Hva skjer når svaret ikke står i dokumentene?',
-    a: '<p>Da sier Brage at dokumentene ikke inneholder svaret. Den gjetter ikke på tall, datoer, navn eller organisasjonsnumre, og hver påstand i et svar har en kilde dere kan klikke på og sjekke.</p>',
+    a: '<p>Da sier Brage at dokumentene ikke inneholder svaret. Tall, datoer, navn og organisasjonsnumre tar den bare fra dokumentene, og hver påstand i et svar har en kilde dere kan klikke på og sjekke.</p>',
   },
   {
     q: 'Er en lokal modell god nok?',
@@ -50,11 +50,11 @@ const questions = [
   },
   {
     q: 'Hvilke dokumenter kan Brage lese?',
-    a: '<p>PDF-filer med tekst, Word-filer (DOCX), tekstfiler og Markdown, fra SharePoint og filområder. Skannede dokumenter uten tekst blir ikke lest. Dokumenter i Therefore kan også kobles til.</p>',
+    a: '<p>PDF-filer med tekst, Word-filer (DOCX), tekstfiler og Markdown, fra SharePoint og filområder. Skannede dokumenter uten tekst blir ikke lest. Dokumenter i arkivsystemet Therefore kan også kobles til.</p>',
   },
   {
     q: 'Hva koster det?',
-    a: '<p>Det avhenger av hvor mange dokumenter og brukere det gjelder, og hvor språkmodellen skal kjøre. Etter en demo får dere en fast pris.</p>',
+    a: '<p>Det avhenger av hvor mange dokumenter og brukere det gjelder, og hvor språkmodellen skal kjøre. Etter en demo får dere et forslag med pris.</p>',
   },
 ];
 
@@ -75,8 +75,9 @@ const schema = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Okane', item: 'https://okane.no/' },
-      { '@type': 'ListItem', position: 2, name: 'Brage', item: 'https://okane.no/agents/brage' },
-      { '@type': 'ListItem', position: 3, name: 'Privat språkmodell', item: url },
+      { '@type': 'ListItem', position: 2, name: 'AI-agenter', item: 'https://okane.no/agents' },
+      { '@type': 'ListItem', position: 3, name: 'Brage', item: 'https://okane.no/agents/brage' },
+      { '@type': 'ListItem', position: 4, name: 'Privat språkmodell', item: url },
     ],
   },
   {
@@ -93,7 +94,7 @@ const schema = [
 
 <Layout
   title="Privat språkmodell på egne dokumenter – Brage · Okane"
-  description="Brage svarer på spørsmål fra dokumentene i SharePoint og på filområder, med kilde til hvert svar. Språkmodellen kan kjøre på deres egne servere. "
+  description="Brage svarer på spørsmål fra dokumentene i SharePoint og på filområder, med kilde til hvert svar. Språkmodellen kan kjøre på deres egne servere."
   image="/og/brage.png"
   imageAlt="Brage: et svar fra egne dokumenter, med kilde"
   schema={schema}
@@ -168,7 +169,7 @@ const schema = [
         <div class="cap">
           <div class="cap__body">
             <h4>Et endepunkt dere velger</h4>
-            <p>Brage kan bruke et hvilket som helst OpenAI-kompatibelt API, for eksempel Azure OpenAI i en EU-region dere har avtale om. Da kjører modellen under deres egen avtale, i regionen dere har valgt.</p>
+            <p>Brage kan bruke et hvilket som helst OpenAI-kompatibelt API, for eksempel <a href="/services/naip">NAIP</a> i Norge eller Azure OpenAI i en EU-region dere har avtale med.</p>
           </div>
         </div>
         <div class="cap">
@@ -185,7 +186,7 @@ const schema = [
           <tbody>
             <tr>
               <th scope="row">Dokumentene</th>
-              <td>Der de ligger i dag. Brage leser SharePoint gjennom Microsoft Graph med lesetilgang til de sidene dere velger, og filområder som en mappe.</td>
+              <td>Der de ligger i dag. Brage leser SharePoint gjennom Microsoft Graph med lesetilgang til de sidene dere velger, og filområder som vanlige mapper.</td>
             </tr>
             <tr>
               <th scope="row">Søkeindeksen</th>
@@ -241,8 +242,8 @@ const schema = [
         <div class="cap">
           <div class="cap__num">3</div>
           <div class="cap__body">
-            <h4>Søker med dine tilganger</h4>
-            <p>Et spørsmål søker både på betydning og på ord, og bare i dokumenter du har tilgang til. De beste treffene fra begge søkene slås sammen.</p>
+            <h4>Søker med tilgangene til den som spør</h4>
+            <p>Et spørsmål søker både på betydning og på ord, og bare i dokumenter den som spør har tilgang til. De beste treffene fra begge søkene slås sammen.</p>
           </div>
         </div>
         <div class="cap">
@@ -316,7 +317,7 @@ const schema = [
 
   <Proof
     title="De samme dokumentene fyller ut skjemaene."
-    text="Brage bruker indeksen til mer enn spørsmål og svar. Den fyller ut skjema i Altinn, som aksjonærregisteroppgaven, med kilde på hvert felt. En saksbehandler godkjenner før noe sendes."
+    text="Brage fyller også ut skjema i Altinn fra de samme dokumentene, som aksjonærregisteroppgaven, med kilde på hvert felt. En saksbehandler godkjenner før noe sendes."
     href="/agents/brage"
     label="Se skjemaene i Brage"
     event="se-brage"

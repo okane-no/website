@@ -15,7 +15,7 @@ const faq = [
   },
   {
     q: 'Hva trenger dere fra oss?',
-    a: 'Noen som gjør arbeidet i dag og kan bruke et par timer i arbeidsmøtet og i piloten, et utvalg av dokumentene eller dataene agenten skal jobbe med, og en kontaktperson for tilgangene.',
+    a: '<ul><li>Noen som gjør arbeidet i dag og kan sette av et par timer til arbeidsmøtet og piloten.</li><li>Et utvalg av dokumentene eller dataene agenten skal jobbe med.</li><li>En kontaktperson for tilgangene.</li></ul>',
   },
   {
     q: 'Hva om agenten ikke blir god nok?',
@@ -29,9 +29,10 @@ const faq = [
 ---
 
 <Layout
-  title="AI-agenter bygget for deres arbeid · Okane"
-  description="Vi bygger en AI-agent for én oppgave dere gjør for hånd i dag, kobler den til systemene dere bruker og kjører den i deres sky, på egne servere eller i Norge."
-  schema={[{"@type": "Service", "name": "AI-agenter", "serviceType": "Utvikling av AI-agenter", "url": "https://okane.no/agents", "description": "Utvikling og drift av AI-agenter for én oppgave om gangen, koblet til virksomhetens egne systemer.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
+  title="AI-agenter for bedrifter, bygget for deres arbeid · Okane"
+  description="Vi bygger en AI-agent for én oppgave dere gjør for hånd i dag, kobler den til systemene dere bruker og drifter den i deres sky, på egne servere eller på NAIP."
+  breadcrumbs={[{ name: 'AI-agenter', path: '/agents' }]}
+  schema={[{"@type": "Service", "@id": "https://okane.no/agents#service", "name": "AI-agenter", "serviceType": "Utvikling av AI-agenter", "url": "https://okane.no/agents", "description": "Utvikling og drift av AI-agenter for én oppgave om gangen, koblet til virksomhetens egne systemer.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
   <Header ctaLabel="Be om pris og plan" ctaHref="#kontakt" ctaEvent="pris-og-plan" />
 
@@ -59,7 +60,7 @@ const faq = [
         <div class="block__sub-wrap">
           <h2 class="block__title">Hva kan en<br>agent gjøre?</h2>
           <p class="block__sub">
-            Den beste første oppgaven gjøres ofte, følger faste regler og finnes i dokumenter eller systemer dere allerede har.
+            Den beste første oppgaven gjøres ofte, følger faste regler og bygger på dokumenter eller systemer dere allerede har.
           </p>
         </div>
       </header>
@@ -183,7 +184,7 @@ const faq = [
 
   <CTA
     title="Velg én oppgave å starte med."
-    text="Fortell hva dere gjør for hånd i dag, så foreslår vi hvor en agent bør begynne og hva det vil koste."
+    text="Send noen linjer om oppgaven, så får dere et forslag med pris og plan."
     primary={{ label: 'Be om pris og plan', href: contact, event: 'pris-og-plan' }}
     secondary={{ label: 'Les vanlige spørsmål', href: '#faq', event: 'les-faq' }}
   />

@@ -14,7 +14,7 @@ const stack = [
   { layer: 'Avtaler', body: 'Norsk rett og norsk verneting. Databehandleravtalen er på norsk.' },
   { layer: 'Drift og support', body: 'Driftet fra Norge av folk som svarer på norsk.' },
   { layer: 'API og plattform', body: 'Gateway, nøkler, logger og vektorlager kjører i Norge.' },
-  { layer: 'Modeller', body: 'Åpne modeller på egne servere. Ingen kall til utenlandske KI-tjenester.' },
+  { layer: 'Modeller', body: 'Åpne modeller på våre servere i Norge. Ingen kall til utenlandske KI-tjenester.' },
   { layer: 'Datasenter', body: 'På norsk jord, drevet av norsk fornybar kraft.' },
 ];
 
@@ -34,7 +34,7 @@ svar = client.chat.completions.create(
 const faq = [
   {
     q: 'Er ikke en norsk skyregion nok?',
-    a: 'Den sørger for at dataene lagres i Norge. Men er leverandøren eid fra et annet land, kan dataene likevel være underlagt det landets lover. I NAIP er selskapet, driften og underleverandørene norske.',
+    a: 'Den bestemmer bare hvor dataene lagres. Er leverandøren eid fra et annet land, kan dataene være underlagt det landets lover. I NAIP er selskapet, driften og underleverandørene norske.',
   },
   {
     q: 'Kan vi bruke GPT eller Claude gjennom NAIP?',
@@ -46,7 +46,7 @@ const faq = [
   },
   {
     q: 'Lagrer dere det vi sender?',
-    a: 'Nei. Loggen har nøkkel, modell, tid og antall tokens, men ikke innholdet i forespørselen eller svaret.',
+    a: 'Nei. Loggen har bare nøkkel, modell, tid og antall tokens.',
   },
   {
     q: 'Hvordan kommer vi i gang?',
@@ -56,8 +56,9 @@ const faq = [
 ---
 
 <Layout
-  title="NAIP – språkmodeller driftet i Norge, med OpenAI-kompatibelt API"
+  title="NAIP – norsk språkmodell med OpenAI-kompatibelt API"
   description="NAIP gir åpne språkmodeller bak et OpenAI-kompatibelt API, der selskapet, driften, modellene og datasenteret er norske. Bytt én linje i koden."
+  breadcrumbs={[{ name: 'NAIP', path: '/services/naip' }]}
   schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/services/naip#app", "name": "NAIP", "alternateName": "Norwegian AI Platform", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "url": "https://okane.no/services/naip", "sameAs": ["https://naip.okane.no/"], "description": "OpenAI-kompatibelt API for åpne språkmodeller, driftet i Norge av et norsk selskap.", "featureList": ["Chat completions, strømming og verktøykall", "Embeddings og reranking", "Strukturert output med JSON Schema", "API-nøkler, kvoter og rate limits per team", "Ingen lagring av innhold", "Priser i kroner"], "publisher": {"@id": "https://okane.no/#org"}}]}
 >
   <Header ctaLabel="Be om tilgang" ctaHref="#kontakt" ctaEvent="tilgang-naip" />
@@ -121,7 +122,7 @@ const faq = [
         <div class="cap">
           <div class="cap__body">
             <h4>Laget for norsk</h4>
-            <p>En kort liste åpne modeller, valgt og testet på bokmål og nynorsk, blant annet Borealis fra Nasjonalbiblioteket.</p>
+            <p>En kort liste med åpne modeller, valgt og testet på bokmål og nynorsk, blant annet Borealis fra Nasjonalbiblioteket.</p>
           </div>
         </div>
       </div>
@@ -134,7 +135,7 @@ const faq = [
         <div class="block__sub-wrap">
           <h2 class="block__title">Norsk i hvert ledd.</h2>
           <p class="block__sub">
-            En norsk skyregion avgjør hvor dataene ligger, men ikke hvem som eier leverandøren eller hvilke lover den må følge. I NAIP ligger ingen ledd i kjeden utenfor Norge.
+            En norsk skyregion bestemmer hvor dataene lagres. Hvem som eier leverandøren, bestemmer hvilke lover dataene er underlagt. I NAIP er hvert ledd i kjeden norsk.
           </p>
         </div>
       </header>

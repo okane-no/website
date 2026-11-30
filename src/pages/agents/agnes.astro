@@ -33,9 +33,10 @@ const faq = [
 ---
 
 <Layout
-  title="Agnes – AI-agent for antihvitvasking og kundetiltak"
-  description="Agnes gjør kundetiltakene etter hvitvaskingsloven, sjekker sanksjoner og PEP, følger kundene løpende og lager utkast til rapport til Økokrim. Med kilde på hvert punkt."
-  schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/agents/agnes#app", "name": "Agnes", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nb", "url": "https://okane.no/agents/agnes", "description": "AI-agent for antihvitvasking: kundetiltak, sanksjons- og PEP-sjekk, løpende oppfølging og utkast til rapport til Økokrim.", "featureList": ["Kundetiltak med roller og reelle rettighetshavere fra Enhetsregisteret", "Sjekk mot sanksjonslister og PEP", "Risikovurdering med kilde på hvert punkt", "Løpende oppfølging av kunder", "Utkast til rapport om mistenkelige transaksjoner til Økokrim", "Kan kjøre på språkmodeller i Norge (NAIP)"], "publisher": {"@id": "https://okane.no/#org"}}]}
+  title="Agnes – AI-agent for hvitvasking, kundetiltak og PEP-sjekk"
+  description="Agnes gjør kundetiltak etter hvitvaskingsloven, sjekker PEP og sanksjoner, følger kundene løpende og lager utkast til rapport til Økokrim."
+  breadcrumbs={[{ name: 'AI-agenter', path: '/agents' }, { name: 'Agnes', path: '/agents/agnes' }]}
+  schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/agents/agnes#app", "name": "Agnes", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nb-NO", "url": "https://okane.no/agents/agnes", "description": "AI-agent for antihvitvasking: kundetiltak, sanksjons- og PEP-sjekk, løpende oppfølging og utkast til rapport til Økokrim.", "featureList": ["Kundetiltak med roller og reelle rettighetshavere fra Enhetsregisteret", "Sjekk mot sanksjonslister og PEP", "Risikovurdering med kilde på hvert punkt", "Løpende oppfølging av kunder", "Utkast til rapport om mistenkelige transaksjoner til Økokrim", "Kan kjøre på språkmodeller i Norge (NAIP)"], "publisher": {"@id": "https://okane.no/#org"}}]}
 >
   <Header ctaLabel="Be om en demo" ctaHref="#kontakt" ctaEvent="demo-agnes" />
 
@@ -90,7 +91,7 @@ const faq = [
         <div class="cap">
           <div class="cap__body">
             <h4>Risikovurdering med kilde</h4>
-            <p>Agnes foreslår et risikonivå og knytter hver faktor til kilden: bransje, land, eierstruktur, betalingsmåte. Den hvitvaskingsansvarlige godkjenner eller endrer.</p>
+            <p>Agnes foreslår et risikonivå ut fra bransje, land, eierstruktur og betalingsmåte, og viser kilden for hver faktor. Den hvitvaskingsansvarlige godkjenner eller endrer.</p>
           </div>
         </div>
         <div class="cap">
@@ -108,7 +109,7 @@ const faq = [
         <div class="cap">
           <div class="cap__body">
             <h4>Dokumentasjonen ligger klar</h4>
-            <p>Hva som ble sjekket, når, mot hvilken kilde og hvem som godkjente. Når tilsynet spør, henter dere det fram i stedet for å lete etter det.</p>
+            <p>Hva som ble sjekket, når, mot hvilken kilde og hvem som godkjente. Når tilsynet spør, er det ett oppslag unna.</p>
           </div>
         </div>
       </div>
@@ -163,7 +164,7 @@ const faq = [
         <div class="cap">
           <div class="cap__body">
             <h4>Dere velger hva som går av seg selv</h4>
-            <p>Rutinesjekker av kunder med lav risiko kan kjøre helt automatisk. Høy risiko, avslag og rapporter går alltid til en person.</p>
+            <p>Løpende sjekker av kunder med lav risiko kan kjøre helt automatisk. Høy risiko, avslag og rapporter går alltid til en person.</p>
           </div>
         </div>
       </div>
@@ -173,7 +174,7 @@ const faq = [
   <FAQ title="Spørsmål om Agnes." sub="Det hvitvaskingsansvarlige og ledere spør om før de tar i bruk Agnes." items={faq} />
 
   <CTA
-    title="Se Agnes gjøre kundetiltak på en av kundene deres."
+    title="Se Agnes gjøre kundetiltak på et kundeforhold som ligner deres."
     text="Fortell hva slags virksomhet dere er og hvor mange kunder dere følger opp, så viser vi Agnes på et typisk kundeforhold."
     primary={{ label: 'Be om en demo', href: demo, event: 'demo-agnes' }}
     secondary={{ label: 'Les vanlige spørsmål', href: '#faq', event: 'les-faq' }}

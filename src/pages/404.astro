@@ -1,0 +1,27 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+---
+
+<Layout title="Fant ikke siden · Okane" description="Siden finnes ikke, eller den har flyttet." noindex>
+  <Header ctaLabel="Kontakt oss" ctaHref="mailto:hei@okane.no" ctaEvent="kontakt" />
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__headline hero__headline--page">
+        <span>Fant ikke siden.</span><br>
+        <em>Den kan ha flyttet.</em>
+      </h1>
+      <p class="hero__sub">
+        Adressen finnes ikke lenger, eller den er skrevet feil. Agentene våre og alt om hvordan vi bygger dem, finner dere herfra.
+      </p>
+      <div class="hero__cta">
+        <a href="/agents" class="btn btn--primary btn--lg">Se AI-agentene</a>
+        <a href="/" class="btn btn--secondary btn--lg">Til forsiden</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

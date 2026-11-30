@@ -11,6 +11,8 @@ interface Props {
   schema?: Record<string, unknown>[];
   // Pages that shouldn't be in search yet
   noindex?: boolean;
+  // The trail below the front page, e.g. AI-agenter › Brage, for the breadcrumb in search results
+  breadcrumbs?: { name: string; path: string }[];
 }
 
 const {
@@ -20,6 +22,7 @@ const {
   imageAlt = 'Okane: Agenten gjør grovarbeidet. Fagfolkene tar beslutningene. AI-agenter for norsk fagarbeid.',
   schema = [],
   noindex = false,
+  breadcrumbs = [],
 } = Astro.props;
 
 // Pages are served without a trailing slash (nginx redirects to that form), so the canonical matches the URL that answers
@@ -42,7 +45,13 @@ const organisation = {
   sameAs: ['https://virksomhet.brreg.no/nb/oppslag/enheter/938401934'],
 };
 const website = { '@type': 'WebSite', '@id': 'https://okane.no/#website', url: 'https://okane.no/', name: 'Okane', inLanguage: 'nb-NO', publisher: { '@id': 'https://okane.no/#org' } };
-const graph = { '@context': 'https://schema.org', '@graph': [organisation, website, ...schema] };
+const trail = breadcrumbs.length
+  ? [{
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Okane', path: '/' }, ...breadcrumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, Astro.site).href })),
+    }]
+  : [];
+const graph = { '@context': 'https://schema.org', '@graph': [organisation, website, ...schema, ...trail] };
 ---
 
 <!doctype html>
@@ -72,6 +81,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, websi
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
 
