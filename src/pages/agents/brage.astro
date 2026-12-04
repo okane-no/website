@@ -14,11 +14,11 @@ import arbeidsflyt from '~/assets/produkter/brage/arbeidsflyt.webp';
 
 <Layout
   title="Brage – AI-agent for Altinn-skjema og KI på egne dokumenter"
-  description="Brage fyller ut Altinn-skjema som aksjonærregisteroppgaven fra egne dokumenter, med kilde på hvert felt. Ingenting sendes før dere har godkjent."
+  description="Brage fyller ut offentlige skjema som EUR.1 fra egne dokumenter og e-poster, med kilde på hvert felt. Ingenting sendes før dere har godkjent."
   image="/og/brage.png"
-  imageAlt="Brage: et utkast til aksjonærregisteroppgaven med kilde på hvert felt"
+  imageAlt="Brage: et utkast til et EUR.1-varesertifikat med kilde på hvert felt"
   breadcrumbs={[{ name: 'AI-agenter', path: '/agents' }, { name: 'Brage', path: '/agents/brage' }]}
-  schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/agents/brage#app", "name": "Brage", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nb-NO", "url": "https://okane.no/agents/brage", "description": "Fyller ut offentlige skjema i Altinn fra virksomhetens egne dokumenter, med kilde på hvert felt. En saksbehandler godkjenner før innsending.", "featureList": ["Fyller ut skjema i Altinn fra egne dokumenter, med kilde på hvert felt", "Sender aksjonærregisteroppgaven (RF-1086) til Skatteetaten med systembruker i Altinn", "Spørsmål og svar på egne dokumenter, med kilde til hver påstand", "Leser dokumenter fra SharePoint gjennom Microsoft Graph og fra filområder", "Hver person får bare svar fra dokumenter Entra ID-gruppene eller en direkte deling gir tilgang til", "Kan kjøre på en privat språkmodell i Ollama, i egen infrastruktur", "Hybrid søk med vektorer (pgvector) og fulltekst"], "publisher": {"@id": "https://okane.no/#org"}}]}
+  schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/agents/brage#app", "name": "Brage", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nb-NO", "url": "https://okane.no/agents/brage", "description": "Fyller ut offentlige skjema i Altinn fra virksomhetens egne dokumenter, med kilde på hvert felt. En saksbehandler godkjenner før innsending.", "featureList": ["Fyller ut skjema i Altinn fra egne dokumenter, med kilde på hvert felt", "Fyller ut EUR.1 og opprinnelsesbevis til Tolletaten fra e-posten og vedleggene om forsendelsen", "Spørsmål og svar på egne dokumenter, med kilde til hver påstand", "Leser dokumenter fra SharePoint gjennom Microsoft Graph og fra filområder", "Hver person får bare svar fra dokumenter Entra ID-gruppene eller en direkte deling gir tilgang til", "Kan kjøre på en privat språkmodell i Ollama, i egen infrastruktur", "Hybrid søk med vektorer (pgvector) og fulltekst"], "publisher": {"@id": "https://okane.no/#org"}}]}
 >
   <Header ctaLabel="Be om en demo" ctaHref="/agents/form" ctaEvent="demo-brage" />
 
@@ -53,7 +53,7 @@ import arbeidsflyt from '~/assets/produkter/brage/arbeidsflyt.webp';
           <div class="preview__body preview__body--shot">
             <Image
               src={skjema}
-              alt="Et utkast til aksjonærregisteroppgaven i Brage: feltene er fylt ut med kilde til hvert, kontrollene er bestått, og agenten forklarer hva den har gjort i et panel til høyre"
+              alt="Et utkast til EUR.1 i Brage: feltene er fylt ut fra faktura og pakkliste med kilde til hvert, kontrollene er bestått, opprinnelseslandet er overlatt til eksportøren, og agenten forklarer hva den har gjort i et panel til høyre"
               widths={[760, 1200, 2000, 2880]}
               sizes="(max-width: 880px) 100vw, 1100px"
               loading="eager"
@@ -109,7 +109,7 @@ import arbeidsflyt from '~/assets/produkter/brage/arbeidsflyt.webp';
         <div class="cap">
           <div class="cap__body">
             <h4 data-nb="Der dokumentene ligger" data-en="Where your documents are">Der dokumentene ligger</h4>
-            <p data-nb="Leser fra SharePoint og filområder, slår opp selskaper i Enhetsregisteret og sender inn med systembruker i Altinn. Kan kjøres med lokale språkmodeller." data-en="Reads from SharePoint and file shares, looks companies up in Enhetsregisteret and files with an Altinn system user. Can run on local language models.">Leser fra SharePoint og filområder, slår opp selskaper i Enhetsregisteret og sender inn med systembruker i Altinn. Kan kjøres på <a href="/agents/brage/private-ai">en privat språkmodell</a>.</p>
+            <p data-nb="Leser fra e-post, SharePoint og filområder, slår opp selskaper i Enhetsregisteret og sender inn med systembruker i Altinn. Kan kjøres med lokale språkmodeller." data-en="Reads from email, SharePoint and file shares, looks companies up in Enhetsregisteret and files with an Altinn system user. Can run on local language models.">Leser fra e-post, SharePoint og filområder, slår opp selskaper i Enhetsregisteret og sender inn med systembruker i Altinn. Kan kjøres på <a href="/agents/brage/private-ai">en privat språkmodell</a>.</p>
           </div>
         </div>
       </div>
@@ -121,8 +121,8 @@ import arbeidsflyt from '~/assets/produkter/brage/arbeidsflyt.webp';
       <header class="block__header reveal">
         <div class="block__sub-wrap">
           <h2 class="block__title" data-nb="KI på egne dokumenter.&lt;br&gt;Dataene blir hos dere." data-en="AI on your own documents.&lt;br&gt;The data stays with you.">KI på egne dokumenter.<br>Dataene blir hos dere.</h2>
-          <p class="block__sub" data-nb="Svaret ligger i en protokoll eller avtale et sted i SharePoint, men noen må vite hvor de skal lete. Spør Brage på norsk, så får dere svaret med lenke til dokumentet det bygger på. Hvem kjøpte aksjer i juni, og til hvilken pris? Hva sier leieavtalen om oppsigelse?" data-en="The answer is in a set of minutes or an agreement somewhere in SharePoint, but you have to know where to look. Ask Brage in Norwegian and get the answer with a link to the document behind it. Who bought shares in June, and at what price? What does the lease say about termination?">
-            Svaret ligger i en protokoll eller avtale et sted i SharePoint, men noen må vite hvor de skal lete. Spør Brage på norsk, så får dere svaret med lenke til dokumentet det bygger på. Hvem kjøpte aksjer i juni, og til hvilken pris? Hva sier leieavtalen om oppsigelse?
+          <p class="block__sub" data-nb="Svaret ligger i en protokoll eller avtale et sted i SharePoint, men noen må vite hvor de skal lete. Spør Brage på norsk, så får dere svaret med lenke til dokumentet det bygger på. Hva veide forsendelsen til Houston, og hvem var mottaker? Hva sier leieavtalen om oppsigelse?" data-en="The answer is in a set of minutes or an agreement somewhere in SharePoint, but you have to know where to look. Ask Brage in Norwegian and get the answer with a link to the document behind it. What did the shipment to Houston weigh, and who was the consignee? What does the lease say about termination?">
+            Svaret ligger i en protokoll eller avtale et sted i SharePoint, men noen må vite hvor de skal lete. Spør Brage på norsk, så får dere svaret med lenke til dokumentet det bygger på. Hva veide forsendelsen til Houston, og hvem var mottaker? Hva sier leieavtalen om oppsigelse?
           </p>
         </div>
       </header>
@@ -135,7 +135,7 @@ import arbeidsflyt from '~/assets/produkter/brage/arbeidsflyt.webp';
         <div class="preview__body preview__body--shot">
           <Image
             src={sporsmal}
-            alt="Et spørsmål i Brage om hvem som kjøpte aksjer i Acme AS i juni 2026, med svar og henvisning til aksjeoverdragelsen"
+            alt="Et spørsmål i Brage om bruttovekt og mottaker for forsendelsen til Atlas Marine i Houston, med svar og henvisning til pakkliste, flyfraktbrev og faktura"
             widths={[760, 1200, 2000, 2880]}
             sizes="(max-width: 880px) 100vw, 1100px"
           />

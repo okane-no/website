@@ -133,7 +133,7 @@ const schema = [
           <div class="preview__body preview__body--shot">
             <Image
               src={svar}
-              alt="En samtale i Brage: spørsmålet om hvem som kjøpte aksjer i Acme AS i juni 2026 besvares med kjøper, antall og pris, og kilden S1 viser til aksjeoverdragelsen"
+              alt="En samtale i Brage: spørsmålet om bruttovekt og mottaker for forsendelsen til Atlas Marine i Houston besvares med vekt, mottaker og flyfraktbrev, og kildene viser til pakkliste, flyfraktbrev og faktura"
               widths={[760, 1200, 2000, 2880]}
               sizes="(max-width: 880px) 100vw, 1100px"
               loading="eager"
@@ -256,7 +256,7 @@ const schema = [
         <div class="block__sub-wrap">
           <h2 class="block__title">Se hva Brage har lest.</h2>
           <p class="block__sub">
-            Dokumentoversikten viser hvert dokument Brage har indeksert, hvilket selskap det hører til, og hvilken modell som har laget søkeindeksen.
+            Kunnskapsbasen viser hvert dokument Brage har indeksert, hvilket selskap og hvilken kilde det kommer fra, og hvilke som trenger oppfølging.
           </p>
         </div>
       </header>
@@ -264,12 +264,12 @@ const schema = [
       <div class="preview reveal">
         <div class="preview__bar">
           <div class="lights"><span></span><span></span><span></span></div>
-          <div class="preview__url">Dokumenter</div>
+          <div class="preview__url">Kunnskapsbase</div>
         </div>
         <div class="preview__body preview__body--shot">
           <Image
             src={dokumenter}
-            alt="Dokumentoversikten i Brage: 114 dokumenter fra 12 selskaper, med søkeindeks laget lokalt med Ollama og nomic-embed-text, og en tabell med navn, selskap, type og status for hvert dokument"
+            alt="Kunnskapsbasen i Brage: 63 dokumenter fra e-post og vedlegg, en tabell med navn, selskap, kilde, type og status for hvert, og ett skannet dokument uten lesbar tekst som trenger oppfølging"
             widths={[760, 1200, 2000, 2880]}
             sizes="(max-width: 880px) 100vw, 1100px"
           />
@@ -310,12 +310,12 @@ const schema = [
 
   <Proof
     title="De samme dokumentene fyller ut skjemaene."
-    text="Brage fyller også ut skjema i Altinn fra de samme dokumentene, som aksjonærregisteroppgaven, med kilde på hvert felt. En saksbehandler godkjenner før noe sendes."
+    text="Brage fyller også ut offentlige skjema fra de samme dokumentene, som EUR.1 til Tolletaten, med kilde på hvert felt. En saksbehandler godkjenner før noe sendes."
     href="/agents/brage"
     label="Se skjemaene i Brage"
     event="se-brage"
     image={skjema}
-    alt="Et utkast til aksjonærregisteroppgaven i Brage, med kilde til hvert felt"
+    alt="Et utkast til EUR.1 i Brage, med kilde til hvert felt"
   />
 
   <CTA
