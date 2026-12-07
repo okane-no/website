@@ -1,6 +1,6 @@
 ---
 // The header button goes to the form and is named after the page's main action: "Be om en demo" on
-// the agent pages, "Be om tilgang" on NAIP, "Beskriv oppgaven" elsewhere.
+// the agent pages, "Be om tilgang" on NAIP, "Ta kontakt" elsewhere.
 interface Props {
   ctaLabel?: string;
   ctaHref?: string;
@@ -8,7 +8,7 @@ interface Props {
   ctaEvent?: string;
 }
 
-const { ctaLabel = 'Beskriv oppgaven', ctaHref = '/agents/form', ctaEvent = 'automatisering' } = Astro.props;
+const { ctaLabel = 'Ta kontakt', ctaHref = '/agents/form', ctaEvent = 'automatisering' } = Astro.props;
 ---
 
 <nav class="topnav">
