@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+import CTA from '~/components/sections/CTA.astro';
+import canonLogo from '~/assets/partnere/canon.svg';
+---
+
+<Layout
+  title="Samarbeidspartnere · Okane"
+  description="Partnerne våre leverer løsningene Okane utvikler og drifter til sine kunder. Canon Norge AS leverer Altinn-integrasjonen vår til sine kunder."
+  breadcrumbs={[{ name: 'Samarbeidspartnere', path: '/partners' }]}
+>
+  <Header />
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__headline hero__headline--page">
+        <span>Samarbeids&shy;partnere.</span>
+      </h1>
+
+      <p class="hero__sub">
+        Partnerne våre leverer løsningene til sine kunder. Vi utvikler og drifter programvaren.
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <div class="svc-list reveal">
+        <article class="svc" id="canon">
+          <div class="svc__title">
+            <a class="partner__logo" href="https://www.canon.no" rel="noopener" data-umami-event="partner-click" data-umami-event-label="canon">
+              <Image src={canonLogo} alt="Canon" width={160} />
+            </a>
+            <h3>Canon Norge AS</h3>
+          </div>
+          <div class="svc__body">
+            <p>
+              Canon Norge hjelper norske virksomheter med dokumenthåndtering, arkiv og digitale arbeidsflyter. Til sine kunder leverer Canon Altinn-integrasjonen vår: meldinger og vedlegg fra Altinn hentes automatisk for alle selskapene kunden har ansvar for, og havner rett i arkivet eller saksbehandlingssystemet.
+            </p>
+            <p>
+              Okane utvikler og drifter løsningen.
+            </p>
+            <div class="svc__tags">
+              <span class="chip">Altinn-integrasjon</span>
+              <span class="chip">Dokumenthåndtering</span>
+              <span class="chip">Drift</span>
+            </div>
+            <div class="svc__links">
+              <a class="svc__link" href="/integrations/altinn/correspondence" data-umami-event="nav-product" data-umami-event-location="partners" data-umami-event-label="altinn-meldinger">Slik henter vi meldinger fra Altinn</a>
+              <a class="svc__link" href="https://www.canon.no" rel="noopener" data-umami-event="partner-click" data-umami-event-location="partners" data-umami-event-label="canon">canon.no</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="Vil dere tilby løsningene våre til deres kunder?"
+    text="Ta kontakt, så ser vi på hvordan et samarbeid kan se ut."
+    primary={{ label: 'Ta kontakt', href: '/agents/form', event: 'partner' }}
+  />
+  <Footer />
+</Layout>
