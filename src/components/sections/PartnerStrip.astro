@@ -1,0 +1,17 @@
+---
+// A strip under the front-page hero that names our partner and links to /partners.
+import { Image } from 'astro:assets';
+import canonLogo from '~/assets/partnere/canon.svg';
+---
+
+<section class="partner-strip" aria-label="Samarbeidspartner">
+  <div class="container partner-strip__inner">
+    <a class="partner-strip__logo" href="/partners#canon" data-umami-event="nav-partner" data-umami-event-location="partner-strip" data-umami-event-label="canon">
+      <Image src={canonLogo} alt="Canon Norge AS" width={96} />
+    </a>
+    <p class="partner-strip__text">
+      <strong>Samarbeidspartner med Canon Norge AS.</strong> Canon leverer Altinn-integrasjonen vår til sine kunder.
+    </p>
+    <a class="partner-strip__link" href="/partners" data-umami-event="nav-partner" data-umami-event-location="partner-strip" data-umami-event-label="partners">Les om samarbeidet</a>
+  </div>
+</section>
