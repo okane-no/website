@@ -19,6 +19,10 @@
 - [Integrasjoner](https://okane.no/integrations): ERP og regnskap, SharePoint og Microsoft 365, CRM og egne API-er koblet til agentene og resten av systemene.
 - [Altinn Meldinger](https://okane.no/integrations/altinn/correspondence): henter meldinger og vedlegg fra Altinn-innboksen for alle selskapene dere har ansvar for, og leverer dem i arkiv, saksbehandlingssystem, SharePoint eller e-post. Innsending gjør Brage.
 
+## Samarbeidspartnere
+
+- [Canon Norge AS](https://okane.no/partners): leverer Altinn-integrasjonen vår (Altinn Meldinger) til sine kunder. Okane utvikler og drifter løsningen.
+
 ## Kontakt
 
 - E-post: hei@okane.no

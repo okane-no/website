@@ -1,7 +1,7 @@
 # Product Marketing Context
 
-**Document version:** v5
-**Last updated:** 2026-11-30
+**Document version:** v6
+**Last updated:** 2026-12-10
 
 Drafted from okane.no's copy (redesign and Brage page), the product repos and what is known about Okane's customers and partners. Items marked **OPEN** need the founders' answer; nothing marked open should be stated as fact in copy.
 
@@ -153,6 +153,7 @@ Drafted from okane.no's copy (redesign and Brage page), the product repos and wh
 *Decisions and tested lessons. Newest first. Keep it to about 20 active entries.*
 | Date | Learning | Evidence | Applies to | Status |
 |------|----------|----------|------------|--------|
+| 2026-12-10 | The Canon partnership is public. /partners (menu item «Samarbeidspartnere») shows Canon Norge AS with its logo (approved by the founders). Canon is one partner, not part of or owner of the product: say «Canon leverer Altinn-integrasjonen vår til sine kunder»; leave out Canon's product name (Altinn Downloader) in public copy Say it once; readers understand each partner has its own customers, so don't repeat that other partners can deliver to theirs. Never «sammen leverer vi» (reads as joint ownership) and never «selger». Not in the footer. Partner copy links to our own product pages: customers may come to Okane directly, they are not sent to Canon. Customers reached through Canon (Kredinor) stay unnamed | Founder request (website PR "Canon partner") | /partners, header menu, front page, llms.txt | active |
 | 2026-11-30 | NAIP is the platform the agents run on, never shown as a third agent: it gets its own row under the agents, and copy says "agentene kan kjøre på NAIP" | Founder correction on website PR #60 | Front page, AI-agent page, ads | active |
 | 2026-11-30 | Okane is positioned as an AI-agent company. Brage, Agnes, Henry and NAIP are presented as available products; Mailroom and web/app services move to a secondary line; Okane Commerce is dropped from the product showcase | Founder decision (website PR "AI-agent identity") | Whole site, ads, outreach | active |
 | 2026-11-30 | Henry screenshots and copy never name real insurers next to figures; the demo uses fictitious terms, shown as "Selskap A–D" | The demo's numbers are invented; naming Tryg/If/Gjensidige/Fremtind would misstate their products | Henry page, Henry ads | active |
@@ -165,6 +166,7 @@ Drafted from okane.no's copy (redesign and Brage page), the product repos and wh
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v6 (2026-12-10) — Canon Norge AS named publicly as partner: /partners page with logo, header menu, front page; learning added.
 - v5 (2026-11-30) — Agnes is the AML agent and Henry the insurance-advisor agent; AML persona, competitors and objection added; no fixed-price or code-ownership claims for agents; hosting pitched as their cloud or own servers.
 - v4 (2026-11-30) — Repositioned as an AI-agent company: one-liner, product overview and category; Agnes and NAIP added (personas, competitors, objections); learnings on the founder decision and anonymised Agnes screenshots.
 - v3 (2026-11-24) — Brage Q&A and private-LLM positioning: product overview, IT/security persona, AI competitors, differentiation, objections (OpenAI, who sees what, made-up answers, local model quality), customer language and glossary (Org Brain kept internal).

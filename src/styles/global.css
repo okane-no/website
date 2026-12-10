@@ -821,3 +821,8 @@ section.block.block--tight { padding-top: var(--space-12); }
 .form-aside h2 { font-size: var(--text-lg); font-weight: 700; letter-spacing: var(--tracking-tight); }
 .form-aside p { font-size: var(--text-md); color: var(--text-secondary); line-height: 1.5; }
 @media (max-width: 880px) { .form-layout { grid-template-columns: 1fr; gap: var(--space-10); } }
+
+/* Partner logos on /partners: a light tile, so the logo keeps its own colours in both themes */
+.partner__logo { display: inline-flex; margin-bottom: var(--space-5); padding: var(--space-4) var(--space-5); background: #fff; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
+.partner__logo img { display: block; width: 160px; height: auto; }
+.svc__body p + p { margin-top: var(--space-4); }
