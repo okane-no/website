@@ -14,6 +14,22 @@ interface Props {
 
 const defaults: Item[] = [
   {
+    q: 'Hva gjør Brage?',
+    a: 'Brage fyller ut skjema i Altinn, som aksjonærregisteroppgaven, fra virksomhetens egne dokumenter. Hvert felt viser hvilket dokument tallet kommer fra, og en person godkjenner før noe sendes. <a href="/agents/brage">Se Brage</a>.',
+  },
+  {
+    q: 'Må vi gi dere innloggingen vår til Altinn?',
+    a: 'Nei. Den som forvalter selskapets tilganger i Altinn, godkjenner en systembruker for de tjenestene vi trenger. Det gjøres én gang per selskap og kan trekkes tilbake når som helst.',
+  },
+  {
+    q: 'Kan dere hente meldinger fra Altinn for mange selskaper?',
+    a: 'Ja. Hvert selskap godkjenner tilgangen én gang, og deretter hentes meldingene for alle i samme oppsett og leveres i arkivet, saksbehandlingssystemet, SharePoint eller e-posten. <a href="/integrations/altinn/correspondence">Se Altinn Meldinger</a>.',
+  },
+  {
+    q: 'Hvilke systemer kan dere koble til?',
+    a: 'De fleste som har et API: Tripletex, Fiken, PowerOffice og Visma, SharePoint og Microsoft 365, CRM og egne fagsystemer. Mangler systemet et API, ser vi på filutveksling. <a href="/integrations">Se integrasjonene</a>.',
+  },
+  {
     q: 'Hva skjer når agenten tar feil?',
     a: 'Agenten viser kilden for hvert svar og hvert felt. Finner den ikke belegg, lar den feltet stå tomt, så en feil er lett å se. Der en feil koster mye, stopper oppgaven for godkjenning før noe sendes.',
   },
@@ -22,22 +38,18 @@ const defaults: Item[] = [
     a: 'Bare hvis dere velger det. Agentene kan kjøre på språkmodeller driftet i Norge, i deres egen sky eller på deres egne servere.',
   },
   {
-    q: 'Hva koster en AI-agent?',
-    a: 'Det avhenger av hva agenten skal gjøre. Etter et arbeidsmøte får dere et forslag med pris for å bygge og drifte agenten, og et anslag for bruken av språkmodellen. Brage har eget abonnement.',
+    q: 'Hva koster det?',
+    a: 'Med Brage betaler dere per skjema som sendes inn. For integrasjoner og agenter bygget for dere får dere et forslag med pris etter et arbeidsmøte, og driften kan fortsette på en løpende avtale.',
   },
   {
-    q: 'Tilbyr dere drift og vedlikehold?',
-    a: 'Ja. Vi drifter egne produkter i produksjon i dag, så overvåking og beredskap er allerede på plass. Etter lansering kan vi fortsette på en løpende avtale.',
-  },
-  {
-    q: 'Hvor raskt kan dere starte?',
-    a: 'Send noen linjer i dag, så har dere svar innen en arbeidsdag. Et konkret forslag kommer som regel innen en uke.',
+    q: 'Hvem drifter løsningen etterpå?',
+    a: 'Vi gjør. Det vi bygger, overvåker vi i produksjon, så vi får beskjed når noe feiler, og hver overføring logges så dere kan se hva som ble sendt, når og hvor.',
   },
 ];
 
 const {
   title = 'Det folk lurer på.',
-  sub = 'Rett på sak. Lurer dere på noe annet, er det bare å spørre.',
+  sub,
   items = defaults,
 } = Astro.props;
 ---
@@ -47,7 +59,7 @@ const {
     <header class="block__header reveal">
       <div class="block__sub-wrap">
         <h2 class="block__title">{title}</h2>
-        <p class="block__sub">{sub}</p>
+        {sub && <p class="block__sub">{sub}</p>}
       </div>
     </header>
 
