@@ -58,7 +58,7 @@ NAIP passer når dataene ikke skal være underlagt utenlandsk lov, som i offentl
 
 ## Agentene våre kan kjøre på begge
 
-For [Brage](/agents/brage), [Agnes](/agents/agnes) og [Henry](/agents/henry) er språkmodellen en innstilling. Dere kan starte på Foundry og flytte til NAIP, eller motsatt, uten at agenten må bygges på nytt. Vil dere ha alt i eget hus, kan agentene også kjøre på en åpen modell på deres egne servere.
+For [Brage](/agents/brage) er språkmodellen en innstilling. Dere kan starte på Foundry og flytte til NAIP, eller motsatt, uten at agenten må bygges på nytt. Vil dere ha alt i eget hus, kan agentene også kjøre på en åpen modell på deres egne servere.
 
 ## Slik velger dere
 
