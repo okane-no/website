@@ -1,4 +1,5 @@
 ---
+import HeroArt from '~/components/ui/HeroArt.astro';
 ---
 
 <section class="hero">
@@ -24,52 +25,6 @@
       </div>
     </div>
 
-    <!-- The headline as a picture: documents feed a form, each value keeps its source,
-         the field without evidence stays empty, and a person approves. -->
-    <svg class="hero__art" viewBox="0 0 460 340" fill="none" aria-hidden="true">
-      <g class="art-docs">
-        <rect x="22" y="78" width="132" height="168" rx="8" transform="rotate(-6 88 162)" class="art-paper art-paper--back" />
-        <rect x="14" y="64" width="132" height="168" rx="8" transform="rotate(3 80 148)" class="art-paper art-paper--back" />
-        <rect x="8" y="58" width="132" height="168" rx="8" class="art-paper" />
-        <rect x="24" y="78" width="64" height="7" rx="3.5" class="art-ink" />
-        <rect x="24" y="98" width="100" height="5" rx="2.5" class="art-line" />
-        <rect x="24" y="110" width="88" height="5" rx="2.5" class="art-line" />
-        <rect x="24" y="122" width="96" height="5" rx="2.5" class="art-mark art-mark--1" />
-        <rect x="24" y="134" width="76" height="5" rx="2.5" class="art-line" />
-        <rect x="24" y="154" width="100" height="5" rx="2.5" class="art-line" />
-        <rect x="24" y="166" width="60" height="5" rx="2.5" class="art-mark art-mark--2" />
-        <rect x="24" y="178" width="92" height="5" rx="2.5" class="art-line" />
-        <rect x="24" y="198" width="84" height="5" rx="2.5" class="art-mark art-mark--3" />
-      </g>
-
-      <path d="M124 124 C 170 124, 180 92, 232 92" class="art-link art-link--1" pathLength="1" />
-      <path d="M88 168 C 160 168, 172 150, 232 150" class="art-link art-link--2" pathLength="1" />
-      <path d="M112 200 C 170 200, 180 208, 232 208" class="art-link art-link--3" pathLength="1" />
-
-      <g class="art-form">
-        <rect x="200" y="20" width="244" height="300" rx="12" class="art-card" />
-        <rect x="222" y="42" width="96" height="9" rx="4.5" class="art-ink" />
-        <rect x="222" y="58" width="60" height="5" rx="2.5" class="art-line" />
-
-        <rect x="222" y="76" width="200" height="32" rx="6" class="art-field" />
-        <circle cx="236" cy="92" r="4" class="art-dot art-dot--1" />
-        <rect x="248" y="89" width="92" height="6" rx="3" class="art-value art-value--1" />
-
-        <rect x="222" y="134" width="200" height="32" rx="6" class="art-field" />
-        <circle cx="236" cy="150" r="4" class="art-dot art-dot--2" />
-        <rect x="248" y="147" width="64" height="6" rx="3" class="art-value art-value--2" />
-
-        <rect x="222" y="192" width="200" height="32" rx="6" class="art-field" />
-        <circle cx="236" cy="208" r="4" class="art-dot art-dot--3" />
-        <rect x="248" y="205" width="110" height="6" rx="3" class="art-value art-value--3" />
-
-        <rect x="222" y="250" width="200" height="32" rx="6" class="art-field art-field--empty" />
-      </g>
-
-      <g class="art-approve">
-        <circle cx="430" cy="300" r="30" class="art-seal" />
-        <path d="M416 300 l10 10 l19 -20" class="art-check" pathLength="1" />
-      </g>
-    </svg>
+    <HeroArt />
   </div>
 </section>

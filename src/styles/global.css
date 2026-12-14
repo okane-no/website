@@ -444,7 +444,7 @@ p { margin: 0; }
 /* Hero grid + live product cards */
 .hero-grid { display: block; }
 /* The hero picture sits beside the lede, under the headline, and only where there is room for it */
-.hero-grid { position: relative; }
+.hero > .container { position: relative; }
 .hero__art { position: absolute; right: var(--space-8); bottom: 0; width: clamp(260px, 22vw, 320px); height: auto; overflow: visible; }
 @media (max-width: 1240px) { .hero__art { display: none; } }
 /* The front-page lede reads as two lines on a laptop */
