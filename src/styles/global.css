@@ -623,7 +623,10 @@ section.block { padding: clamp(var(--space-16), 4rem + 2vw, var(--space-24)) 0; 
 .spotlight__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
 .spotlight__shot { display: block; color: inherit; transition: transform 0.2s ease; }
 .spotlight__shot:hover { text-decoration: none; transform: translateY(-2px); }
+/* The same layout mirrored, so two spotlights on one page don't read as a repeat */
+.spotlight--flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 @media (max-width: 880px) { .spotlight { grid-template-columns: 1fr; gap: var(--space-8); } }
+@media (max-width: 880px) { .spotlight--flip .spotlight__text { order: -1; } }
 
 /* Page hero headline (product pages) */
 .hero__headline--page { font-size: var(--type-page); }

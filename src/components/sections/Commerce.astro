@@ -1,0 +1,45 @@
+---
+// E-commerce on the front page, shown through PeakPower.no, the Vendure shop we built and run
+import { Image } from 'astro:assets';
+import forside from '~/assets/prosjekter/peakpower/forside.png';
+---
+
+<section class="block" id="netthandel">
+  <div class="container">
+    <div class="spotlight spotlight--flip reveal">
+      <a class="preview spotlight__shot" href="https://peakpower.no" rel="noopener" data-umami-event="outbound" data-umami-event-location="commerce-shot" data-umami-event-label="peakpower">
+        <div class="preview__bar">
+          <div class="lights"><span></span><span></span><span></span></div>
+          <div class="preview__url">peakpower.no</div>
+        </div>
+        <div class="preview__body preview__body--shot">
+          <Image
+            src={forside}
+            alt="Forsiden til PeakPower.no, en nettbutikk for litiumbatterier og Victron Energy-utstyr til bobil, båt og hytte"
+            widths={[640, 960, 1400, 2000]}
+            sizes="(max-width: 880px) 100vw, 640px"
+          />
+        </div>
+      </a>
+
+      <div class="spotlight__text">
+        <h2 class="block__title">Nettbutikk der alt<br>henger sammen.</h2>
+        <p class="block__sub">
+          PeakPower.no selger litiumbatterier og Victron-utstyr fra en Vendure-butikk vi har bygget og drifter. Kassen, lageret, frakten og regnskapet er ett system.
+        </p>
+
+        <ul class="spotlight__points">
+          <li><b>Vipps og Bring.</b> Betaling med Vipps MobilePay, fraktpris i kassen og etikett og sporing fra Bring.</li>
+          <li><b>Regnskapet fører seg selv.</b> Hver betalte ordre blir et salg i Fiken, og refusjoner føres tilbake.</li>
+          <li><b>Privat og bedrift.</b> Bedriftskunder slås opp i Brønnøysundregistrene og kan handle mot faktura.</li>
+          <li><b>Priser med godkjenning.</b> Prisforslag ut fra innkjøpspris og markedet, som en person godkjenner.</li>
+        </ul>
+
+        <div class="spotlight__cta">
+          <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="commerce" data-umami-event-label="nettbutikk">Fortell om butikken deres</a>
+          <a href="https://peakpower.no" rel="noopener" class="btn btn--secondary btn--lg" data-umami-event="outbound" data-umami-event-location="commerce" data-umami-event-label="peakpower">Se PeakPower.no</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
