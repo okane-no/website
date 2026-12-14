@@ -418,7 +418,7 @@ p { margin: 0; }
 /* Which page this is, as a plain line above the headline */
 .hero__eyebrow { font-size: var(--text-md); font-weight: 600; color: var(--text-link); }
 .hero__headline {
-  font-size: clamp(48px, 9.2vw, var(--text-6xl)); font-weight: 800;
+  font-size: clamp(40px, 5.6vw, 80px); font-weight: 800;
   letter-spacing: var(--tracking-display); line-height: 0.94;
   margin-top: var(--space-4); text-wrap: balance; color: var(--text-primary);
 }
@@ -559,6 +559,18 @@ section.block { padding: var(--space-24) 0; border-top: 1px solid var(--border-s
 .codecard pre { margin: 0; padding: var(--space-5) var(--space-6); overflow-x: auto; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.7; }
 .codecard mark { background: var(--o-moss); color: inherit; border-radius: 3px; padding: 0 2px; }
 [data-theme="dark"] .codecard mark { background: #234434; }
+/* Altinn integrations on the front page: three lanes, each marked with which way the data goes */
+.altinn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.altinn__lane { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-8); background: var(--bg-subtle); border-radius: var(--radius-lg); }
+.altinn__lane--both { background: var(--accent-soft-bg); }
+.altinn__dir { display: inline-flex; align-items: center; gap: var(--space-2); align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: var(--bg-app); font-size: var(--text-sm); font-weight: 600; color: var(--text-link); }
+.altinn__dir span { color: var(--text-primary); }
+.altinn__lane h3 { margin-top: var(--space-3); font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.altinn__lane p { font-size: var(--text-base); color: var(--text-secondary); line-height: 1.55; }
+.altinn__lane .pcard__link { margin-top: auto; }
+.altinn__facts { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); margin-top: var(--space-8); font-size: var(--text-md); color: var(--text-tertiary); }
+.altinn__facts b { color: var(--text-primary); font-weight: 700; }
+@media (max-width: 880px) { .altinn { grid-template-columns: 1fr; } .altinn__lane { padding: var(--space-6); } }
 /* Brage on the front page: the pitch beside a screenshot of a filled-in form */
 .spotlight { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-12); align-items: center; padding-top: var(--space-10); border-top: 2px solid var(--text-primary); }
 .spotlight .block__title { font-size: clamp(2.25rem, 4vw, 3.5rem); }
@@ -573,7 +585,7 @@ section.block { padding: var(--space-24) 0; border-top: 1px solid var(--border-s
 @media (max-width: 880px) { .spotlight { grid-template-columns: 1fr; gap: var(--space-8); } }
 
 /* Page hero headline (product pages) */
-.hero__headline--page { font-size: clamp(44px, 7.4vw, var(--text-5xl)); }
+.hero__headline--page { font-size: clamp(36px, 5vw, 72px); }
 
 /* Flush preview body (mailroom table) */
 .preview__body--flush { padding: var(--space-5); }

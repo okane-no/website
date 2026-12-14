@@ -1,0 +1,49 @@
+---
+// Altinn integrations on the front page: out of Altinn (messages), into Altinn (forms), or both
+const arrow = (d: string) => `<svg viewBox="0 0 24 12" width="24" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const right = arrow('<path d="M2 6h19M16 1.5 21 6l-5 4.5"/>');
+const left = arrow('<path d="M22 6H3M8 1.5 3 6l5 4.5"/>');
+const both = arrow('<path d="M3 3.5h18M17 0.5l4 3-4 3M21 8.5H3M7 5.5l-4 3 4 3"/>');
+---
+
+<section class="block" id="altinn">
+  <div class="container">
+    <header class="block__header reveal">
+      <div class="block__sub-wrap">
+        <h2 class="block__title">Altinn er<br>vårt felt.</h2>
+        <p class="block__sub">
+          Vi bygger integrasjonen som henter det etatene sender dere, sender inn det dere skal rapportere, eller begge deler. Koblet til systemene dere har, og driftet av oss etterpå.
+        </p>
+      </div>
+    </header>
+
+    <div class="altinn reveal">
+      <article class="altinn__lane">
+        <div class="altinn__dir"><span>Altinn</span><Fragment set:html={right} /><span>dere</span></div>
+        <h3>Hent ut</h3>
+        <p>Vedtak, varsler og purringer fra Skatteetaten, Nav, Brønnøysundregistrene og kommunene. Hentet for alle selskapene dere har ansvar for, og levert i arkivet, saksbehandlingssystemet, SharePoint eller e-posten.</p>
+        <a class="pcard__link" href="/integrations/altinn/correspondence" data-umami-event="nav-product" data-umami-event-location="altinn" data-umami-event-label="altinn-meldinger">Se Altinn Meldinger</a>
+      </article>
+
+      <article class="altinn__lane">
+        <div class="altinn__dir"><span>Dere</span><Fragment set:html={right} /><span>Altinn</span></div>
+        <h3>Send inn</h3>
+        <p>Tallene ligger allerede i regnskapet, ERP-et eller fagsystemet. Vi sender dem inn som skjema med systembruker, kontrollert før innsending, så ingen trenger å taste dem inn på nytt.</p>
+        <a class="pcard__link" href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="altinn" data-umami-event-label="brage">Se hvordan Brage gjør det</a>
+      </article>
+
+      <article class="altinn__lane altinn__lane--both">
+        <div class="altinn__dir"><span>Dere</span><Fragment set:html={both} /><span>Altinn</span></div>
+        <h3>Begge veier</h3>
+        <p>Send inn, og få svaret fra etaten tilbake i samme sak: kvitteringen, tilbakemeldingen og vedtaket. Hele saken ligger i systemet deres, og ingen trenger å logge inn i Altinn for å følge den.</p>
+        <a class="pcard__link" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="altinn" data-umami-event-label="altinn-integrasjon">Fortell hva som skal inn og ut</a>
+      </article>
+    </div>
+
+    <div class="altinn__facts reveal">
+      <span><b>Systembruker</b> og Maskinporten</span>
+      <span><b>Alle selskapene</b> i ett oppsett</span>
+      <span><b>Overvåket</b> og driftet av oss</span>
+    </div>
+  </div>
+</section>
