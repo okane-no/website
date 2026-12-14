@@ -1,43 +1,43 @@
 ---
+import { Image } from 'astro:assets';
+import skjema from '~/assets/produkter/brage/skjema.webp';
 ---
 
 <section class="block" id="produkter">
   <div class="container">
-    <header class="block__header reveal">
-      <div class="block__sub-wrap">
-        <h2 class="block__title">Møt Brage.</h2>
+    <div class="spotlight reveal">
+      <div class="spotlight__text">
+        <h2 class="block__title">Brage fyller ut<br>Altinn-skjemaene.</h2>
         <p class="block__sub">
-          Brage fyller ut Altinn-skjema. Hva skal deres agent gjøre?
+          Opplysningene ligger allerede i dokumentene deres. Brage fyller ut skjemaet fra dem og viser hvor hvert tall kommer fra. En person godkjenner før noe sendes.
         </p>
-      </div>
-    </header>
 
-    <div class="pcards pcards--two reveal">
-      <a class="pcard" href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="pcard" data-umami-event-label="brage">
-        <h3>Brage</h3>
-        <p>
-          Fyller ut skjema i Altinn fra virksomhetens egne dokumenter, med kilde på hvert felt, og svarer ansatte på spørsmål om dokumentene. En saksbehandler godkjenner før noe sendes.
-        </p>
-        <span class="pcard__link">Se Brage</span>
-      </a>
-      <a class="pcard pcard--invite" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="pcard" data-umami-event-label="din-agent">
-        <h3>Din egen agent?</h3>
-        <p>
-          Fortell hva dere gjør for hånd i dag, så foreslår vi hvor en agent bør begynne.
-        </p>
-        <span class="pcard__link">Fortell hva dere vil automatisere</span>
+        <ul class="spotlight__points">
+          <li><b>Kilde på hvert felt.</b> Det Brage ikke finner belegg for, står tomt.</li>
+          <li><b>Kontroller før godkjenning.</b> Aksjeantall som må gå opp, frister som må holdes.</li>
+          <li><b>Spør dokumentene.</b> Svar med lenke til dokumentet, bare fra det dere har tilgang til.</li>
+        </ul>
+
+        <div class="spotlight__cta">
+          <a href="/agents/brage" class="btn btn--primary btn--lg" data-umami-event="nav-product" data-umami-event-location="spotlight" data-umami-event-label="brage">Se Brage</a>
+          <a href="/agents/form" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="spotlight" data-umami-event-label="din-agent">Din egen agent?</a>
+        </div>
+      </div>
+
+      <a class="preview spotlight__shot" href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="spotlight-shot" data-umami-event-label="brage">
+        <div class="preview__bar">
+          <div class="lights"><span></span><span></span><span></span></div>
+          <div class="preview__url">Skjema</div>
+        </div>
+        <div class="preview__body preview__body--shot">
+          <Image
+            src={skjema}
+            alt="Et utkast til aksjonærregisteroppgaven i Brage: feltene er fylt ut med kilde til hvert, kontrollene er bestått, og agenten forklarer hva den har gjort i et panel til høyre"
+            widths={[640, 960, 1400, 2000]}
+            sizes="(max-width: 880px) 100vw, 640px"
+          />
+        </div>
       </a>
     </div>
-
-    <a class="platform reveal" href="/services/naip" data-umami-event="nav-product" data-umami-event-location="platform" data-umami-event-label="naip">
-      <div>
-        <div class="platform__label">Plattformen under agentene</div>
-        <h3>Norwegian AI Platform</h3>
-      </div>
-      <p>
-        Språkmodellene agentene kan kjøre på: åpne modeller bak et OpenAI-kompatibelt API, driftet i Norge av et norsk selskap. Utviklerne deres kan bruke det samme API-et i egne systemer.
-      </p>
-      <span class="pcard__link">Se NAIP</span>
-    </a>
   </div>
 </section>
