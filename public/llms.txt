@@ -12,6 +12,10 @@
 
 - [NAIP, Norwegian AI Platform](https://okane.no/services/naip): åpne språkmodeller bak et OpenAI-kompatibelt API, driftet i Norge av et norsk selskap. Agentene kan kjøre på den.
 
+## Nettbutikk
+
+- [Agentisk nettbutikk](https://okane.no/services/ecommerce): nettbutikker på Vendure med handleassistent, prisforslag som en person godkjenner og produktdata fra leverandører og produsenter, og Vipps MobilePay, Bring, Fiken og Brønnøysundregistrene koblet til fra start. PeakPower.no kjører på den.
+
 ## Integrasjoner
 
 - [Integrasjoner](https://okane.no/integrations): ERP og regnskap, SharePoint og Microsoft 365, CRM og egne API-er koblet til agentene og resten av systemene.
