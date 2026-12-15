@@ -1,0 +1,56 @@
+---
+// Agentic e-commerce on Vendure, with the Norwegian integrations included. PeakPower.no is the reference shop.
+import { Image } from 'astro:assets';
+import forside from '~/assets/prosjekter/peakpower/forside.png';
+---
+
+<section class="block" id="netthandel">
+  <div class="container">
+    <div class="spotlight spotlight--flip reveal">
+      <a class="preview spotlight__shot" href="https://peakpower.no" rel="noopener" data-umami-event="outbound" data-umami-event-location="commerce-shot" data-umami-event-label="peakpower">
+        <div class="preview__bar">
+          <div class="lights"><span></span><span></span><span></span></div>
+          <div class="preview__url">peakpower.no</div>
+        </div>
+        <div class="preview__body preview__body--shot">
+          <Image
+            src={forside}
+            alt="Forsiden til PeakPower.no, en Vendure-butikk for litiumbatterier og Victron Energy-utstyr til bobil, båt og hytte"
+            widths={[640, 960, 1400, 2000]}
+            sizes="(max-width: 880px) 100vw, 640px"
+          />
+        </div>
+      </a>
+
+      <div class="spotlight__text">
+        <h2 class="block__title">Agentisk nettbutikk</h2>
+        <p class="block__sub">
+          Nettbutikken som driver seg selv, koblet til de norske systemene dere allerede bruker.
+        </p>
+
+        <ul class="spotlight__points">
+          <li><b>Handleassistent.</b> Svarer kundene ut fra katalogen og databladene, og legger riktig produkt i handlekurven.</li>
+          <li><b>Priser med godkjenning.</b> Agenten foreslår pris ut fra innkjøpspris og konkurrentene, og en person godkjenner.</li>
+          <li><b>Produktdata av seg selv.</b> Spesifikasjoner, mål og bilder hentes fra leverandøren og produsenten.</li>
+          <li><b>Funnet i AI-søk.</b> Produktene er beskrevet så ChatGPT og andre assistenter kan anbefale dem.</li>
+        </ul>
+
+        <div class="included">
+          <span class="included__lead">Med fra start:</span>
+          <span class="chip">Vipps MobilePay</span>
+          <span class="chip">Bring</span>
+          <span class="chip">Fiken</span>
+          <span class="chip">Brønnøysundregistrene</span>
+          <span class="chip">Faktura til bedrifter</span>
+          <span class="chip">Google Shopping</span>
+          <span class="chip">Verifiserte anmeldelser</span>
+        </div>
+
+        <div class="spotlight__cta">
+          <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="commerce" data-umami-event-label="nettbutikk">Fortell om butikken deres</a>
+          <a href="/services/ecommerce" class="btn btn--secondary btn--lg" data-umami-event="nav-product" data-umami-event-location="commerce" data-umami-event-label="nettbutikk">Les om nettbutikk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

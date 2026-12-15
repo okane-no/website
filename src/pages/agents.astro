@@ -19,10 +19,6 @@ const faq = [
     q: 'Hva om agenten ikke blir god nok?',
     a: 'Vi måler i piloten hvor ofte agenten har rett. Holder den ikke mål på en del av oppgaven, blir den delen hos fagfolkene, og dere vet det før agenten settes i drift.',
   },
-  {
-    q: 'Hvem ser hva?',
-    a: 'Agenten følger tilgangene dere allerede har, så hver person bare får svar fra dokumenter og data de selv har tilgang til.',
-  },
 ];
 ---
 
@@ -51,42 +47,53 @@ const faq = [
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="tjenester">
     <div class="container">
       <header class="block__header reveal">
         <div class="block__sub-wrap">
-          <h2 class="block__title">Hva kan en<br>agent gjøre?</h2>
+          <h2 class="block__title">En agent for deres fagområde.<br>Koblet til systemene dere allerede bruker.</h2>
           <p class="block__sub">
-            Den beste første oppgaven gjøres ofte, følger faste regler og bygger på dokumenter eller systemer dere allerede har.
+            En agent er bare så god som dataene den når. Derfor bygger vi også integrasjonene den trenger, og drifter alt etterpå.
           </p>
         </div>
       </header>
 
-      <div class="caps caps--steps reveal">
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Skjema og rapporter</h4>
-            <p>Fyller ut skjema og rapporter fra dokumentene deres, med kilde på hvert felt.</p>
+      <div class="svc-list reveal">
+        <article class="svc">
+          <div class="svc__title">
+            <h3>AI-agenter</h3>
           </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Svar fra egne dokumenter</h4>
-            <p>Finner svaret i avtaler, protokoller og rutiner, og viser hvilket dokument det står i.</p>
+          <div class="svc__body">
+            <p>
+              Den beste første oppgaven gjøres ofte, følger faste regler og bygger på dokumenter eller systemer dere allerede har. Agenten fyller ut skjema og rapporter, finner svaret i avtaler og protokoller, svarer på vanlige henvendelser og flytter data mellom systemene.
+            </p>
+            <div class="svc__tags">
+              <span class="chip">Skjema og rapporter</span>
+              <span class="chip">Svar fra egne dokumenter</span>
+              <span class="chip">Henvendelser</span>
+              <span class="chip">Arbeid mellom systemer</span>
+            </div>
+            <a class="svc__link" href="/blog/private-language-model" data-umami-event="nav-product" data-umami-event-location="services" data-umami-event-label="privat-ki">KI på egne dokumenter, med privat språkmodell</a>
           </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Henvendelser</h4>
-            <p>Svarer på vanlige henvendelser i deres tone, og sender resten videre til rett person.</p>
+        </article>
+
+        <article class="svc">
+          <div class="svc__title">
+            <h3>Integrasjoner</h3>
           </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Arbeid mellom systemer</h4>
-            <p>Flytter og kontrollerer data mellom systemene, steg for steg, og sier fra når noe ikke stemmer.</p>
+          <div class="svc__body">
+            <p>
+              Vi kobler agenten til resten av systemene, så data flyter automatisk dit de skal. Hver overføring logges.
+            </p>
+            <div class="svc__tags">
+              <span class="chip">ERP og regnskap</span>
+              <span class="chip">SharePoint og Microsoft 365</span>
+              <span class="chip">CRM</span>
+              <span class="chip">Egne API-er</span>
+            </div>
+            <a class="svc__link" href="/integrations">Mer om integrasjoner</a>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
@@ -136,41 +143,43 @@ const faq = [
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="prinsipper">
     <div class="container">
       <header class="block__header reveal">
         <div class="block__sub-wrap">
-          <h2 class="block__title">Der systemene<br>deres allerede er.</h2>
+          <h2 class="block__title">Fire regler<br>hver agent følger.</h2>
           <p class="block__sub">
-            Agenten kobles til systemene dere bruker, og kjører der det passer dere. Språkmodellen er en innstilling som kan endres senere.
+            De samme reglene gjelder i Brage og i agentene vi bygger for dere. De gjør det mulig å la en agent gjøre fagarbeid uten å stole blindt på den.
           </p>
         </div>
       </header>
 
-      <div class="caps reveal">
+      <div class="caps caps--steps reveal">
         <div class="cap">
           <div class="cap__body">
-            <h4>I deres sky</h4>
-            <p>I Azure eller skyen dere allerede bruker, med tilgangene og loggene deres IT-avdeling kjenner.</p>
+            <h4>Kilden står ved svaret</h4>
+            <p>Hvert svar og hvert utfylte felt lenker til dokumentet eller siden det bygger på. Finner agenten ikke belegg, sier den det.</p>
           </div>
         </div>
         <div class="cap">
           <div class="cap__body">
-            <h4>På egne servere</h4>
-            <p>Med en privat språkmodell, så dokumentene og spørsmålene aldri forlater huset. <a href="/agents/brage/private-ai">Slik gjør Brage det.</a></p>
+            <h4>Dere bestemmer hvor langt den går</h4>
+            <p>Noen oppgaver kan agenten gjøre helt selv, andre stopper for godkjenning. Dere velger per oppgave, og alt agenten gjør, står i historikken.</p>
           </div>
         </div>
         <div class="cap">
           <div class="cap__body">
-            <h4>På NAIP</h4>
-            <p>Språkmodeller driftet i Norge av et norsk selskap, når dere ikke vil drifte modellen selv. <a href="/services/naip">Les om NAIP.</a></p>
+            <h4>Samme tilgang som i dag</h4>
+            <p>Agenten følger tilgangene dere allerede har, så hver person bare får svar fra dokumenter de selv har lov til å se.</p>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap__body">
+            <h4>Dere velger hvor den kjører</h4>
+            <p>I deres egen sky, på egne servere med <a href="/agents/brage/private-ai">en privat språkmodell</a>, eller på <a href="/services/naip">språkmodeller driftet i Norge</a>. Språkmodellen er en innstilling som kan endres senere.</p>
           </div>
         </div>
       </div>
-
-      <p class="block__note reveal">
-        Agenten kobles til ERP og regnskap, SharePoint og Microsoft 365, CRM og egne API-er. <a href="/integrations">Les om integrasjonene.</a>
-      </p>
     </div>
   </section>
 
@@ -178,28 +187,18 @@ const faq = [
     <div class="container">
       <header class="block__header reveal">
         <div class="block__sub-wrap">
-          <h2 class="block__title">Se en agent i arbeid,<br>eller beskriv arbeidet deres.</h2>
+          <h2 class="block__title">Se en agent i arbeid.</h2>
           <p class="block__sub">
-            Hver av agentene våre er bygget for ett fagområde, slik vi bygger en for dere.
+            Brage fyller ut Altinn-skjema. Den er bygget for ett fagområde, slik vi bygger en agent for dere.
           </p>
         </div>
       </header>
 
-      <div class="pcards pcards--four reveal">
+      <div class="pcards pcards--two reveal">
         <a class="pcard" href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="ai-agents" data-umami-event-label="brage">
           <h3>Brage</h3>
-          <p>Fyller ut Altinn-skjema fra virksomhetens egne dokumenter, med kilde på hvert felt.</p>
+          <p>Fyller ut skjemaet fra virksomhetens egne dokumenter, med kilde på hvert felt. En person godkjenner før noe sendes.</p>
           <span class="pcard__link">Se Brage</span>
-        </a>
-        <a class="pcard" href="/agents/agnes" data-umami-event="nav-product" data-umami-event-location="ai-agents" data-umami-event-label="agnes">
-          <h3>Agnes</h3>
-          <p>Gjør hvitvaskingskontrollen og følger kundene løpende.</p>
-          <span class="pcard__link">Se Agnes</span>
-        </a>
-        <a class="pcard" href="/agents/henry" data-umami-event="nav-product" data-umami-event-location="ai-agents" data-umami-event-label="henry">
-          <h3>Henry</h3>
-          <p>Finner svaret i forsikringsvilkårene mens kunden venter.</p>
-          <span class="pcard__link">Se Henry</span>
         </a>
         <a class="pcard pcard--invite" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="ai-agents" data-umami-event-label="din-agent">
           <h3>Din egen agent?</h3>
