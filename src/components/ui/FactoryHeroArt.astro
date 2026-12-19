@@ -1,0 +1,111 @@
+---
+// The hero picture for /how-we-work: a factory hall where three agents build software on a
+// conveyor belt. The belt moves a block to each agent, stops, and the agents work on it (arms
+// going, sparks flying) before it moves on. Wide screens only, shared art-* colours.
+const agents = [118, 220, 322];
+---
+
+<svg class="hero__art fh" viewBox="28 44 400 262" fill="none" aria-hidden="true">
+  <defs>
+    <clipPath id="fh-belt-clip"><rect x="40" y="150" width="360" height="100" /></clipPath>
+  </defs>
+
+  <!-- The hall: sawtooth roof with skylights, open on the right where the belt leaves -->
+  {[[40, 90], [90, 150], [150, 210], [210, 270], [270, 330], [330, 390]].map(([a, x]) => (
+    <path d={`M${a} 92 L${x} 52 V92 Z`} class="fh-sky" />
+  ))}
+  <path d="M40 300 V92 L90 52 V92 L150 52 V92 L210 52 V92 L270 52 V92 L330 52 V92 L390 52 V92 L400 92 V200" class="fh-hall" />
+  <path d="M40 300 H400 V272" class="fh-hall" />
+
+  <!-- Agents behind the belt -->
+  {agents.map((x, i) => (
+    <g class={`fh-agent fh-agent--${i + 1}`}>
+      <line x1={x} y1="118" x2={x} y2="130" class="fh-antenna" />
+      <circle cx={x} cy="115" r="4" class="fh-light" />
+      <rect x={x - 21} y="130" width="42" height="32" rx="9" class="fh-head" />
+      <circle cx={x - 9} cy="146" r="3.5" class="fh-eye" />
+      <circle cx={x + 9} cy="146" r="3.5" class="fh-eye" />
+      <rect x={x - 16} y="166" width="32" height="36" rx="7" class="fh-body" />
+      <path d={`M${x - 16} 176 Q ${x - 30} 196 ${x - 24} 214`} class="fh-arm fh-arm--l" style={`transform-origin: ${x - 16}px 176px`} />
+      <path d={`M${x + 16} 176 Q ${x + 30} 196 ${x + 24} 214`} class="fh-arm fh-arm--r" style={`transform-origin: ${x + 16}px 176px`} />
+    </g>
+    <g class={`fh-sparks fh-sparks--${i + 1}`}>
+      <path d={`M${x - 26} 196 v-8 M${x - 30} 192 h8`} class="fh-spark" />
+      <path d={`M${x + 27} 190 v-8 M${x + 23} 186 h8`} class="fh-spark fh-spark--2" />
+      <circle cx={x + 4} cy="203" r="2" class="fh-spark-dot" />
+    </g>
+  ))}
+
+  <!-- The work on the belt: code blocks that move along and leave on the right -->
+  <g clip-path="url(#fh-belt-clip)">
+    <g class="fh-items">
+      {[-4, 98, 200, 302, 404].map((x) => (
+        <g transform={`translate(${x} 0)`}>
+          <rect x="0" y="212" width="40" height="28" rx="5" class="art-card" />
+          <path d="M11 221 l-5 5 l5 5 M29 221 l5 5 l-5 5" class="fh-code" />
+          <line x1="22" y1="219" x2="18" y2="233" class="fh-code" />
+        </g>
+      ))}
+    </g>
+  </g>
+
+  <!-- The belt and its rollers -->
+  <rect x="40" y="240" width="380" height="14" rx="7" class="fh-belt" />
+  <line x1="48" y1="247" x2="412" y2="247" class="fh-belt-run" />
+  <line x1="80" y1="254" x2="80" y2="300" class="fh-leg" />
+  <line x1="360" y1="254" x2="360" y2="300" class="fh-leg" />
+
+</svg>
+
+<style>
+  /* Centred beside the headline and lede, filling the empty right half of the hero */
+  .hero__art.fh { top: 50%; bottom: auto; right: var(--space-6); width: clamp(320px, 28vw, 420px); transform: translateY(-50%); }
+  .fh-hall { stroke: var(--text-primary); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+  .fh-sky { fill: var(--accent-soft-bg); }
+  .fh-antenna { stroke: var(--text-primary); stroke-width: 2.5; stroke-linecap: round; }
+  .fh-light { fill: var(--o-warning, #f2a02a); }
+  .fh-head { fill: var(--bg-canvas); stroke: var(--text-primary); stroke-width: 2.5; }
+  .fh-eye { fill: var(--text-primary); transform-box: fill-box; transform-origin: center; }
+  .fh-body { fill: var(--text-link); }
+  .fh-arm { stroke: var(--text-primary); stroke-width: 3; stroke-linecap: round; }
+  .fh-code { stroke: var(--text-link); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fh-belt { fill: var(--text-primary); }
+  .fh-belt-run { stroke: var(--bg-canvas); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 15; opacity: 0.6; }
+  .fh-arm { transform-box: view-box; }
+  .fh-spark { stroke: var(--o-warning, #f2a02a); stroke-width: 2.2; stroke-linecap: round; opacity: 0; }
+  .fh-spark-dot { fill: var(--o-warning, #f2a02a); opacity: 0; }
+  .fh-leg { stroke: var(--text-primary); stroke-width: 4; stroke-linecap: round; }
+
+  /* The factory never stops. Every 2.4 s the belt moves each block one agent along (the first
+     quarter), then stops while the agents work on it: arms going, sparks flying, heads nodding. */
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-items { animation: fh-move 2.4s ease-in-out infinite; }
+    .fh-belt-run { animation: fh-run 2.4s ease-in-out infinite; }
+    .fh-arm--l { animation: fh-arm-l 0.32s ease-in-out infinite alternate; }
+    .fh-arm--r { animation: fh-arm-r 0.32s ease-in-out -0.16s infinite alternate; }
+    .fh-agent--2 .fh-arm { animation-duration: 0.36s; }
+    .fh-agent--3 .fh-arm { animation-duration: 0.28s; }
+    .fh-agent { animation: fh-nod 0.64s ease-in-out infinite; }
+    .fh-agent--2 { animation-delay: -0.2s; }
+    .fh-agent--3 { animation-delay: -0.4s; }
+    .fh-spark, .fh-spark-dot { animation: fh-spark 2.4s linear infinite; }
+    .fh-spark--2 { animation-delay: 0.15s; }
+    .fh-spark-dot { animation-delay: 0.3s; }
+    .fh-sparks--2 * { animation-delay: 0.1s; }
+    .fh-sparks--3 * { animation-delay: 0.2s; }
+    .fh-eye { animation: fh-blink 4s infinite; }
+    .fh-agent--2 .fh-eye { animation-delay: 1.3s; }
+    .fh-agent--3 .fh-eye { animation-delay: 2.6s; }
+    .fh-light { animation: fh-pulse 1.2s ease-in-out infinite; }
+    .fh-agent--2 .fh-light { animation-delay: -0.4s; }
+    .fh-agent--3 .fh-light { animation-delay: -0.8s; }
+  }
+  @keyframes fh-move { 0% { transform: translateX(0); } 25%, 100% { transform: translateX(102px); } }
+  @keyframes fh-run { 0% { stroke-dashoffset: 0; } 25%, 100% { stroke-dashoffset: -102; } }
+  @keyframes fh-arm-l { from { transform: rotate(0deg); } to { transform: rotate(-16deg); } }
+  @keyframes fh-arm-r { from { transform: rotate(0deg); } to { transform: rotate(16deg); } }
+  @keyframes fh-nod { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+  @keyframes fh-spark { 0%, 30% { opacity: 0; } 36% { opacity: 1; } 46% { opacity: 0.1; } 56% { opacity: 1; } 68% { opacity: 0.2; } 80% { opacity: 1; } 92%, 100% { opacity: 0; } }
+  @keyframes fh-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+  @keyframes fh-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+</style>
