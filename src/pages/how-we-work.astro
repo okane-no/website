@@ -6,6 +6,7 @@ import Proof from '~/components/sections/Proof.astro';
 import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
 import FactoryArt from '~/components/ui/FactoryArt.astro';
+import FactoryHeroArt from '~/components/ui/FactoryHeroArt.astro';
 import forside from '~/assets/prosjekter/peakpower/forside-2026-12.png';
 
 // How Okane delivers software: an in-house software factory of agents writes the code, and our
@@ -13,11 +14,10 @@ import forside from '~/assets/prosjekter/peakpower/forside-2026-12.png';
 
 // Hourly consultancy against the factory, one row per question a buyer asks
 const compare = [
-  { q: 'Dere betaler for', them: 'Timene som går med', us: 'Det som blir levert' },
+  { q: 'Dere betaler for', them: 'Konsulenttimer, også for koden', us: 'Seniortid og tokens' },
   { q: 'Koden skrives av', them: 'Konsulenter, i arbeidstiden', us: 'Agenter i fabrikken, døgnet rundt' },
   { q: 'Seniorene bruker tiden på', them: 'Å skrive koden selv', us: 'Å definere oppgaven, godkjenne planen og gå gjennom resultatet' },
   { q: 'Kvaliteten sikres av', them: 'Vanene til den enkelte utvikler', us: 'Regler og tester hver endring må gjennom' },
-  { q: 'Tar det lengre tid', them: 'Blir fakturaen større', us: 'Er det vårt problem' },
 ];
 
 // From task to production: the senior engineer at steps 1, 2 and 4, the agents at 3
@@ -43,30 +43,30 @@ const steps = [
 const walls = [
   {
     title: 'Styring',
-    body: 'Hvem som bestemmer hva, hvilke endringer et menneske må godkjenne, og hvilke systemer og data agentene får røre. Beslutningene skrives ned, så de ikke tas på nytt.',
+    body: 'Hva agentene får røre, og hvilke endringer et menneske må godkjenne.',
   },
   {
     title: 'Designsystem',
-    body: 'Farger, typografi og komponenter er definert én gang. Agentene bygger hvert skjermbilde av de samme byggeklossene, så alt henger sammen.',
+    body: 'Farger, typografi og komponenter, definert én gang, så alt henger sammen.',
   },
   {
     title: 'Rammeverk',
-    body: 'Arkitekturen, språkene og mønstrene koden skal følge. Agentene starter aldri på et blankt ark, men i en struktur som allerede virker.',
+    body: 'Arkitekturen og mønstrene koden skal følge, så agentene aldri starter på et blankt ark.',
   },
   {
     title: 'Kvalitetskontroller',
-    body: 'Automatiske tester, sikkerhetssjekker og kontroll av databaseendringer. Det som ikke består, kommer ikke videre, uansett hvem eller hva som skrev det.',
+    body: 'Tester og sikkerhetssjekker som stopper alt som ikke består, uansett hvem eller hva som skrev det.',
   },
 ];
 
 const faq = [
   {
     q: 'Hvem har ansvaret for koden?',
-    a: 'En navngitt seniorutvikler hos oss. Den samme personen definerer oppgaven, godkjenner planen agenten foreslår og går gjennom resultatet før det går i produksjon.',
+    a: 'En navngitt seniorutvikler hos oss, som eier oppgaven fra start til slutt.',
   },
   {
     q: 'Er kode skrevet av AI trygg?',
-    a: 'Den må gjennom de samme testene og sikkerhetssjekkene som all annen kode, og en seniorutvikler går gjennom hver endring før den går i produksjon.',
+    a: 'Den må gjennom de samme testene og sikkerhetssjekkene som all annen kode, og ingenting går i produksjon uten godkjenning fra en seniorutvikler.',
   },
   {
     q: 'Hva gjør utviklerne deres hele dagen?',
@@ -74,11 +74,11 @@ const faq = [
   },
   {
     q: 'Blir det billigere enn et vanlig konsulentprosjekt?',
-    a: 'Som regel, fordi arbeidet som tar flest timer, gjøres av agenter. Dere betaler for leveransen, og veggene vi allerede har bygget, trenger dere ikke betale for på nytt.',
+    a: 'Som regel, fordi arbeidet som tar flest timer, gjøres av agenter. Dere betaler for seniortiden og tokens agentene bruker, og veggene vi allerede har bygget, betaler dere ikke for på nytt.',
   },
   {
     q: 'Hva koster det?',
-    a: 'Det avhenger av hva som skal bygges. Etter et arbeidsmøte får dere en pris på leveransen, ikke et timeestimat.',
+    a: 'Det avhenger av hva som skal bygges. Etter et arbeidsmøte får dere et anslag på seniortid og tokens. PeakPower.no viser hva et helt prosjekt kan koste.',
   },
 ];
 ---
@@ -98,7 +98,7 @@ const faq = [
       </h1>
 
       <p class="hero__sub">
-        Okane har bygget sin egen programvarefabrikk. AI-agenter planlegger, skriver, tester og leverer koden døgnet rundt, innenfor rammene utviklerne våre har bygget. En seniorutvikler definerer hver oppgave, godkjenner planen og går gjennom resultatet før det leveres.
+        Vi har bygget vår egen programvarefabrikk. AI-agenter planlegger, skriver, tester og leverer koden døgnet rundt, innenfor rammene utviklerne våre har bygget. En seniorutvikler definerer hver oppgave, godkjenner planen og går gjennom resultatet før det leveres.
       </p>
 
       <div class="hero__cta">
@@ -109,8 +109,9 @@ const faq = [
       <div class="hero__meta">
         <span><b>Døgnet rundt</b> i fabrikken</span>
         <span><b>Fire vegger</b> rundt hver agent</span>
-        <span><b>Pris</b> på leveransen</span>
+        <span><b>Færre timer</b> per leveranse</span>
       </div>
+      <FactoryHeroArt />
     </div>
   </section>
 
@@ -118,9 +119,9 @@ const faq = [
     <div class="container">
       <header class="block__header reveal">
         <div class="block__sub-wrap">
-          <h2 class="block__title">Timer er feil<br>måleenhet.</h2>
+          <h2 class="block__title">Timene går til<br>det som teller.</h2>
           <p class="block__sub">
-            I en vanlig konsulentavtale betaler dere for tiden folk bruker, ikke for det som blir levert. Jo lenger det tar, jo mer tjener leverandøren. Vi har snudd det.
+            I et vanlig konsulentprosjekt går de fleste timene til å skrive kode. Hos oss skriver agentene koden, og seniortimene går til å styre arbeidet. Dere betaler for langt færre timer.
           </p>
         </div>
       </header>
@@ -154,7 +155,7 @@ const faq = [
         <div class="block__sub-wrap">
           <h2 class="block__title">Fra oppgave<br>til produksjon.</h2>
           <p class="block__sub">
-            Hver oppgave har en seniorutvikler som eier den fra start til slutt: definerer den, godkjenner planen og går gjennom resultatet. Agentene gjør arbeidet mellom de tre punktene.
+            Agentene jobber på egen hånd, døgnet rundt. Følg én oppgave fra den blir skrevet til den er i produksjon.
           </p>
         </div>
       </header>
@@ -181,35 +182,27 @@ const faq = [
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="block" id="fire-vegger">
-    <div class="container">
-      <header class="block__header reveal">
-        <div class="block__sub-wrap">
-          <h2 class="block__title">Fire vegger.</h2>
-          <p class="block__sub">
-            En agent er aldri bedre enn rammene den jobber innenfor. Derfor bruker utviklerne våre tiden på de fire veggene som bestemmer hva agentene får gjøre, og hvordan resultatet skal se ut.
-          </p>
-        </div>
-      </header>
-
-      <div class="caps caps--steps reveal">
-        {walls.map((w, i) => (
-          <div class="cap">
-            <div class="cap__num">{i + 1}</div>
-            <div class="cap__body">
-              <h4>{w.title}</h4>
-              <p>{w.body}</p>
+      <!-- The four walls the agents work inside: what our engineers build -->
+      <div class="walls reveal" id="fire-vegger">
+        <h3 class="walls__title">Innenfor fire vegger.</h3>
+        <p class="walls__lede">
+          En agent er aldri bedre enn rammene den jobber innenfor. Derfor bruker utviklerne våre tiden på de fire veggene.
+        </p>
+        <div class="caps caps--steps">
+          {walls.map((w) => (
+            <div class="cap">
+              <div class="cap__body">
+                <h4>{w.title}</h4>
+                <p>{w.body}</p>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+        <p class="block__note">
+          Veggene bygges én gang og blir bedre for hvert prosjekt. Derfor går neste leveranse raskere enn den forrige.
+        </p>
       </div>
-
-      <p class="block__note reveal">
-        Veggene bygges én gang og blir bedre for hvert prosjekt. Derfor går neste leveranse raskere enn den forrige.
-      </p>
     </div>
   </section>
 
@@ -227,8 +220,8 @@ const faq = [
       <div class="caps caps--three-up reveal">
         <div class="cap">
           <div class="cap__body">
-            <h4>Pris på leveransen</h4>
-            <p>Dere får en pris på det som skal leveres før vi starter. Tar det lengre tid enn vi trodde, er det vår kostnad.</p>
+            <h4>Tokens i stedet for timer</h4>
+            <p>Arbeidet som tar flest timer i et vanlig prosjekt, gjør agentene for noen kroner i tokens. Seniortiden brukes bare der den trengs.</p>
           </div>
         </div>
         <div class="cap">
@@ -261,7 +254,7 @@ const faq = [
 
   <CTA
     title="Hva vil dere bygge?"
-    text="Fortell hva dere trenger, så svarer vi med hvordan fabrikken ville løst det og hva leveransen koster."
+    text="Fortell hva dere trenger, så svarer vi med hvordan fabrikken ville løst det og omtrent hva det vil koste."
     primary={{ label: 'Fortell hva dere vil bygge', href: '/agents/form', event: 'slik-jobber-vi' }}
   />
 
@@ -269,6 +262,16 @@ const faq = [
 </Layout>
 
 <style>
+  /* Section headers: the title takes a third, the text the other two thirds */
+  .block__sub-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .block__sub { max-width: 46em; font-size: var(--text-lg); }
+  @media (max-width: 880px) { .block__sub-wrap { grid-template-columns: 1fr; } }
+
+  /* The four walls, under the factory in the same section */
+  .walls { margin-top: clamp(var(--space-16), 3rem + 3vw, 6rem); scroll-margin-top: 96px; }
+  .walls__title { font-size: var(--type-card, var(--text-2xl)); font-weight: 700; letter-spacing: var(--tracking-tight); }
+  .walls__lede { margin: var(--space-3) 0 var(--space-8); max-width: 46em; color: var(--text-secondary); font-size: var(--text-lg); line-height: 1.55; }
+
   /* The four steps as a list (no script, reduced motion) */
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8); }
   @media (max-width: 1024px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,6 +1,5 @@
 ---
-// The software factory on /how-we-work: inside four walls (styring, designsystem, rammeverk,
-// kvalitetskontroller), tasks flow through three agent lanes on their own, around the clock.
+// The software factory on /how-we-work: tasks flow through three agent lanes on their own, around the clock.
 // A senior engineer (amber) sits at the three checkpoints: defines the task, approves the plan,
 // reviews the result. Everything between those checkpoints moves without a person.
 //
@@ -26,7 +25,6 @@ const spark = (x: number, y: number) => `M${x} ${y - 8}l2.4 5.6l5.6 2.4l-5.6 2.4
   <svg class="fa-h" data-orient="h" viewBox="0 0 1100 400" role="img" aria-labelledby="factory-title factory-desc">
     <title id="factory-title">Programvarefabrikken</title>
     <desc id="factory-desc">
-      Fire vegger, styring, designsystem, rammeverk og kvalitetskontroller, rammer inn fabrikken.
       En seniorutvikler definerer oppgaven og godkjenner planen. Agenter bygger og tester i tre
       parallelle løp døgnet rundt. Seniorutvikleren går gjennom resultatet før det går i produksjon.
     </desc>
@@ -37,29 +35,10 @@ const spark = (x: number, y: number) => `M${x} ${y - 8}l2.4 5.6l5.6 2.4l-5.6 2.4
       <circle cx="60" cy="17" r="5" class="fa-live" />
       <text x="74" y="22" class="fa-chip-text">Kjører døgnet rundt</text>
       <path d="M232 10.5a7 7 0 1 0 8.5 9.5a5.5 5.5 0 0 1 -8.5 -9.5z" class="fa-moon" />
-      <text x="246" y="22" class="fa-chip-text fa-mono">03:12</text>
+      <g class="fa-sun"><circle cx="233" cy="17" r="3.6" /><path d="M233 9.5v2.2M233 22.3v2.2M225.5 17h2.2M238.3 17h2.2M227.7 11.7l1.6 1.6M236.7 20.7l1.6 1.6M227.7 22.3l1.6 -1.6M236.7 13.3l1.6 -1.6" /></g>
+      <text x="246" y="22" class="fa-chip-text fa-mono fa-clock">03:12</text>
     </g>
 
-    <!-- Four walls, with the exit to production in the right wall -->
-    <g class="fa-walls">
-      <line x1="40" y1="60" x2="900" y2="60" />
-      <line x1="40" y1="370" x2="900" y2="370" />
-      <line x1="40" y1="60" x2="40" y2="370" />
-      <line x1="900" y1="60" x2="900" y2="186" />
-      <line x1="900" y1="234" x2="900" y2="370" />
-    </g>
-    <g class="fa-wall-label">
-      <rect x="410" y="47" width="120" height="26" rx="13" /><text x="470" y="64.5">Styring</text>
-    </g>
-    <g class="fa-wall-label">
-      <rect x="385" y="357" width="170" height="26" rx="13" /><text x="470" y="374.5">Kvalitetskontroller</text>
-    </g>
-    <g class="fa-wall-label" transform="rotate(-90 40 215)">
-      <rect x="-15" y="202" width="110" height="26" rx="13" /><text x="40" y="219.5">Rammeverk</text>
-    </g>
-    <g class="fa-wall-label" transform="rotate(-90 900 123)">
-      <rect x="840" y="110" width="120" height="26" rx="13" /><text x="900" y="127.5">Designsystem</text>
-    </g>
 
     <!-- 1. The task, defined by the senior -->
     <g class="fa-station" data-step="1">
@@ -114,7 +93,7 @@ const spark = (x: number, y: number) => `M${x} ${y - 8}l2.4 5.6l5.6 2.4l-5.6 2.4
       <text x="821" y="336" class="fa-sub">Senior går gjennom</text>
     </g>
 
-    <!-- 5. Out through the wall into production -->
+    <!-- 5. Out into production -->
     <g class="fa-station" data-step="4">
       <line x1="866" y1="210" x2="940" y2="210" class="fa-track" />
       <rect x="944" y="166" width="120" height="26" rx="6" class="fa-server" /><circle cx="960" cy="179" r="4" class="fa-live" /><rect x="974" y="176.5" width="60" height="5" rx="2.5" class="fa-line" />
@@ -134,7 +113,6 @@ const spark = (x: number, y: number) => `M${x} ${y - 8}l2.4 5.6l5.6 2.4l-5.6 2.4
   <svg class="fa-v" data-orient="v" viewBox="0 0 360 710" role="img" aria-labelledby="factory-title-v factory-desc-v">
     <title id="factory-title-v">Programvarefabrikken</title>
     <desc id="factory-desc-v">
-      Fire vegger, styring, designsystem, rammeverk og kvalitetskontroller, rammer inn fabrikken.
       En seniorutvikler definerer oppgaven og godkjenner planen. Agenter bygger og tester i tre
       parallelle løp døgnet rundt. Seniorutvikleren går gjennom resultatet før det går i produksjon.
     </desc>
@@ -144,20 +122,10 @@ const spark = (x: number, y: number) => `M${x} ${y - 8}l2.4 5.6l5.6 2.4l-5.6 2.4
       <circle cx="40" cy="17" r="5" class="fa-live" />
       <text x="54" y="22" class="fa-chip-text">Kjører døgnet rundt</text>
       <path d="M212 10.5a7 7 0 1 0 8.5 9.5a5.5 5.5 0 0 1 -8.5 -9.5z" class="fa-moon" />
-      <text x="226" y="22" class="fa-chip-text fa-mono">03:12</text>
+      <g class="fa-sun"><circle cx="213" cy="17" r="3.6" /><path d="M213 9.5v2.2M213 22.3v2.2M205.5 17h2.2M218.3 17h2.2M207.7 11.7l1.6 1.6M216.7 20.7l1.6 1.6M207.7 22.3l1.6 -1.6M216.7 13.3l1.6 -1.6" /></g>
+      <text x="226" y="22" class="fa-chip-text fa-mono fa-clock">03:12</text>
     </g>
 
-    <g class="fa-walls">
-      <line x1="20" y1="60" x2="340" y2="60" />
-      <line x1="20" y1="60" x2="20" y2="600" />
-      <line x1="340" y1="60" x2="340" y2="600" />
-      <line x1="20" y1="600" x2="88" y2="600" />
-      <line x1="132" y1="600" x2="340" y2="600" />
-    </g>
-    <g class="fa-wall-label"><rect x="210" y="47" width="110" height="26" rx="13" /><text x="265" y="64.5">Styring</text></g>
-    <g class="fa-wall-label"><rect x="151" y="587" width="170" height="26" rx="13" /><text x="236" y="604.5">Kvalitetskontroller</text></g>
-    <g class="fa-wall-label" transform="rotate(-90 20 250)"><rect x="-35" y="237" width="110" height="26" rx="13" /><text x="20" y="254.5">Rammeverk</text></g>
-    <g class="fa-wall-label" transform="rotate(-90 340 200)"><rect x="280" y="187" width="120" height="26" rx="13" /><text x="340" y="204.5">Designsystem</text></g>
 
     <g class="fa-station" data-step="1">
       <rect x="64" y="72" width="92" height="56" rx="8" class="fa-paper fa-paper--back" transform="rotate(-5 110 100)" />
@@ -242,11 +210,14 @@ const spark = (x: number, y: number) => `M${x} ${y - 8}l2.4 5.6l5.6 2.4l-5.6 2.4
   .fa-chip-text { font-size: 13px; font-weight: 600; fill: var(--text-secondary); }
   .fa-mono { font-family: var(--font-mono); font-weight: 500; }
   .fa-moon { fill: var(--text-tertiary); }
+  /* Day (08–16, the seniors' hours) shows a sun, night a moon; the script sets is-day */
+  .fa-sun { display: none; }
+  .fa-sun circle { fill: var(--o-warning); }
+  .fa-sun path { stroke: var(--o-warning); stroke-width: 1.6; stroke-linecap: round; }
+  :global(svg.is-day) .fa-sun { display: inline; }
+  :global(svg.is-day) .fa-moon { display: none; }
   .fa-live { fill: var(--o-success); }
 
-  .fa-walls line { stroke: var(--text-primary); stroke-width: 6; stroke-linecap: round; }
-  .fa-wall-label rect { fill: var(--text-primary); }
-  .fa-wall-label text { fill: var(--bg-app); font-size: 13px; font-weight: 700; text-anchor: middle; letter-spacing: 0.01em; }
 
   .fa-paper { fill: var(--bg-canvas); stroke: var(--border-default); stroke-width: 1.2; }
   .fa-paper--back { fill: var(--bg-subtle); }
@@ -300,6 +271,24 @@ const spark = (x: number, y: number) => `M${x} ${y - 8}l2.4 5.6l5.6 2.4l-5.6 2.4
   // given per drawing: wide (h) runs left to right, upright (v) top to bottom.
   const clamp = (v: number) => Math.min(1, Math.max(0, v));
   const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+  // The clock in the status pill, in minutes since midnight, per step: the senior engineer works
+  // 08–16 (steps 1, 2 and 4), the agents build through the evening and night (step 3).
+  const clockStops: [number, number][] = [
+    [0, 9 * 60], [0.25, 11 * 60 + 30],
+    [0.25, 13 * 60], [0.5, 15 * 60 + 45],
+    [0.5, 16 * 60 + 5], [0.75, 24 * 60 + 7 * 60 + 40],
+    [0.75, 24 * 60 + 8 * 60 + 10], [1, 24 * 60 + 10 * 60],
+  ];
+  const clockAt = (p: number) => {
+    for (let i = 0; i < clockStops.length; i += 2) {
+      const [p0, m0] = clockStops[i];
+      const [p1, m1] = clockStops[i + 1];
+      if (p <= p1 || i === clockStops.length - 2) return Math.round(lerp(m0, m1, clamp((p - p0) / (p1 - p0)))) % (24 * 60);
+    }
+    return 0;
+  };
+  const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
   type Pt = [number, number];
   const geometry = {
@@ -369,6 +358,11 @@ const spark = (x: number, y: number) => `M${x} ${y - 8}l2.4 5.6l5.6 2.4l-5.6 2.4
       const p = progress();
       const step = Math.min(4, Math.floor(p * 4) + 1);
       const task = svg.querySelector<SVGRectElement>('.fa-card--task')!;
+
+      const minutes = clockAt(p);
+      const clock = svg.querySelector<SVGTextElement>('.fa-clock');
+      if (clock) clock.textContent = hhmm(minutes);
+      svg.classList.toggle('is-day', minutes >= 8 * 60 && minutes < 16 * 60);
 
       svg.querySelectorAll<SVGGElement>('.fa-station').forEach((g) => g.classList.toggle('is-active', Number(g.dataset.step) === step));
       steps.forEach((el, i) => el.classList.toggle('is-current', i + 1 === step));
