@@ -17,7 +17,7 @@
 
 ## Nettbutikk
 
-- [Agentisk nettbutikk](https://okane.no/services/ecommerce): nettbutikker på Vendure med handleassistent, prisforslag som en person godkjenner og produktdata fra leverandører og produsenter, og Vipps MobilePay, Bring, Fiken og Brønnøysundregistrene koblet til fra start. PeakPower.no kjører på den.
+- [Agentisk nettbutikk](https://okane.no/services/ecommerce): nettbutikker på Vendure med handleassistent, prisforslag som en person godkjenner og produktdata fra leverandører og produsenter, og Vipps MobilePay, Bring, Fiken og Brønnøysundregistrene koblet til fra start. Peakpower.no kjører på den.
 
 ## Integrasjoner
 

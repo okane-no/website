@@ -6,17 +6,19 @@ import peakpower from '~/assets/prosjekter/peakpower/forside-2026-12.png';
 const projects = [
   {
     name: 'Brage',
+    event: 'Brage',
     summary: 'Fra selskapsdokumenter til utfylt Altinn-skjema',
     href: '/agents/brage',
     image: brage,
     alt: 'Brage viser utkast til aksjonærregisteroppgaven med kilder og kontroller.',
   },
   {
-    name: 'PeakPower',
+    name: 'Peakpower.no',
+    event: 'PeakPower',
     summary: 'Nettbutikk med en handleassistent som leser datablad',
     href: '/showcase#netthandel',
     image: peakpower,
-    alt: 'Forsiden til PeakPower med strømutstyr til bobil, båt og hytte.',
+    alt: 'Forsiden til Peakpower.no med strømutstyr til bobil, båt og hytte.',
   },
 ];
 ---
@@ -42,7 +44,7 @@ const projects = [
         ))}
       </fieldset>
       {projects.map((project, i) => (
-        <a class="project" href={project.href} data-umami-event="nav-product" data-umami-event-location="hero" data-umami-event-label={project.name}>
+        <a class="project" href={project.href} data-umami-event="nav-product" data-umami-event-location="hero" data-umami-event-label={project.event}>
           <Image src={project.image} alt={project.alt} widths={[480, 800, 1280]} sizes="(max-width: 880px) 95vw, 46vw" loading={i === 0 ? 'eager' : 'lazy'} />
           <span>{project.summary} <b aria-hidden="true">↗</b></span>
         </a>
