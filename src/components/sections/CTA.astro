@@ -52,6 +52,15 @@ const {
 
 <style>
   .illustrated { display: grid; }
+  @media (max-width: 760px) {
+    .cta:has(.illustrated) { padding-block: 40px 32px; }
+    .illustrated { grid-template-columns: auto 1fr; gap: 18px 12px; align-items: center; }
+    .illustrated h2, .illustrated p { grid-column: 1 / -1; margin: 0; }
+    .illustrated p { line-height: 1.5; }
+    .illustrated .cta__row { margin: 0; }
+    .illustrated .btn { height: 48px; padding-inline: 22px; }
+    .illustrated > :global(svg) { justify-self: end; }
+  }
   @media (min-width: 761px) {
     .illustrated {
       grid-template-columns: 1.4fr 1fr;

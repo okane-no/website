@@ -97,6 +97,7 @@ const services = [
 </Layout>
 
 <style>
+  section[id] { scroll-margin-top: 65px; }
   .services { padding-block: clamp(48px, 6vw, 88px) clamp(12px, 2vw, 28px); }
   .approach { padding-block: clamp(44px, 5vw, 72px); }
   .integrations { background: var(--bg-subtle); border-block: 1px solid var(--border-subtle); }
@@ -131,8 +132,18 @@ const services = [
     article { gap: 16px; padding-block: 24px; }
     .symbol { flex-basis: 40px; height: 40px; }
   }
-  @media (max-width: 480px) {
-    article { flex-direction: column; }
-    .symbol { width: 40px; }
+  @media (max-width: 560px) {
+    .services { padding-block: 36px 8px; }
+    .heading { gap: 4px 16px; margin-bottom: 16px; }
+    .heading a, article a, .approach a { display: flex; align-items: center; min-height: 44px; }
+    article { display: grid; grid-template-columns: 40px 1fr; gap: 0 12px; align-items: center; padding-block: 22px 12px; }
+    article > div:last-child { display: contents; }
+    article p, article a { grid-column: 1 / -1; }
+    article a { padding-block: 6px; }
+    p { line-height: 1.5; margin-block: 12px 6px; }
+    .approach { gap: 18px; padding-block: 36px; }
+    .approach h2 { text-wrap: pretty; }
+    .integrations .container { gap: 14px; padding-block: 22px; }
+    .integrations ul { gap: 16px; }
   }
 </style>

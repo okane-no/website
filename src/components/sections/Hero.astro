@@ -80,8 +80,24 @@ const projects = [
   .project span { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; font-size: var(--text-sm); }
   b { font-size: 22px; color: #c6efb6; }
   @media (max-width: 880px) {
-    .container { grid-template-columns: 1fr; gap: 42px; }
-    h1 { font-size: clamp(28px, 8.5vw, 64px); }
-    .actions { margin-top: 24px; }
+    .intro { padding-block: 36px 24px; }
+    .container { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    h1 { font-size: clamp(28px, 8.5vw, 60px); overflow-wrap: anywhere; }
+    p { margin-top: 18px; line-height: 1.5; max-width: 36em; }
+    .actions { margin-top: 22px; gap: 4px 18px; }
+    .actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+    fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 12px; }
+    label { display: grid; place-items: center; min-height: 46px; padding: 0; border-bottom-color: #ffffff38; }
+    .project span { margin-top: 10px; line-height: 1.4; min-height: 40px; }
+    .gallery { width: 100%; max-width: 580px; justify-self: center; }
+  }
+  @media (max-width: 560px) {
+    p { font-size: var(--text-base); }
+    .actions a { font-size: var(--text-sm); }
+    .btn { padding-inline: 14px; }
+  }
+  @media (max-width: 385px) {
+    .actions a { width: 100%; }
+    .container { gap: 12px; }
   }
 </style>

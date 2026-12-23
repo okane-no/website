@@ -415,10 +415,18 @@ p { margin: 0; }
   margin: var(--space-4) 0 var(--space-1);
   font-size: var(--text-sm); font-weight: 600; color: var(--text-tertiary);
 }
-@media (max-width: 880px) {
+@media (max-width: 1024px) {
   .topnav__links { display: none; }
   .menu-btn { display: grid; }
-  .topnav__mobile.is-open { display: block; }
+  .topnav__mobile.is-open { display: block; max-height: calc(100dvh - 65px); overscroll-behavior: contain; }
+  .topnav__mobile a { min-height: 44px; }
+  .menu-btn, .theme-btn { flex: none; width: 44px; height: 44px; }
+  .topnav__cta { min-height: 44px; height: auto; white-space: normal; text-align: center; line-height: 1.25; }
+}
+@media (max-width: 370px) {
+  .topnav__inner { padding-inline: 12px; }
+  .topnav__right { gap: 4px; }
+  .topnav__cta { padding-inline: 8px; }
 }
 
 /* Hero */
@@ -695,7 +703,16 @@ footer { padding: var(--space-16) 0 var(--space-12); border-top: 1px solid var(-
 .footer__legal a { color: var(--text-tertiary); }
 .footer__bottom { display: flex; justify-content: space-between; align-items: center; padding-top: var(--space-6); border-top: 1px solid var(--border-subtle); font-size: var(--text-sm); color: var(--text-tertiary); }
 @media (max-width: 1024px) { .footer__top { grid-template-columns: repeat(3, 1fr); } .footer__top > div:first-child { grid-column: 1 / -1; } }
-@media (max-width: 720px) { .footer__top { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) {
+  footer { padding-block: 36px 24px; }
+  .footer__top { grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .footer__col:last-child { grid-column: 2; grid-row: 2 / 4; }
+  .footer__col-title { margin-bottom: 0; }
+  .footer__col .footer__col-title a, .footer__col a, .footer__blog, .footer__bottom a { display: flex; align-items: center; min-height: 44px; }
+  .footer__blog { margin-top: 4px; }
+  .footer__bottom { flex-wrap: wrap; gap: 8px 16px; padding-top: 16px; }
+  .footer__legal { align-items: center; gap: 0 12px; }
+}
 
 /* Project grid */
 .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
