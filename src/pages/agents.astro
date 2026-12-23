@@ -146,7 +146,6 @@ const faq = [
         <figure class="preview__body--shot">
           <Image src={brage} widths={[480, 800, 1280, 2000]} sizes="(max-width: 880px) 95vw, 52vw" quality={88}
             alt="Brage viser aksjekapital og antall aksjer i et utkast for Eksempel AS, med en oppsummering fra agenten." />
-          <figcaption><Icon name="tabler:zoom-in" size={16} /> Velg bildet for å forstørre</figcaption>
         </figure>
       </div>
     </section>
@@ -187,7 +186,7 @@ const faq = [
   a { font-weight: 600; }
   .hero__cta a, article a, .proof-section a { display: inline-flex; align-items: center; min-height: 44px; }
   .demo { background: var(--bg-canvas); color: var(--text-primary); padding: clamp(20px, 3vw, 36px); border-radius: 18px; box-shadow: var(--shadow-xl); }
-  .eyebrow, strong, figcaption { display: flex; align-items: center; gap: 8px; color: var(--text-link); font-weight: 600; }
+  .eyebrow, strong { display: flex; align-items: center; gap: 8px; color: var(--text-link); font-weight: 600; }
   .eyebrow { font-size: var(--text-md); }
   fieldset { display: flex; gap: 8px; margin: 20px 0 8px; }
   legend { margin-bottom: 8px; font-size: var(--text-sm); color: var(--text-secondary); }
@@ -217,7 +216,6 @@ const faq = [
   .proof-section h2 { margin-block: 14px 20px; }
   .proof-section p { margin-bottom: 14px; }
   figure img { border-radius: 12px; border: 1px solid var(--border-default); box-shadow: var(--shadow-lg); }
-  figcaption { justify-content: flex-end; margin-top: 14px; font-size: var(--text-xs); }
   @media (max-width: 880px) {
     .split, .proof-section .split, .examples { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .intro, section.block { padding-block: 40px; }
