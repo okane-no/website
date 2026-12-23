@@ -1,221 +1,238 @@
 ---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
 import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
+import Zoom from '~/components/ui/Zoom.astro';
+import brage from '~/assets/produkter/brage/skjema.webp';
 
+const description = 'Vi bygger AI-agenter som leser dokumenter, kontrollerer opplysninger og følger opp saker i systemene dere bruker. Dere bestemmer når en person skal godkjenne.';
+
+const examples = [
+  {
+    icon: 'file-search',
+    title: 'Finn svaret i avtalen',
+    text: 'En kunde vil vite når avtalen kan sies opp. Agenten finner riktig avtale, viser avsnittet om oppsigelse og lager et svar dere kan sende til kunden.',
+    href: '/agents/brage/private-ai',
+    link: 'Se hvordan dokumentsøk fungerer',
+  },
+  {
+    icon: 'mail-forward',
+    title: 'Følg opp en henvendelse',
+    text: 'En reklamasjon kommer på e-post. Agenten slår opp ordren, knytter bildene til saken og foreslår hva dere må spørre kunden om før saken kan behandles.',
+    href: '/services/custom-software',
+    link: 'Se et eksempel på saksbehandling',
+  },
+  {
+    icon: 'shopping-bag',
+    title: 'Hold nettbutikken oppdatert',
+    text: 'En leverandør sender en ny prisliste. Agenten finner produktene som har endret pris, beregner nye prisforslag og viser dem for den som skal godkjenne.',
+    href: '/services/ecommerce',
+    link: 'Se hvordan vi bygger nettbutikker',
+  },
+];
+
+const steps = [
+  ['Velg én oppgave', 'Vis oss hvordan dere gjør jobben i dag. Vi ser på hvor lang tid den tar, og hva som kjennetegner et godt resultat.'],
+  ['Prøv på egne data', 'I løpet av første uke prøver vi en første versjon i et testmiljø. Vi bruker både vanlige saker og eksempler der noe mangler.'],
+  ['Mål resultatet', 'Fagfolkene deres går gjennom forslagene. Vi måler hvor ofte agenten treffer, hva den overser og hvor mye tid dere bruker på kontroll.'],
+  ['Sett agenten i drift', 'Vi kobler agenten til systemene deres og avtaler hvilke handlinger som krever godkjenning. Vi følger med på driften og retter feil.'],
+];
 
 const faq = [
   {
-    q: 'Hvor lang tid tar det?',
-    a: 'En første versjon kjører i et testmiljø i løpet av første uke. Hvor lang tid det tar til den er i drift, avhenger av oppgaven og systemene, og står i forslaget.',
+    q: 'Hvilke systemer kan agenten jobbe i?',
+    a: 'Vi kan koble agenten til blant annet SharePoint, Microsoft 365, kunderegisteret og regnskapssystemet. Før vi starter, sjekker vi hvilke data agenten kan lese og hva den kan oppdatere. <a href="/integrations">Les om integrasjoner</a>.',
   },
   {
-    q: 'Hva trenger dere fra oss?',
-    a: '<ul><li>Noen som gjør arbeidet i dag og kan sette av et par timer til arbeidsmøtet og piloten.</li><li>Et utvalg av dokumentene eller dataene agenten skal jobbe med.</li><li>En kontaktperson for tilgangene.</li></ul>',
+    q: 'Hvem får se dokumentene?',
+    a: 'Agenten følger tilgangene dere allerede har. Når en ansatt stiller et spørsmål, henter agenten svaret fra dokumenter den ansatte selv har tilgang til.',
   },
   {
-    q: 'Hva om agenten ikke blir god nok?',
-    a: 'Vi måler i piloten hvor ofte agenten har rett. Holder den ikke mål på en del av oppgaven, blir den delen hos fagfolkene, og dere vet det før agenten settes i drift.',
+    q: 'Hva om agenten tar feil?',
+    a: 'I piloten tester vi når agenten bør stoppe og be om hjelp. Hvis den mangler grunnlag for et svar, skal den si fra. Oppgaver den ikke løser godt nok, blir hos fagfolkene deres.',
+  },
+  {
+    q: 'Hvor kan agenten kjøre?',
+    a: 'Vi kan drifte agenten i deres sky eller på egne servere med <a href="/blog/private-language-model">en privat språkmodell</a>. Dere kan også bruke <a href="/services/naip">språkmodeller driftet i Norge</a>.',
+  },
+  {
+    q: 'Hva koster det å bygge en agent?',
+    a: 'Prisen avhenger av oppgaven, datakildene og hvilke systemer vi skal koble til. Vi avtaler hva agenten skal klare og gir dere en fastpris for utviklingen. Vi tilbyr også en månedlig avtale for drift og videreutvikling.',
   },
 ];
 ---
 
 <Layout
-  title="AI-agenter for bedrifter, bygget for deres arbeid · Okane"
-  description="Vi bygger en AI-agent for én oppgave dere gjør for hånd i dag, kobler den til systemene dere bruker og drifter den i deres sky, på egne servere eller på NAIP."
+  title="AI-agenter for norske virksomheter · Okane"
+  description={description}
   breadcrumbs={[{ name: 'AI-agenter', path: '/agents' }]}
-  schema={[{"@type": "Service", "@id": "https://okane.no/agents#service", "name": "AI-agenter", "serviceType": "Utvikling av AI-agenter", "url": "https://okane.no/agents", "description": "Utvikling og drift av AI-agenter for én oppgave om gangen, koblet til virksomhetens egne systemer.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
+  schema={[{
+    '@type': 'Service', '@id': 'https://okane.no/agents#service', name: 'AI-agenter',
+    serviceType: 'Utvikling av AI-agenter', url: 'https://okane.no/agents', description,
+    provider: { '@id': 'https://okane.no/#org' }, areaServed: { '@type': 'Country', name: 'Norge' },
+  }]}
 >
-  <Header ctaLabel="Ta kontakt" ctaHref="/agents/form" ctaEvent="automatisering" />
+  <Header />
+  <main>
+    <section class="intro">
+      <div class="container split">
+        <div>
+          <a href="/#tjenester">← Tjenester</a>
+          <h1>La en AI-agent ta <em>rutinearbeidet.</em></h1>
+          <p>Vi bygger agenter som leser dokumenter, sjekker tall og følger opp saker i systemene dere bruker. Dere bestemmer hva agenten kan gjøre selv, og når den skal spørre en kollega.</p>
+          <div class="hero__cta">
+            <a class="btn btn--lg" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="automatisering">Beskriv oppgaven</a>
+            <a href="#tjenester">Se flere eksempler ↓</a>
+          </div>
+        </div>
 
-  <section class="hero">
-    <div class="container">
-      <h1 class="hero__headline hero__headline--page">
-        <span>Dere velger oppgaven.</span><br>
-        <em>Vi bygger agenten.</em>
-      </h1>
-
-      <p class="hero__sub">
-        Vi starter med én oppgave, bygger en agent som gjør den, og kobler den til systemene dere allerede bruker. Første versjon kjører på deres egne data i løpet av første uke.
-      </p>
-
-      <div class="hero__cta">
-        <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="automatisering">Beskriv oppgaven</a>
+        <aside class="demo" aria-label="Interaktivt eksempel på fakturakontroll">
+          <div class="eyebrow"><Icon name="tabler:receipt" size={21} /> Eksempel på fakturakontroll</div>
+          <fieldset>
+            <legend>Velg en faktura</legend>
+            <label><input type="radio" name="invoice" value="2041" checked /> #2041</label>
+            <label><input type="radio" name="invoice" value="2042" /> #2042</label>
+          </fieldset>
+          <div aria-live="polite" aria-atomic="true">
+            {[
+              { amount: '14 800', status: 'Avvik på 2 000 kr', note: 'Agenten stopper fakturaen og ber innkjøperen sjekke et frakttillegg som mangler i bestillingen.' },
+              { amount: '12 800', status: 'Beløpene stemmer', note: 'Agenten sender fakturaen videre til godkjenning. Den som godkjenner, kan se begge dokumentene.' },
+            ].map(({ amount, status, note }, i) => (
+              <div class="result">
+                <dl>
+                  <div><dt>Bestilt beløp</dt><dd>12 800 kr</dd></div>
+                  <div><dt>Fakturert beløp</dt><dd>{amount} kr</dd></div>
+                </dl>
+                <div class="verdict">
+                  <strong><Icon name={i === 0 ? 'tabler:alert-circle' : 'tabler:circle-check'} size={22} /> {status}</strong>
+                  <p>{note}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </aside>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="block" id="tjenester">
-    <div class="container">
-      <header class="block__header reveal">
-        <div class="block__sub-wrap">
-          <h2 class="block__title">En agent for deres fagområde.<br>Koblet til systemene dere allerede bruker.</h2>
-          <p class="block__sub">
-            En agent er bare så god som dataene den når. Derfor bygger vi også integrasjonene den trenger, og drifter alt etterpå.
-          </p>
-        </div>
-      </header>
-
-      <div class="svc-list reveal">
-        <article class="svc">
-          <div class="svc__title">
-            <h3>AI-agenter</h3>
-          </div>
-          <div class="svc__body">
-            <p>
-              Den beste første oppgaven gjøres ofte, følger faste regler og bygger på dokumenter eller systemer dere allerede har. Agenten fyller ut skjema og rapporter, finner svaret i avtaler og protokoller, svarer på vanlige henvendelser og flytter data mellom systemene.
-            </p>
-            <div class="svc__tags">
-              <span class="chip">Skjema og rapporter</span>
-              <span class="chip">Svar fra egne dokumenter</span>
-              <span class="chip">Henvendelser</span>
-              <span class="chip">Arbeid mellom systemer</span>
-            </div>
-            <a class="svc__link" href="/blog/private-language-model" data-umami-event="nav-product" data-umami-event-location="services" data-umami-event-label="privat-ki">KI på egne dokumenter, med privat språkmodell</a>
-          </div>
-        </article>
-
-        <article class="svc">
-          <div class="svc__title">
-            <h3>Integrasjoner</h3>
-          </div>
-          <div class="svc__body">
-            <p>
-              Vi kobler agenten til resten av systemene, så data flyter automatisk dit de skal. Hver overføring logges.
-            </p>
-            <div class="svc__tags">
-              <span class="chip">ERP og regnskap</span>
-              <span class="chip">SharePoint og Microsoft 365</span>
-              <span class="chip">CRM</span>
-              <span class="chip">Egne API-er</span>
-            </div>
-            <a class="svc__link" href="/integrations">Mer om integrasjoner</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="slik">
-    <div class="container">
-      <header class="block__header reveal">
-        <div class="block__sub-wrap">
-          <h2 class="block__title">Slik bygger vi<br>en agent.</h2>
-          <p class="block__sub">
-            Agenten blir god på deres arbeid fordi den bygges sammen med dem som gjør det i dag.
-          </p>
-        </div>
-      </header>
-
-      <div class="caps caps--steps reveal">
-        <div class="cap">
-          <div class="cap__num">1</div>
-          <div class="cap__body">
-            <h4>Velg oppgaven</h4>
-            <p>I et arbeidsmøte finner vi oppgaven som gir mest tilbake, og hvor lang tid den tar i dag.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__num">2</div>
-          <div class="cap__body">
-            <h4>Første versjon</h4>
-            <p>Agenten kjører på et utvalg av deres egne dokumenter og data i et testmiljø i løpet av første uke.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__num">3</div>
-          <div class="cap__body">
-            <h4>Pilot med fagfolkene</h4>
-            <p>Agenten foreslår, fagfolkene retter. Vi måler hvor ofte den har rett, og forbedrer den der den bommer.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__num">4</div>
-          <div class="cap__body">
-            <h4>I drift</h4>
-            <p>Dere bestemmer hva agenten gjør på egen hånd. Vi overvåker den og holder den oppdatert.</p>
-          </div>
+    <section class="block" id="tjenester">
+      <div class="container">
+        <h2 class="block__title">Hva kan en agent gjøre hos dere?</h2>
+        <div class="examples">
+          {examples.map(({ icon, title, text, href, link }) => (
+            <article>
+              <Icon name={`tabler:${icon}`} size={30} />
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <a href={href} data-umami-event="nav-product" data-umami-event-location="ai-agents" data-umami-event-label={icon}>{link} →</a>
+            </article>
+          ))}
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <section class="block" id="prinsipper">
-    <div class="container">
-      <header class="block__header reveal">
-        <div class="block__sub-wrap">
-          <h2 class="block__title">Fire regler<br>hver agent følger.</h2>
-          <p class="block__sub">
-            De samme reglene gjelder i Brage og i agentene vi bygger for dere. De gjør det mulig å la en agent gjøre fagarbeid uten å stole blindt på den.
-          </p>
+    <section class="block proof-section" id="prinsipper">
+      <div class="container split">
+        <div>
+          <div class="eyebrow">Brage · Rapportering til Altinn</div>
+          <h2 class="block__title">Hvor kommer tallet fra?</h2>
+          <p>Når Brage fyller ut aksjonærregisteroppgaven, kan dere åpne kilden ved hvert felt og kontrollere tallet mot aksjeeierboken. Mangler det dokumentasjon, lar Brage feltet stå tomt.</p>
+          <p>Dere ser hva agenten har gjort, retter eventuelle feil og godkjenner før noe sendes inn.</p>
+          <a href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="ai-agents" data-umami-event-label="brage">Se hvordan Brage fungerer →</a>
         </div>
-      </header>
-
-      <div class="caps caps--steps reveal">
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Kilden står ved svaret</h4>
-            <p>Hvert svar og hvert utfylte felt lenker til dokumentet eller siden det bygger på. Finner agenten ikke belegg, sier den det.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Dere bestemmer hvor langt den går</h4>
-            <p>Noen oppgaver kan agenten gjøre helt selv, andre stopper for godkjenning. Dere velger per oppgave, og alt agenten gjør, står i historikken.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Samme tilgang som i dag</h4>
-            <p>Agenten følger tilgangene dere allerede har, så hver person bare får svar fra dokumenter de selv har lov til å se.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Dere velger hvor den kjører</h4>
-            <p>I deres egen sky, på egne servere med <a href="/agents/brage/private-ai">en privat språkmodell</a>, eller på <a href="/services/naip">språkmodeller driftet i Norge</a>. Språkmodellen er en innstilling som kan endres senere.</p>
-          </div>
-        </div>
+        <figure class="preview__body--shot">
+          <Image src={brage} widths={[480, 800, 1280, 2000]} sizes="(max-width: 880px) 95vw, 52vw" quality={88}
+            alt="Brage viser aksjekapital og antall aksjer i et utkast for Eksempel AS, med en oppsummering fra agenten." />
+          <figcaption><Icon name="tabler:zoom-in" size={16} /> Velg bildet for å forstørre</figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
+    <Zoom />
 
-  <section class="block">
-    <div class="container">
-      <header class="block__header reveal">
-        <div class="block__sub-wrap">
-          <h2 class="block__title">Se en agent i arbeid.</h2>
-          <p class="block__sub">
-            Brage fyller ut Altinn-skjema. Den er bygget for ett fagområde, slik vi bygger en agent for dere.
-          </p>
-        </div>
-      </header>
-
-      <div class="pcards pcards--two reveal">
-        <a class="pcard" href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="ai-agents" data-umami-event-label="brage">
-          <h3>Brage</h3>
-          <p>Fyller ut skjemaet fra virksomhetens egne dokumenter, med kilde på hvert felt. En person godkjenner før noe sendes.</p>
-          <span class="pcard__link">Se Brage</span>
-        </a>
-        <a class="pcard pcard--invite" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="ai-agents" data-umami-event-label="din-agent">
-          <h3>Din egen agent?</h3>
-          <p>Fortell hva dere gjør for hånd i dag, så foreslår vi hvor en agent bør begynne.</p>
-          <span class="pcard__link">Beskriv oppgaven</span>
-        </a>
+    <section class="block" id="slik">
+      <div class="container">
+        <h2 class="block__title">Fra første test til daglig drift</h2>
+        <ol class="caps caps--steps">
+          {steps.map(([title, text], i) => (
+            <li class="cap">
+              <span class="cap__num" aria-hidden="true">{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
-  </section>
-
-  <FAQ title="Før dere setter i gang." sub="Det vi oftest får spørsmål om før vi bygger en agent." items={faq} />
-
-  <CTA
-    title="Velg én oppgave å starte med."
-    text="Send noen linjer om oppgaven, så får dere et forslag med pris og plan."
-    primary={{ label: 'Beskriv oppgaven', href: '/agents/form', event: 'automatisering' }}
-  />
-
+    </section>
+    <FAQ title="Før dere setter i gang" items={faq} />
+    <CTA
+      title="Hvilken oppgave gjentar dere hver dag?"
+      text="Fortell oss hva dere gjør for hånd og hvilke systemer dere bruker. Vi svarer innen en arbeidsdag."
+      primary={{ label: 'Beskriv oppgaven', href: '/agents/form', event: 'automatisering' }}
+    />
+  </main>
   <Footer />
 </Layout>
+
+<style>
+  .split { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 7%; }
+  .intro { background: radial-gradient(ellipse at 85% 85%, #235b45, transparent 58%), #0b2b22; color: #fbfcfa; padding-block: clamp(48px, 6vw, 88px); }
+  .intro a { color: #c6efb6; }
+  h1 { margin-block: 24px; font-size: clamp(42px, 5.3vw, 68px); line-height: 1.03; font-weight: 650; letter-spacing: -.05em; }
+  em { display: block; color: #c6efb6; font: italic 1.08em/1.08 Georgia, serif; }
+  .intro .split > div > p { max-width: 30em; font-size: var(--type-lede); line-height: 1.55; color: #d9e7de; }
+  .intro .btn { background: #c6efb6; color: #0b2b22; border-radius: 8px; }
+  .intro .btn:hover { background: #ddffd0; }
+  .hero__cta { align-items: center; gap: 8px 24px; margin-top: 28px; }
+  a { font-weight: 600; }
+  .hero__cta a, article a, .proof-section a { display: inline-flex; align-items: center; min-height: 44px; }
+  .demo { background: var(--bg-canvas); color: var(--text-primary); padding: clamp(20px, 3vw, 36px); border-radius: 18px; box-shadow: var(--shadow-xl); }
+  .eyebrow, strong, figcaption { display: flex; align-items: center; gap: 8px; color: var(--text-link); font-weight: 600; }
+  .eyebrow { font-size: var(--text-md); }
+  fieldset { display: flex; gap: 8px; margin: 20px 0 8px; }
+  legend { margin-bottom: 8px; font-size: var(--text-sm); color: var(--text-secondary); }
+  label { flex: 1; display: grid; place-items: center; border-radius: 8px; min-height: 44px; border: 1px solid var(--border-default); font-weight: 600; cursor: pointer; }
+  label:has(:checked) { background: var(--accent-bg); color: var(--accent-fg); border-color: var(--accent-bg); }
+  label:has(:focus-visible) { outline: 2px solid var(--text-link); outline-offset: 2px; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .result + .result, .demo:has(input[value="2042"]:checked) .result:first-child { display: none; }
+  .demo:has(input[value="2042"]:checked) .result:last-child { display: block; }
+  dl > div { display: flex; justify-content: space-between; padding-block: 12px; border-bottom: 1px solid var(--border-subtle); }
+  dt { color: var(--text-secondary); }
+  dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .verdict { padding: 18px; margin-top: 20px; background: var(--accent-soft-bg); border-radius: 10px; }
+  .result:first-child .verdict { background: var(--warning-bg); }
+  .result:first-child strong { color: var(--warning-fg); }
+  .verdict p, .cap p { margin-top: 6px; font-size: var(--text-md); color: var(--text-secondary); }
+  section[id] { scroll-margin-top: 65px; }
+  .examples, .caps { margin-top: 36px; }
+  .examples { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px; }
+  article { display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--border-default); padding-top: 24px; }
+  article :global(svg) { color: var(--text-link); }
+  article a { margin-top: auto; }
+  h3 { font-weight: 700; font-size: var(--text-lg); line-height: 1.25; }
+  article p, .proof-section p { color: var(--text-secondary); line-height: 1.6; }
+  .proof-section { background: var(--bg-subtle); }
+  .proof-section .split { grid-template-columns: 2fr 3fr; }
+  .proof-section h2 { margin-block: 14px 20px; }
+  .proof-section p { margin-bottom: 14px; }
+  figure img { border-radius: 12px; border: 1px solid var(--border-default); box-shadow: var(--shadow-lg); }
+  figcaption { justify-content: flex-end; margin-top: 14px; font-size: var(--text-xs); }
+  @media (max-width: 880px) {
+    .split, .proof-section .split, .examples { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .intro, section.block { padding-block: 40px; }
+    h1 { font-size: clamp(34px, 10vw, 60px); margin-block: 16px; }
+    .hero__cta { margin-top: 18px; }
+    article { gap: 10px; padding-top: 18px; }
+    .examples { gap: 20px; }
+  }
+  @media (max-width: 480px) {
+    .intro .btn { width: 100%; }
+    .hero__cta { justify-content: center; gap: 4px; }
+    .intro .split > div > p { font-size: var(--text-base); }
+    .demo { font-size: var(--text-md); padding: 16px; }
+    .verdict { padding: 14px; }
+  }
+</style>
