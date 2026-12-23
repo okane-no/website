@@ -9,6 +9,34 @@ import CTA from '~/components/sections/CTA.astro';
 const title = 'Skreddersydde fagsystemer';
 const description = 'Vi bygger fagsystemer som samler dokumenter, frister og godkjenninger på ett sted. Se hvordan en sak kan gå fra mottak til godkjenning.';
 const path = '/services/custom-software';
+const projects = [
+  {
+    name: 'Brage',
+    area: 'Rapportering til Altinn',
+    icon: 'file-search',
+    text: 'Brage fyller ut Altinn-skjemaer fra virksomhetens egne dokumenter. Saksbehandleren kan se hvor hvert tall kommer fra og godkjenne skjemaet før innsending.',
+    href: '/agents/brage',
+  },
+  {
+    name: 'Borderly',
+    area: 'Transport og toll',
+    icon: 'truck',
+    text: 'Transportører og speditører samler opplysninger om kjøretøy og sendinger i ett manifest. De kan sende inn opplysningene til Tolletaten via Digitoll og følge status frem til grensepassering.',
+  },
+  {
+    name: 'Peakpower EMS',
+    area: 'Energi og lading',
+    icon: 'battery-charging',
+    text: 'Kan alle kjøretøyene på depotet lades i løpet av natten? Peakpower EMS beregner ladebehovet og viser hvor stort batteri som trengs for å holde effektuttaket innenfor det strømnettet tåler.',
+  },
+  {
+    name: 'Foreningskassa',
+    area: 'Medlemskontingent',
+    icon: 'users-group',
+    text: 'Kassereren kan sende kontingentkrav til hele foreningen i én omgang. Foreningskassa kobler innbetalinger med KID til riktig faktura og sender påminnelser til dem som ikke har betalt.',
+  },
+];
+
 const stages = [
   { status: 'Mottatt', owner: 'Kundeservice', note: 'En kunde har meldt en feil på en leveranse. Ordrebekreftelsen og bildene følger saken.', action: 'Send til vurdering' },
   { status: 'Til vurdering', owner: 'Fagansvarlig', note: 'Bildene viser en transportskade. Fagansvarlig foreslår å sende en ny vare til kunden.', action: 'Be om godkjenning' },
@@ -52,7 +80,7 @@ const faq = [
           <p class="hero__sub">Ligger dokumentene i e-posten, fristene i et regneark og godkjenningen i en chat? Vi bygger et fagsystem der alle som jobber med saken, ser hva som er gjort og hvem som tar neste steg.</p>
           <div class="hero__cta">
             <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="fagsystemer">Fortell om oppgaven</a>
-            <a href="#arbeidsflyt" class="btn btn--secondary btn--lg">Se hvordan det fungerer ↓</a>
+            <a href="#prosjekter" class="btn btn--secondary btn--lg">Se fagsystemene ↓</a>
           </div>
         </div>
         <aside aria-label="Eksempel på saksbehandling">
@@ -75,6 +103,24 @@ const faq = [
             <button type="button" class="btn btn--primary btn--lg" id="next-stage" hidden>{stages[0].action}</button>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section class="block projects" id="prosjekter">
+      <div class="container">
+        <h2 class="block__title">Fagsystemer vi bygger</h2>
+        <div class="project-grid">
+          {projects.map(({ name, area, icon, text, href }) => (
+            <article>
+              <div class="area"><Icon name={`tabler:${icon}`} size={24} /> {area}</div>
+              <h3>{name}</h3>
+              <p>{text}</p>
+              {href && (
+                <a href={href} data-umami-event="nav-product" data-umami-event-location="fagsystemer" data-umami-event-label="brage">Les om {name} →</a>
+              )}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -152,7 +198,15 @@ const faq = [
   .owner { justify-content: space-between; border-top: 1px solid var(--border-subtle); margin: 18px 0; padding-top: 14px; }
   .demo button { width: 100%; }
   .demo [hidden] { display: none; }
-  #arbeidsflyt { scroll-margin-top: 64px; }
+  #arbeidsflyt, #prosjekter { scroll-margin-top: 65px; }
+  .projects { background: var(--bg-subtle); }
+  .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
+  .project-grid article { padding: clamp(20px, 3vw, 36px); border: 1px solid var(--border-subtle); border-radius: 16px; background: var(--bg-canvas); }
+  .area { display: flex; align-items: center; gap: 10px; color: var(--text-link); font-size: var(--text-sm); font-weight: 600; }
+  .project-grid a { display: inline-block; font-weight: 600; margin-top: 16px; }
+  @media (max-width: 720px) {
+    .project-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
+  }
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 36px; }
   article { border-top: 1px solid var(--border-default); padding-top: 24px; }
   .pilot { background: var(--bg-subtle); }
