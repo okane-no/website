@@ -8,40 +8,41 @@ import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
 import Zoom from '~/components/ui/Zoom.astro';
 import peakpower from '~/assets/prosjekter/peakpower/forside-2026-12.png';
-import wildGames from '~/assets/prosjekter/wild-games/forside.webp';
+import { BOOKING_URL } from '~/lib/contact';
 
-const description = 'Vi bygger og drifter nettbutikker for privat- og bedriftskunder. Få hjelp med produktdata, betaling, frakt og regnskap i Vendure eller Shopify.';
-const benefits = [
-  ['list-search', 'Gjør varene lette å finne', 'Hva skiller to nesten like produkter? Vi gjør mål, egenskaper og bruksområder søkbare, så kunden kan sammenligne variantene før kjøp.'],
-  ['tags', 'Oppdater mange varer samtidig', 'Vi kan hente bilder, mål og vekt fra leverandørene og sende produktdata til Google Shopping. Når innkjøpsprisen endres, får dere et prisforslag dere kan godkjenne.'],
-  ['truck-delivery', 'Slipp å taste ordren på nytt', 'Fraktprisen vises i kassen. Når ordren er klar, kan lageret skrive ut etiketten og kunden får en sporingslenke. Salg og refusjoner går videre til regnskapet.'],
+const description = 'En norsk netthandelsplattform med innebygd AI. La kundene finne riktig vare med en handleassistent, ta betalt med Vipps, send med Bring og før salget i Fiken.';
+const examples = [
+  {
+    choice: 'Lav vekt', question: 'Jeg trenger en lett tursekk på minst 30 liter. Hva har dere?',
+    answer: 'Lett 32 veier 780 gram. Den er den letteste sekken på lager som rommer minst 30 liter.',
+    product: 'Lett 32', specs: '32 liter · 780 g', price: '1 490 kr', color: '#9dd7b4',
+  },
+  {
+    choice: 'Mest plass', question: 'Hvilken sekk rommer mest for under 2 000 kr?',
+    answer: 'Fjell 45 har plass til 45 liter. Det er 13 liter mer enn Lett 32, og begge er innenfor budsjettet.',
+    product: 'Fjell 45', specs: '45 liter · 1 250 g', price: '1 890 kr', color: '#ffce7b',
+  },
 ];
-const shops = [
-  {
-    name: 'Peakpower.no', platform: 'Vendure', image: peakpower, url: 'https://peakpower.no',
-    alt: 'Batterier og strømutstyr på forsiden til Peakpower.no.',
-    text: 'Hvilket batteri passer til båten? For Peakpower.no har vi samlet tekniske spesifikasjoner fra produsentene i butikken. Vi har også koblet betaling, frakt og regnskap til Vipps, Bring og Fiken.',
-  },
-  {
-    name: 'Wild Games', platform: 'Shopify', image: wildGames, url: 'https://www.wildgames.no/',
-    alt: 'Nettbutikken til Wild Games med samlekort og tilbehør.',
-    text: 'Samlere leter ofte etter ett bestemt kort i et stort sortiment. Vi organiserte butikken rundt enkeltkort, kortpakker og tilbehør. Wild Games kan selv legge ut nye varer og styre kampanjer i Shopify.',
-  },
+const connections = [
+  ['Vipps', 'Kunden betaler med Vipps. Dere ser betalingen på ordren i nettbutikken.'],
+  ['Bring', 'Kunden velger frakt i kassen. Dere skriver ut etiketten fra ordren, og kunden får en sporingslenke.'],
+  ['Fiken', 'Betalte ordre blir til salg i regnskapet. Hvis en overføring feiler, ser dere hva som må følges opp.'],
 ];
 const faq = [
-  { q: 'Bør vi velge Shopify eller Vendure?', a: 'Shopify passer godt når dere vil styre sortiment og kampanjer selv med ferdige verktøy. Vendure gir oss større frihet til å tilpasse kjøpsflyten, prisreglene og integrasjonene. Vi ser på hvordan dere selger i dag og anbefaler en plattform ut fra det.' },
+  { q: 'Hva følger med plattformen?', a: 'Handleassistent, produktkatalog, lagerstyring, kasse og ordrebehandling er innebygd. Vi setter opp butikkens design, kobler til avtalene deres og tilpasser importen til leverandørene dere bruker.' },
+  { q: 'Hva har AI-assistenten tilgang til?', a: 'Assistenten kan søke i det kundene ser i butikken, blant annet priser, lagerstatus, spesifikasjoner og datablad. Den har ikke tilgang til kunderegisteret og kan ikke endre ordre.' },
   { q: 'Kan dere flytte nettbutikken vi har i dag?', a: 'Ja. Vi kartlegger produkter, kunder, ordrehistorikk og koblinger til andre systemer. Vi avtaler hva som skal flyttes, og tester kjøp og retur før vi bytter over.' },
-  { q: 'Hvem bestemmer prisene?', a: 'Dere setter reglene. En agent kan foreslå endringer ut fra innkjøpspris, margin og konkurrentenes priser. Dere velger hvilke forslag som må godkjennes før publisering.' },
+  { q: 'Hvem bestemmer prisene?', a: 'Dere setter reglene. Plattformen kan foreslå endringer ut fra innkjøpspris, ønsket margin og konkurrentenes priser. Dere velger hvilke forslag som må godkjennes før publisering.' },
   { q: 'Trenger vi egne avtaler med Vipps, Bring og Fiken?', a: 'Ja. Avtalene står i butikkens navn. Vi hjelper med søknadene og kobler tjenestene til butikken.' },
   { q: 'Hva koster en nettbutikk?', a: 'Vi går gjennom sortimentet, hvordan dere håndterer ordre og hvilke systemer dere vil koble til. Så får dere en fastpris på utviklingen. Vi tilbyr drift og videreutvikling på en månedlig avtale.' },
 ];
 ---
 
 <Layout
-  title="Nettbutikk for privat- og bedriftskunder · Okane"
+  title="Netthandel med innebygd AI for norske butikker · Okane"
   description={description}
   breadcrumbs={[{ name: 'Tjenester', path: '/services' }, { name: 'Nettbutikk', path: '/services/ecommerce' }]}
-  schema={[{ '@type': 'Service', '@id': 'https://okane.no/services/ecommerce#service', name: 'Nettbutikk', serviceType: 'Utvikling og drift av nettbutikk', url: 'https://okane.no/services/ecommerce', description, provider: { '@id': 'https://okane.no/#org' } }]}
+  schema={[{ '@type': 'Service', '@id': 'https://okane.no/services/ecommerce#service', name: 'Nettbutikk', serviceType: 'Netthandelsplattform med innebygd AI', url: 'https://okane.no/services/ecommerce', description, provider: { '@id': 'https://okane.no/#org' } }]}
 >
   <Header />
   <main>
@@ -49,14 +50,61 @@ const faq = [
       <div class="container split">
         <div>
           <div class="hero__eyebrow"><a href="/services">← Tjenester</a> · Nettbutikk</div>
-          <h1 class="hero__headline hero__headline--page">Én nettbutikk for bedrifter og privatkunder</h1>
-          <p class="hero__sub">La privatkunden betale med Vipps og bedriftskunden bestille på faktura. Vi tilpasser kassen til kunden og kobler nettbutikken til lager, frakt og regnskap.</p>
+          <h1 class="hero__headline hero__headline--page">Netthandel med innebygd AI, laget for Norge</h1>
+          <p class="hero__sub">På plattformen vår kan kundene spørre seg frem til riktig vare. AI-assistenten sjekker pris, lagerstatus og produktdata før den svarer. Koblinger til Vipps, Bring og Fiken følger med.</p>
           <div class="hero__cta">
-            <a href="/contact" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="nettbutikk">Fortell om butikken</a>
-            <a href="#butikker" class="btn btn--secondary btn--lg">Se nettbutikkene ↓</a>
+            <a href={BOOKING_URL} class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="nettbutikk-demo">Book en demo</a>
+            <a href="#plattform" class="btn btn--secondary btn--lg">Se hva som følger med ↓</a>
           </div>
         </div>
-        <aside aria-label="Eksempel på kjøp">
+        <div class="assistant panel">
+          <div class="kicker"><Icon name="tabler:sparkles" size={24}/> AI-assistent · Eksempel</div>
+          <fieldset>
+            <legend>Hva er viktigst for kunden?</legend>
+            {examples.map(({ choice }, i) => (
+              <label><input class="sr-only" type="radio" name="priority" value={i} checked={i === 0} />{choice}</label>
+            ))}
+          </fieldset>
+          <div aria-live="polite">
+            {examples.map(({ question, answer, product, price, specs, color }) => (
+              <div class="conversation">
+                <p class="question">{question}</p>
+                <p>{answer}</p>
+                <div class="product">
+                  <svg viewBox="0 0 80 90" width="64" fill={color} stroke="#143e30" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M31 13V9Q31 3 40 3T49 9V13" fill="none"/>
+                    <rect x="4" y="44" width="72" height="34" rx="7" fill="#427960"/>
+                    <rect x="12" y="12" width="56" height="72" rx="12"/>
+                    <path d="M12 33Q40 44 68 33V23Q68 11 55 11H25Q12 11 12 23Z"/>
+                    <path d="M25 29V46M55 29V46" stroke-width="5"/>
+                    <rect x="20" y="51" width="40" height="26" rx="6" fill="#fffdf2"/>
+                    <path d="M20 60H60M49 60v7"/>
+                  </svg>
+                  <div><strong>{product}</strong><span>{specs}</span></div>
+                  <strong>{price}</strong>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="block" id="plattform">
+      <div class="container split">
+        <div>
+          <div class="kicker">Betaling, frakt og regnskap</div>
+          <h2 class="block__title">Klar for norske kunder</h2>
+          <p>Selg til privatpersoner og bedrifter i samme butikk. Kassen kan hente firmaopplysninger fra Brønnøysundregistrene og tilby faktura til bedriftskunder.</p>
+          <div class="connections">
+            {connections.map(([name, text]) => (
+              <div>
+                <img src={`/integrasjoner/${name.toLowerCase()}.svg`} alt={name} width="80" height="30"/>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <aside class="panel" aria-label="Eksempel på kjøp">
           <div class="kicker"><Icon name="tabler:shopping-bag" size={22}/> Eksempel på utsjekk</div>
           <fieldset>
             <legend>Hvem handler?</legend>
@@ -75,60 +123,38 @@ const faq = [
               </dl>
             ))}
           </div>
-          <div class="logos">
-            <img src="/integrasjoner/vipps.svg" alt="Vipps" width="80" height="24"/>
-            <img src="/integrasjoner/bring.svg" alt="Bring" width="74" height="30"/>
-            <img src="/integrasjoner/fiken.svg" alt="Fiken" width="68" height="26"/>
-          </div>
         </aside>
       </div>
     </section>
-    <section class="block">
-      <div class="container">
-        <h2 class="block__title">Plass til flere varer og flere ordre</h2>
-        <div class="caps">
-          {benefits.map(([icon, title, text]) => (
-            <article class="cap">
-              <Icon name={`tabler:${icon}`} size={30} />
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
-        <a href="/integrations">Se hvilke systemer vi kobler sammen →</a>
-      </div>
-    </section>
-    <section class="block" id="butikker">
-      <div class="container">
-        <h2 class="block__title">Nettbutikker vi har bygget</h2>
-        <div class="shops">
-          {shops.map(({name, platform, image, url, alt, text}) => (
-            <article>
-              <figure class="preview__body--shot">
-                <Image src={image} alt={alt} widths={[480,800,1280,2000]} sizes="(max-width: 880px) 92vw, 590px" quality={88}/>
-              </figure>
-              <div class="kicker">{platform}</div>
-              <h3>{name}</h3>
-              <p>{text}</p>
-              <a href={url} rel="noopener" data-umami-event="outbound" data-umami-event-location="nettbutikk" data-umami-event-label={name}>Besøk {name} ↗</a>
-            </article>
-          ))}
+    <section class="block store" id="butikker">
+      <div class="container split">
+        <figure class="preview__body--shot">
+          <Image src={peakpower} alt="Batterier og strømutstyr på forsiden til Peakpower.no" widths={[480,800,1280,2000]} sizes="(max-width: 880px) 92vw, 590px" quality={88}/>
+        </figure>
+        <div>
+          <div class="kicker">Plattformen i bruk</div>
+          <h2 class="block__title">Peakpower.no</h2>
+          <p>Når du skal velge batteri til båten, må både kapasitet og mål stemme. På Peakpower.no samler vi spesifikasjoner og datablad fra produsentene på produktsidene.</p>
+          <p>Butikken kan hente inn varer fra leverandørene og få forslag til nye utsalgspriser når innkjøpsprisene endrer seg. De som driver butikken, bestemmer hvilke forslag de vil bruke.</p>
+          <a href="https://peakpower.no" rel="noopener" data-umami-event="outbound" data-umami-event-location="nettbutikk" data-umami-event-label="Peakpower.no">Besøk Peakpower.no ↗</a>
         </div>
       </div>
     </section>
     <Zoom />
-    <FAQ title="Spørsmål om nettbutikk" items={faq} />
+    <FAQ title="Spørsmål om plattformen" items={faq} />
     <CTA
-      title="Hva må dere fortsatt gjøre for hånd?"
-      text="Send oss gjerne lenken til butikken og et eksempel på en ordre som krever ekstra arbeid. Vi ser på hva dere kan forenkle med systemene dere har."
-      primary={{ label: 'Ta kontakt', href: '/contact', event: 'nettbutikk' }}/>
+      title="Hvordan vil det fungere i deres butikk?"
+      text="Ta med et produkt og et spørsmål kundene ofte stiller. Vi viser hvordan assistenten finner svar, og går gjennom hva som skal til for å få butikken deres på plass."
+      primary={{ label: 'Book en demo', href: BOOKING_URL, event: 'nettbutikk-demo' }}
+      secondary={{ label: 'Ta kontakt', href: '/contact', event: 'nettbutikk' }}
+    />
   </main>
   <Footer />
 </Layout>
 
 <style>
-  .split, .shops { display: grid; grid-template-columns: 1.14fr 1fr; gap: 7%; align-items: center; }
-  aside { background: var(--bg-canvas); padding: clamp(18px, 3vw, 36px); border-radius: 16px; box-shadow: var(--shadow-xl); }
+  .split { display: grid; grid-template-columns: 1.14fr 1fr; gap: 7%; align-items: center; }
+  .panel { background: var(--bg-canvas); padding: clamp(18px, 3vw, 36px); border-radius: 16px; box-shadow: var(--shadow-xl); }
   .kicker { display: flex; gap: 10px; align-items: center; font-weight: 600; color: var(--text-link); }
   fieldset { display: flex; gap: 8px; margin-block: 20px 6px; min-width: 0; }
   legend { font-size: var(--type-card); font-weight: 700; letter-spacing: -.025em; margin-bottom: 12px; }
@@ -138,24 +164,35 @@ const faq = [
   dl + dl, aside:has(input[value="business"]:checked) dl:first-child { display: none; }
   aside:has(input[value="business"]:checked) dl:last-child { display: block; }
   dl div { display: flex; justify-content: space-between; gap: 10px; padding-block: 15px; border-bottom: 1px solid var(--border-default); }
-  dt, article p { color: var(--text-secondary); }
+  dt, .block p { color: var(--text-secondary); }
   dd { text-align: right; font-weight: 600; overflow-wrap: anywhere; }
-  .logos { display: flex; justify-content: space-evenly; align-items: center; gap: 18px; margin-top: 24px; }
-  .logos img { max-width: 26%; height: auto; filter: brightness(0); opacity: .75; }
-  :global([data-theme="dark"]) .logos img { filter: brightness(0) invert(1); }
-  h2 { margin-bottom: 36px; }
-  h3 { font-weight: 700; font-size: var(--text-xl); letter-spacing: -.025em; line-height: 1.2; }
-  article p { line-height: 1.6; }
-  .block a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; font-weight: 600; }
-  .cap :global(svg) { color: var(--text-link); }
-  #butikker { background: var(--bg-subtle); scroll-margin-top: 70px; }
-  .shops { grid-template-columns: 1fr 1fr; align-items: start; gap: 44px; }
-  figure img { border-radius: 12px; margin-bottom: 24px; box-shadow: var(--shadow-lg); }
-  .shops h3 { font-size: var(--type-card); margin-block: 6px 12px; }
+  .conversation + .conversation, .assistant:has(input[value="1"]:checked) .conversation:first-child { display: none; }
+  .assistant:has(input[value="1"]:checked) .conversation:last-child { display: block; }
+  .conversation { font-size: var(--text-md); line-height: 1.5; }
+  .question { background: var(--accent-soft-bg); margin: 20px 0 16px auto; padding: 12px 16px; width: fit-content; max-width: 90%; border-radius: 16px 16px 0 16px; }
+  .product { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; border-top: 1px solid var(--border-default); padding-top: 16px; margin-top: 18px; }
+  .product span { display: block; color: var(--text-secondary); }
+  .product > strong { margin-left: auto; }
+  h2 { margin: 12px 0 20px; }
+  .block p { line-height: 1.6; }
+  .connections { margin-top: 24px; }
+  .connections > div { display: grid; grid-template-columns: 80px 1fr; align-items: center; gap: 24px; padding-block: 16px; border-top: 1px solid var(--border-subtle); }
+  .connections img { width: 100%; height: auto; filter: brightness(0); opacity: .75; }
+  :global([data-theme="dark"]) .connections img { filter: brightness(0) invert(1); }
+  #plattform { scroll-margin-top: 65px; }
+  .store { background: var(--bg-subtle); scroll-margin-top: 70px; }
+  .store p + p { margin-top: 16px; }
+  .store a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; font-weight: 600; }
+  figure img { border-radius: 12px; box-shadow: var(--shadow-lg); }
   @media (max-width: 880px) {
-    .split, .shops, .caps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .store figure { order: 1; }
   }
   @media (max-width: 500px) {
+    .connections > div { grid-template-columns: 60px 1fr; gap: 16px; }
+    .product { gap: 8px; }
+    .product svg { width: 42px; }
+    .product span { font-size: var(--text-sm); }
     dl div { flex-direction: column; gap: 3px; padding-block: 10px; }
     dd { text-align: left; }
   }
