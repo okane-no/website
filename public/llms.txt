@@ -14,8 +14,6 @@
 - [Skreddersydde fagsystemer](https://okane.no/services/custom-software): saksbehandling, dokumenter og godkjenning i én arbeidsflyt, koblet til eksisterende systemer.
 - [Slik bygger vi AI-agenter](https://okane.no/agents): agenter for kundens eget fagområde, koblet til systemene de allerede bruker.
 
-- [NAIP, Norwegian AI Platform](https://okane.no/services/naip): åpne språkmodeller bak et OpenAI-kompatibelt API, driftet i Norge av et norsk selskap. Agentene kan kjøre på den.
-
 ## Nettbutikk
 
 - [Agentisk nettbutikk](https://okane.no/services/ecommerce): nettbutikker på Vendure med handleassistent, prisforslag som en person godkjenner og produktdata fra leverandører og produsenter, og Vipps MobilePay, Bring, Fiken og Brønnøysundregistrene koblet til fra start. Peakpower.no kjører på den.
