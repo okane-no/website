@@ -1,4 +1,5 @@
 ---
+import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
@@ -15,12 +16,14 @@ import CTA from '~/components/sections/CTA.astro';
       <h2 class="block__title">To måter å jobbe sammen på</h2>
       <div class="models">
         <article>
+          <Icon name="tabler:file-check" size={36} />
           <h3>Fastpris</h3>
           <p>Trenger dere et verktøy til egen virksomhet? Vi går gjennom en konkret oppgave med dem som gjør jobben. Sammen avtaler vi hva løsningen skal klare, hvordan vi tester den og hva den skal koste.</p>
           <p>Seniorutviklerne våre leder arbeidet i programvarefabrikken, der AI-agenter skriver og tester kode. Vi tar regningen hvis den avtalte leveransen krever flere timer enn planlagt.</p>
           <a href="/how-we-work#fire-vegger">Se hvordan fabrikken fungerer →</a>
         </article>
         <article>
+          <Icon name="tabler:affiliate" size={36} />
           <h3>Partnerskap med inntektsdeling</h3>
           <p>Har dere kunder som trenger den samme løsningen? Dere kjenner markedet og står for salget. Sammen velger vi hva den første versjonen må kunne for at kundene skal kjøpe den.</p>
           <p>Okane dekker utviklingskostnadene og tar risikoen hvis salget uteblir. Når dere selger produktet, får vi en avtalt andel av inntektene.</p>
@@ -40,11 +43,18 @@ import CTA from '~/components/sections/CTA.astro';
 
 <style>
   .models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-8); }
-  article { display: flex; flex-direction: column; gap: var(--space-4); padding: clamp(20px, 3vw, 44px); background: var(--bg-subtle); border-radius: var(--radius-2xl); }
-  article:last-child { background: var(--accent-soft-bg); }
-  h3 { font-size: var(--text-xl); font-weight: 700; }
+  article { display: flex; flex-direction: column; gap: var(--space-4); padding: clamp(20px, 3vw, 44px); background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: 20px; }
+  article:last-child {
+    background: var(--o-spruce-dark);
+    border-color: transparent;
+    color: var(--o-white);
+    --text-secondary: #e1ede5;
+    --text-link: #c6f5b6;
+  }
+  article :global(svg) { color: var(--text-link); margin-bottom: var(--space-3); }
+  h3 { font-size: var(--type-card); letter-spacing: var(--tracking-tight); font-weight: 700; }
   p { color: var(--text-secondary); line-height: 1.6; }
-  article a { margin-top: auto; padding-top: var(--space-4); color: var(--text-link); font-weight: 600; }
+  article a { border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); margin-top: auto; padding-top: var(--space-4); color: var(--text-link); font-weight: 600; }
   article a:hover { text-decoration: underline; }
   @media (max-width: 760px) { .models { grid-template-columns: 1fr; } }
 </style>

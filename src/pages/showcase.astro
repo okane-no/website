@@ -15,14 +15,14 @@ import CTA from '~/components/sections/CTA.astro';
   breadcrumbs={[{ name: 'Prosjekter', path: '/showcase' }]}
 >
   <Header />
-  <section class="hero hero--compact">
+  <section class="project-index">
     <div class="container">
       <h1 class="hero__headline hero__headline--page">Dette har vi bygget</h1>
-      <div class="hero__cta">
-        <a class="btn btn--secondary" href="#produkter">Brage</a>
-        <a class="btn btn--secondary" href="#altinn">Altinn Meldinger</a>
-        <a class="btn btn--secondary" href="#netthandel">PeakPower</a>
-      </div>
+      <nav aria-label="Hopp til prosjekt">
+        <a href="#produkter">Brage</a>
+        <a href="#altinn">Altinn Meldinger</a>
+        <a href="#netthandel">PeakPower</a>
+      </nav>
     </div>
   </section>
   <Products />
@@ -36,3 +36,13 @@ import CTA from '~/components/sections/CTA.astro';
   />
   <Footer />
 </Layout>
+
+<style>
+  .project-index { padding-block: clamp(28px, 5vw, 72px); }
+  .container, nav { display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
+  .container { justify-content: space-between; }
+  h1 { margin: 0; }
+  nav { gap: var(--space-3) var(--space-5); }
+  nav a { color: var(--text-link); font-weight: 600; font-size: var(--text-sm); }
+  nav a::after { content: ' ↘'; }
+</style>

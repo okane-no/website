@@ -138,8 +138,8 @@ const faq = [
             {compare.map((r) => (
               <tr>
                 <th scope="row">{r.q}</th>
-                <td>{r.fixed}</td>
-                <td>{r.partner}</td>
+                <td><span aria-hidden="true">Fastpris</span>{r.fixed}</td>
+                <td><span aria-hidden="true">Inntektsdeling</span>{r.partner}</td>
               </tr>
             ))}
           </tbody>
@@ -227,6 +227,16 @@ const faq = [
 </Layout>
 
 <style>
+  .table td span { display: none; }
+  .table thead th { font-size: var(--text-md); font-weight: 600; color: var(--text-primary); }
+  .table tr > :last-child { background: var(--accent-soft-bg); }
+  @media (max-width: 680px) {
+    .table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .table, .table tbody, .table tr, .table td, .table th { display: block; }
+    .table tbody th { background: var(--bg-subtle); font-size: var(--text-md); }
+    .table td span { display: block; font-weight: 700; color: var(--text-link); margin-bottom: var(--space-1); }
+  }
+
   /* Section headers: the title takes a third, the text the other two thirds */
   .block__sub-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .block__sub { max-width: 46em; font-size: var(--text-lg); }

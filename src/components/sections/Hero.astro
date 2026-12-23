@@ -4,15 +4,44 @@ import FactoryHeroArt from '~/components/ui/FactoryHeroArt.astro';
 
 <section class="hero">
   <div class="container">
-    <h1 class="hero__headline">Vi bygger programvare<br>sammen med dere.</h1>
-    <p class="hero__sub">
-      Vi utvikler programvare og AI-agenter til fastpris. Har dere kunder å selge til?
-      Da kan vi ta kostnaden og risikoen ved å utvikle produktet mot en andel av salget.
-    </p>
-    <div class="hero__cta">
-      <a href="#samarbeid" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="samarbeid">Velg samarbeidsform</a>
-      <a href="/showcase" class="btn btn--secondary btn--lg" data-umami-event="nav-page" data-umami-event-location="hero" data-umami-event-label="prosjekter">Se prosjektene våre</a>
+    <div>
+      <h1 class="hero__headline">Vi bygger programvare<br><span>sammen med dere.</span></h1>
+      <p class="hero__sub">
+        Vi utvikler programvare og AI-agenter til fastpris. Har dere kunder å selge til?
+        Da kan vi ta kostnaden og risikoen ved å utvikle produktet mot en andel av salget.
+      </p>
+      <div class="hero__cta">
+        <a href="#samarbeid" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="samarbeid">Velg samarbeidsform ↓</a>
+        <a href="/showcase" class="btn btn--secondary btn--lg" data-umami-event="nav-page" data-umami-event-location="hero" data-umami-event-label="prosjekter">Se prosjektene våre</a>
+      </div>
     </div>
-    <FactoryHeroArt />
+    <div class="factory"><FactoryHeroArt /></div>
   </div>
 </section>
+
+<style>
+  .hero {
+    --direction: 110deg;
+    background: linear-gradient(var(--direction), var(--bg-app) 30%, var(--accent-soft-bg));
+    padding-block: clamp(44px, 7vw, 112px);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(var(--border-strong) 1px, transparent 1.2px) center / 18px 18px;
+    mask-image: linear-gradient(var(--direction), transparent 48%, #0008);
+  }
+  .container { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: var(--space-8); }
+  h1 { margin: 0; font-size: clamp(36px, 5.2vw, 66px); letter-spacing: -0.045em; }
+  h1 span { color: var(--text-link); }
+  .hero__sub { max-width: 29em; }
+  .factory :global(.hero__art.fh) { display: block; position: static; transform: none; width: 100%; }
+  @media (max-width: 840px) {
+    .hero { --direction: 180deg; }
+    .container { grid-template-columns: 1fr; }
+    h1 { font-size: clamp(34px, 8.8vw, 58px); }
+    .factory { width: min(76%, 340px); margin-inline: auto; }
+    .hero__cta, .hero__sub { margin-top: var(--space-6); }
+  }
+</style>
