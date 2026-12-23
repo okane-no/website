@@ -1,43 +1,22 @@
 ---
 import { Image } from 'astro:assets';
-import Zoom from '~/components/ui/Zoom.astro';
-import { products as projects } from '~/lib/projects';
-import DevelopmentArt from '~/components/ui/DevelopmentArt.astro';
+import { products } from '~/lib/projects';
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
-import FAQ from '~/components/sections/FAQ.astro';
+import DevelopmentArt from '~/components/ui/DevelopmentArt.astro';
+import Zoom from '~/components/ui/Zoom.astro';
 import CTA from '~/components/sections/CTA.astro';
 
 const title = 'Produktutvikling';
-const description = 'Vi utvikler digitale produkter sammen med dere, fra første skisse til lansering og drift. Se Brage, Borderly, Peakpower EMS og Foreningskassa.';
+const description = 'Vi designer, bygger og drifter digitale produkter sammen med dere. Fra en skisse dere kan teste med brukerne til en første versjon til fastpris.';
 const path = '/services/software';
-const faq = [
-  {
-    q: 'Hvor ferdig må ideen være?',
-    a: 'Det holder at dere vet hvem dere vil hjelpe og hva de strever med. Ta gjerne med et eksempel fra hverdagen. Vi finner ut sammen hva som er verdt å prøve først.',
-  },
-  {
-    q: 'Kan dere videreutvikle et produkt vi allerede har?',
-    a: 'Ja. Vi går gjennom løsningen, koden og tilbakemeldingene fra brukerne sammen med dere. Så foreslår vi hva som kan gjenbrukes, og hvilke endringer vi bør prioritere.',
-  },
-  {
-    q: 'Må vi bytte ut systemene vi har?',
-    a: 'Ofte holder det å bygge det som mangler mellom systemene. Vi undersøker hvilke data vi kan hente og oppdatere i for eksempel ordresystemet, regnskapet eller arkivet. <a href="/integrations">Les om integrasjoner</a>.',
-  },
-  {
-    q: 'Hvordan avtaler vi pris?',
-    a: 'Vi beskriver hva som skal være med i leveransen, hvilke systemer vi skal koble til og hvordan dere kan teste resultatet. Dere får en fastpris før vi starter. Ønsker dere å utvide omfanget, avtaler vi prisen for endringen først.',
-  },
-  {
-    q: 'Hvem følger opp etter lansering?',
-    a: 'Vi tilbyr en månedlig avtale for drift og videreutvikling. Vi overvåker løsningen og følger opp feil. Dere er med på å prioritere forbedringene.',
-  },
-];
+const featured = products.find(product => product.id === 'foreningskassa')!;
+const examples = products.filter(product => product.id !== featured.id);
 ---
 
 <Layout
-  title={title + ' · Okane'}
+  title="Produktutvikling – fra idé til drift · Okane"
   description={description}
   breadcrumbs={[{ name: 'Tjenester', path: '/services' }, { name: title, path }]}
   schema={[{ '@type': 'Service', name: title, description, url: new URL(path, Astro.site).href, provider: { '@id': 'https://okane.no/#org' } }]}
@@ -47,54 +26,69 @@ const faq = [
     <section class="hero service-hero">
       <div class="container split">
         <div>
-          <a class="hero__eyebrow" href="/services">← Tjenester</a>
-          <h1 class="hero__headline hero__headline--page">{title}</h1>
-          <p class="hero__sub">Dere kjenner kundene og faget. Vi designer, bygger og drifter digitale produkter sammen med dere, enten dere vil lansere en ny tjeneste eller gi kollegene et bedre arbeidsverktøy.</p>
+          <div class="hero__eyebrow"><a href="/services">← Tjenester</a> · {title}</div>
+          <h1 class="hero__headline hero__headline--page">Dere kjenner behovet. Vi bygger produktet sammen.</h1>
+          <p class="hero__sub">Vi hjelper dere å utvikle en ny tjeneste for kundene eller et verktøy for kollegene. Sammen med brukerne finner vi ut hva den første versjonen må kunne. Så bygger vi den til fastpris.</p>
           <div class="hero__cta">
             <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="produktutvikling">Fortell om ideen</a>
-            <a href="#prosjekter" class="btn btn--secondary btn--lg">Se produktene ↓</a>
+            <a href="#prosjekter" class="btn btn--secondary btn--lg">Se hva vi har bygget ↓</a>
           </div>
         </div>
         <DevelopmentArt />
       </div>
     </section>
 
-    <section class="projects" id="prosjekter">
-      <div class="container">
-        <h2 class="block__title">Produkter vi har utviklet</h2>
-        {projects.map(({ name, id, area, image, alt, text, href }) => (
-          <section class="project" id={id}>
-            <div>
-              <span class="area">{area}</span>
-              <h3>{name}</h3>
-              <p>{text}</p>
-              {href && (
-                <a href={href} data-umami-event="nav-product" data-umami-event-location="produktutvikling" data-umami-event-label="brage">Les om {name} →</a>
-              )}
-            </div>
+    <section class="container portfolio" id="prosjekter">
+      <div class="split feature" id={featured.id}>
+        <div>
+          <div class="hero__eyebrow">{featured.name} · {featured.area}</div>
+          <h2 class="block__title">Hvem har betalt kontingenten?</h2>
+          <p>For å svare på det må en kasserer ofte sammenligne medlemslisten med innbetalingene i nettbanken. Hver gang noen betaler, må listen oppdateres.</p>
+          <p>I Foreningskassa kan kassereren sende ut alle kravene på én gang. Systemet kobler hver betaling med KID til riktig medlem. Da ser kassereren hvem som trenger en påminnelse.</p>
+        </div>
+        <figure class="preview__body--shot">
+          <Image src={featured.image} alt={featured.alt} widths={[480,800,1280,2000]} sizes="(max-width: 880px) 94vw, (max-width: 1280px) 52vw, 650px" quality={88} />
+        </figure>
+      </div>
+      <div class="heading">
+        <h2>Flere produkter vi har utviklet</h2>
+        <a href="/projects">Alle prosjekter →</a>
+      </div>
+      <div class="examples">
+        {examples.map(({ name, id, image, alt, text, href }) => (
+          <article id={id}>
             <figure class="preview__body--shot">
-              <Image src={image} alt={alt} widths={[480, 800, 1280, 2000]} sizes="(max-width: 880px) 96vw, (max-width: 1280px) 54vw, 680px" quality={88} />
+              <Image src={image} alt={alt} widths={[480,800,1280,2000]} sizes="(max-width: 880px) 94vw, (max-width: 1280px) 31vw, 385px" quality={88} />
             </figure>
-          </section>
+            <h3>{name}</h3>
+            <p>{text}</p>
+            {href && <a href={href} data-umami-event="nav-product" data-umami-event-location="produktutvikling" data-umami-event-label={id}>Les om {name} →</a>}
+          </article>
         ))}
       </div>
     </section>
     <Zoom />
 
-    <section class="block operations" id="arbeidsflyt">
+    <section class="block agreement" id="arbeidsflyt">
       <div class="container split">
-        <h2 class="block__title">Hva skal med i første versjon?</h2>
         <div>
-          <p class="block__sub">Hva må brukerne kunne gjøre den dagen dere lanserer? Vi prøver ut en skisse med dem, velger hva vi skal bygge sammen med dere og gir dere en fastpris.</p>
-          <p>Etter lansering kan vi ta ansvar for drift og videreutvikling på en månedlig avtale. Dere prioriterer forbedringene sammen med oss.</p>
+          <div class="hero__eyebrow">Samarbeidet</div>
+          <h2 class="block__title">Dette kan dere forvente av oss</h2>
+        </div>
+        <div>
+          <h3>En utvikler som kjenner produktet</h3>
+          <p>Dere jobber direkte med en seniorutvikler fra første møte. Vi lager en skisse som brukerne kan prøve, og avklarer hvilke deler av systemene deres vi kan bygge videre på.</p>
+          <h3>En avtalt leveranse til fastpris</h3>
+          <p>Før vi starter utviklingen, blir vi enige om hvilke oppgaver brukerne skal kunne løse, hvordan vi tester dem og hva det koster. Nye ønsker kan vente til neste versjon eller prises separat.</p>
+          <h3>Oppfølging etter lansering</h3>
+          <p>På en månedlig avtale kan vi overvåke driften, rette feil og utvikle produktet videre. Vi går gjennom tilbakemeldinger fra brukerne sammen med dere og prioriterer neste forbedring.</p>
           <a href="/how-we-work">Slik jobber vi →</a>
         </div>
       </div>
     </section>
-    <FAQ title="Spørsmål om produktutvikling" items={faq} />
     <CTA
-      title="Hvem vil dere bygge for?"
-      text="Fortell oss hvem som skal bruke produktet og hva dere vil gjøre enklere for dem. Vi svarer innen en arbeidsdag."
+      title="Hva vil dere gjøre enklere?"
+      text="Fortell oss om en oppgave kundene eller kollegene deres bruker for mye tid på. Det holder for en første prat."
       primary={{ label: 'Ta kontakt', href: '/agents/form', event: 'produktutvikling' }}
     />
   </main>
@@ -102,34 +96,32 @@ const faq = [
 </Layout>
 
 <style>
-  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 6%; }
-  h1 { font-size: clamp(1.85rem, 5.1vw, 4rem); }
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 6%; }
+  h1 { font-size: clamp(36px, 4.35vw, 58px); }
   .hero__cta { margin-top: 28px; }
-  h3 { font-size: var(--type-card); line-height: 1.2; letter-spacing: -.025em; font-weight: 700; margin: 16px 0 10px; }
-  .operations p + p { line-height: 1.6; color: var(--text-secondary); }
-  .operations a { margin-top: 12px; font-weight: 600; display: inline-block; padding-block: 8px; }
-  .operations { background: var(--bg-subtle); }
-  .operations .split { align-items: start; grid-template-columns: 1fr 2fr; }
-  .operations p + p { margin-top: 18px; }
-  #arbeidsflyt, #prosjekter, .project { scroll-margin-top: 65px; }
-  .projects { padding-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--border-subtle); }
-  .projects h2 { margin-bottom: 32px; }
-  .projects a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-  .project { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 6%; padding-block: clamp(40px, 5vw, 72px); border-top: 1px solid var(--border-default); }
-  .area { font-size: var(--text-sm); font-weight: 600; color: var(--text-link); }
-  .project h3 { font-size: clamp(30px, 3.5vw, 46px); margin: 8px 0 16px; }
-  .project p { line-height: 1.65; color: var(--text-secondary); }
-  .project a { margin-top: 12px; }
-  figure img { border: 1px solid var(--border-subtle); border-radius: 12px; box-shadow: var(--shadow-lg); }
-  @media (min-width: 881px) {
-    .project:nth-of-type(even) { grid-template-columns: 3fr 2fr; }
-    .project:nth-of-type(even) figure { order: -1; }
-  }
+  [id] { scroll-margin-top: 74px; }
+  .portfolio { padding-block: clamp(48px, 6vw, 84px); }
+  .feature { grid-template-columns: 1fr 1.25fr; }
+  h2.block__title { margin-top: 14px; }
+  .portfolio p, .agreement p { color: var(--text-secondary); line-height: 1.6; margin-top: 10px; }
+  .feature p { font-size: var(--text-lg); margin-top: 18px; }
+  figure img { border: 1px solid var(--border-default); border-radius: 12px; box-shadow: var(--shadow-lg); }
+  .heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; border-top: 1px solid var(--border-default); margin: clamp(44px, 6vw, 84px) 0 28px; padding-top: 38px; }
+  .heading h2 { font-size: clamp(26px, 2.8vw, 38px); letter-spacing: var(--tracking-tight); line-height: 1.15; }
+  .examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+  h3 { font-size: var(--type-card); line-height: 1.2; letter-spacing: var(--tracking-tight); font-weight: 700; }
+  article h3 { margin-top: 24px; }
+  .portfolio a, .agreement a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  p + a { margin-top: 12px; }
+  .agreement { background: var(--bg-subtle); }
+  .agreement .split { align-items: start; grid-template-columns: 1fr 1.6fr; }
+  .agreement p + h3 { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--border-default); }
   @media (max-width: 880px) {
-    .project, .split, .operations .split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .split, .agreement .split, .examples { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .hero, section.block { padding-block: 40px; }
-    h1 { font-size: clamp(1.85rem, 9.2vw, 3.5rem); }
+    h1 { font-size: clamp(30px, 8vw, 48px); }
     .hero__sub, .hero__cta { margin-top: 18px; }
+    .feature p { font-size: var(--text-base); }
   }
   @media (max-width: 520px) {
     .hero__cta a { flex-grow: 1; }
