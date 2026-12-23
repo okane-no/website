@@ -96,6 +96,20 @@ const faq = [
       </div>
     </section>
 
+    <section class="block" id="slik">
+      <div class="container">
+        <h2 class="block__title">Fra første test til nye arbeidsvaner</h2>
+        <ol class="caps caps--steps">
+          {steps.map(([title, text], i) => (
+            <li class="cap">
+              <span class="cap__num" aria-hidden="true">{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
     <section class="block" id="tjenester">
       <div class="container">
         <h2 class="block__title">Tre måter å bruke AI på</h2>
@@ -165,18 +179,21 @@ const faq = [
     </section>
     <Zoom />
 
-    <section class="block" id="slik">
-      <div class="container">
-        <h2 class="block__title">Fra første test til nye arbeidsvaner</h2>
-        <ol class="caps caps--steps">
-          {steps.map(([title, text], i) => (
-            <li class="cap">
-              <span class="cap__num" aria-hidden="true">{i + 1}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
+    <section class="block rollout">
+      <div class="container split">
+        <div>
+          <div class="eyebrow">Etter piloten</div>
+          <h2 class="block__title">Hvordan får flere nytte av AI?</h2>
+          <p>En løsning som fungerer for én medarbeider, må også fungere når en kollega tar over. Vi hjelper dere å gjøre den til en del av arbeidsdagen.</p>
+        </div>
+        <div>
+          <h3>Avklar ansvaret</h3>
+          <p>Vi avtaler hvem hos dere som vurderer kvaliteten på svarene, hvilke opplysninger løsningen kan bruke og når en fagperson skal overta.</p>
+          <h3>Øv på vanskelige saker</h3>
+          <p>Teamet prøver seg på saker der kilder mangler eller sier ulike ting. Sammen lager vi en rutine for å kontrollere og rette svarene.</p>
+          <h3>Velg neste forbedring</h3>
+          <p>Vi ser på tilbakemeldinger, feil og tidsbruk sammen med dere. På en månedlig avtale kan vi følge opp driften og tilpasse løsningen for flere team.</p>
+        </div>
       </div>
     </section>
     <FAQ title="Før dere setter i gang" items={faq} />
@@ -225,7 +242,12 @@ const faq = [
   article a { margin-top: auto; }
   h3 { font-weight: 700; font-size: var(--text-lg); line-height: 1.25; }
   article p, .proof-section p { color: var(--text-secondary); line-height: 1.6; }
-  .agents { background: var(--bg-subtle); }
+  .rollout .split { align-items: start; }
+  .rollout h2 { margin: 15px 0 22px; }
+  .rollout p { color: var(--text-secondary); line-height: 1.6; margin-top: 8px; }
+  .rollout h3 { border-top: 1px solid var(--border-default); padding-top: 16px; }
+  .rollout p + h3 { margin-top: 24px; }
+  .agents, .rollout { background: var(--bg-subtle); }
   .proof-section .split { grid-template-columns: 2fr 3fr; }
   .proof-section h2 { margin-block: 14px 20px; }
   .proof-section p { margin-bottom: 14px; }
