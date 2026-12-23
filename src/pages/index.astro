@@ -91,6 +91,10 @@ const services = [
   .symbol { align-self: flex-start; display: grid; place-items: center; background: var(--accent-soft-bg); color: var(--text-link); flex: 0 0 52px; height: 52px; border-radius: 50%; }
   h3 { font-size: var(--type-card); font-weight: 650; letter-spacing: -.025em; line-height: 1.2; }
   p { color: var(--text-secondary); line-height: 1.65; margin-block: 14px 20px; }
+  @media (min-width: 801px) {
+    .approach { grid-template-columns: 1fr 2fr; }
+    .approach h2 { font-size: min(3.35vw, 44px); }
+  }
   .approach p:first-child { margin-top: 0; font-size: var(--type-lede); color: var(--text-primary); }
   a { font-weight: 600; color: var(--text-link); }
   @media (max-width: 800px) {
