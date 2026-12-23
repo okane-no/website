@@ -5,6 +5,7 @@ import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
 import CTA from '~/components/sections/CTA.astro';
 import Zoom from '~/components/ui/Zoom.astro';
+import BrageLogo from '~/components/ui/BrageLogo.astro';
 import skjema from '~/assets/produkter/brage/skjema.webp';
 import sporsmal from '~/assets/produkter/brage/sporsmal.webp';
 import skjemaer from '~/assets/produkter/brage/skjemaer.webp';
@@ -24,6 +25,8 @@ import arbeidsflyt from '~/assets/produkter/brage/arbeidsflyt.webp';
 
   <section class="hero">
     <div class="container">
+      <div class="hero__brand"><BrageLogo height={72} /></div>
+
       <h1 class="hero__headline hero__headline--page">
         <span data-nb="Skjemaene fylles ut." data-en="The forms fill themselves.">Skjemaene fylles ut.</span><br>
         <em data-nb="Dere godkjenner." data-en="You approve.">Dere godkjenner.</em>

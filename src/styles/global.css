@@ -425,6 +425,11 @@ p { margin: 0; }
 .hero { padding: clamp(var(--space-12), 2.5rem + 2vw, var(--space-16)) 0 var(--space-16); position: relative; overflow: hidden; }
 /* Which page this is, as a plain line above the headline */
 .hero__eyebrow { font-size: var(--text-md); font-weight: 600; color: var(--text-link); }
+/* Brage's logo above the headline, where the page or the section is about Brage */
+.brage-logo { display: block; max-width: 100%; }
+.hero__brand { color: var(--text-primary); margin-bottom: var(--space-8); }
+.hero__brand a { display: inline-block; color: inherit; }
+.spotlight__brand { color: var(--text-primary); margin-bottom: var(--space-6); }
 .hero__headline {
   font-size: var(--type-hero); font-weight: 700;
   letter-spacing: var(--tracking-display); line-height: 1.02;
