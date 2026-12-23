@@ -230,11 +230,7 @@ const faq = [
   .is-live .step.is-current { opacity: 1; visibility: visible; }
   .is-live .step h4 { margin-top: 0; }
 
-  /* With the upright drawing (phones, tablets in portrait) the caption rides along at the bottom
-     of the screen while the drawing scrolls by */
-  @media (max-width: 900px) {
-    .steps-panel.is-live { position: sticky; bottom: var(--space-4); z-index: 2; box-shadow: 0 8px 24px rgb(15 36 27 / 0.12); }
-  }
+  .scrolly.is-pinned .scrolly__pin { position: sticky; top: 88px; }
   @media (max-width: 640px) {
     .steps-panel.is-live { padding: var(--space-3) var(--space-4) var(--space-4); }
     .is-live .step { gap: var(--space-3); }
