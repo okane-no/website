@@ -1,0 +1,121 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+import CTA from '~/components/sections/CTA.astro';
+
+const services = [
+  { name: 'Skreddersydde fagsystemer', icon: 'app-window', href: '/services/software', text: 'Samle saker, dokumenter og frister på ett sted.' },
+  { name: 'AI-agenter', icon: 'file-search', href: '/services/agents', text: 'La en agent lese, kontrollere og foreslå svar.' },
+  { name: 'Integrasjoner', icon: 'arrows-exchange', href: '/integrations', text: 'Bruk de samme opplysningene på tvers av systemer.' },
+  { name: 'Nettbutikker', icon: 'shopping-bag', href: '/services/ecommerce', text: 'Koble salget til lager, betaling, frakt og regnskap.' },
+];
+
+const steps = [
+  { name: 'Nettbutikk', title: 'Kunden melder fra', text: 'Kunden åpner ordren i nettbutikken, velger varen og legger ved et bilde av skaden.' },
+  { name: 'AI-agent', title: 'Agenten finner fakta', text: 'Agenten henter kjøpsdatoen og oppsummerer kundens beskrivelse av skaden. Den sier fra hvis noe mangler.' },
+  { name: 'Fagsystem', title: 'Dere tar avgjørelsen', text: 'Saksbehandleren ser bildet, ordren og vilkårene side om side og godkjenner at kunden får en ny vare.' },
+  { name: 'Integrasjon', title: 'Lageret får beskjed', text: 'Lagersystemet mottar en ny plukkordre. Når pakken er sendt, får kunden sporingslenken i nettbutikken.' },
+];
+---
+
+<Layout
+  title="Tjenester – programvare, AI-agenter og integrasjoner · Okane"
+  description="Vi utvikler og drifter fagsystemer, AI-agenter, integrasjoner og nettbutikker. Se hvordan tjenestene kan fungere sammen fra første henvendelse til ferdig behandlet sak."
+  breadcrumbs={[{ name: 'Tjenester', path: '/services' }]}
+>
+  <Header />
+  <main>
+    <section class="hero service-hero">
+      <div class="container intro">
+        <div>
+          <div class="hero__eyebrow">Tjenester</div>
+          <h1 class="hero__headline hero__headline--page">Hva vil dere bygge?</h1>
+          <p class="hero__sub">Kanskje dere har en idé til en ny tjeneste, eller en oppgave som tar for mye tid. Vi utvikler programvaren sammen med dere og tar ansvar for drift og videreutvikling.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="services" data-umami-event-label="prosjekt">Fortell om prosjektet</a>
+            <a class="btn btn--secondary btn--lg" href="/showcase">Se prosjekter</a>
+          </div>
+        </div>
+        <nav aria-label="Tjenester">
+          {services.map(({name, icon, text, href}) => (
+            <a href={href} data-umami-event="nav-product" data-umami-event-location="services-overview" data-umami-event-label={name}>
+              <span class="symbol"><Icon name={`tabler:${icon}`} size={26} /></span>
+              <span><strong>{name}</strong>{text}</span>
+              <Icon name="tabler:arrow-right" size={22} />
+            </a>
+          ))}
+        </nav>
+      </div>
+    </section>
+
+    <section class="container example">
+      <div class="hero__eyebrow">Slik kan tjenestene brukes sammen</div>
+      <h2 class="block__title">Fra reklamasjon til ny vare</h2>
+      <p class="lead">En kunde har fått en skadet vare. Hvordan kan dere løse saken uten å be kunden gjenta seg eller registrere ordren på nytt?</p>
+      <ol>
+        {steps.map(({name, title, text}, i) => (
+          <li>
+            <div class="stage"><span>{i+1}</span>{name}</div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <CTA
+      title="Hvor skal vi begynne?"
+      text="Vi blir enige om hva den første versjonen skal gjøre, og gir dere en fastpris på utviklingen. Etter lansering kan vi drifte og videreutvikle løsningen på en månedlig avtale."
+      primary={{label: 'Ta kontakt', href: '/agents/form', event: 'prosjekt'}}
+      secondary={{label: 'Slik jobber vi →', href: '/how-we-work', event: 'slik-jobber-vi'}}
+    />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .intro { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 96px); }
+  .hero__sub { max-width: 29em; }
+  nav { border-bottom: 1px solid var(--border-default); }
+  nav a {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+    padding: 22px 0; border-top: 1px solid var(--border-default);
+    font-size: var(--text-base); font-weight: 400; color: var(--text-secondary); line-height: 1.45;
+  }
+  .symbol, .stage span { display: grid; place-items: center; border-radius: 50%; }
+  .symbol { width: 52px; height: 52px; background: var(--bg-canvas); color: var(--text-link); }
+  strong, h3 { font-size: var(--text-xl); letter-spacing: var(--tracking-tight); line-height: 1.2; }
+  strong { display: block; margin-bottom: 5px; color: var(--text-primary); }
+  nav a:is(:hover, :focus-visible) { text-decoration: none; }
+  nav a:is(:hover, :focus-visible) strong { color: var(--text-link); text-decoration: underline; text-underline-offset: 4px; }
+  nav a:is(:hover, :focus-visible) .symbol { color: var(--accent-fg); background: var(--accent-bg); }
+  .example { padding-block: clamp(48px, 6vw, 88px); }
+  h2 { margin: 12px 0 20px; }
+  .lead { max-width: 46em; font-size: var(--text-lg); }
+  p { color: var(--text-secondary); line-height: 1.55; }
+  ol { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .stage { display: flex; align-items: center; gap: 12px; color: var(--text-link); font-weight: 600; }
+  .stage span { width: 36px; height: 36px; background: var(--accent-soft-bg); }
+  .stage::after { content: ''; flex: 1; border-top: 1px dashed var(--border-default); margin-right: -16px; }
+  li:last-child .stage::after { display: none; }
+  h3 { margin: 20px 0 10px; }
+  @media (max-width: 1000px) {
+    .intro { grid-template-columns: 1fr; }
+    .hero__sub { max-width: 38em; }
+    ol { grid-template-columns: 1fr; margin-top: 32px; }
+    li { position: relative; padding-left: 50px; }
+    .stage span { position: absolute; left: 0; top: -5px; }
+    .stage::after { position: absolute; top: 36px; bottom: -18px; left: 18px; border-left: 1px dashed var(--border-default); }
+    h3 { margin: 6px 0; }
+  }
+  @media (max-width: 560px) {
+    nav a { padding: 18px 0; gap: 10px; font-size: var(--text-sm); }
+    strong { font-size: var(--text-md); }
+    .symbol { width: 38px; height: 38px; align-self: start; }
+    .symbol :global(svg) { width: 21px; }
+    .hero__cta { margin-top: 24px; }
+    .hero__cta a { flex-grow: 1; }
+  }
+</style>

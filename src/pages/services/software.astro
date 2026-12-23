@@ -14,7 +14,7 @@ import CTA from '~/components/sections/CTA.astro';
 
 const title = 'Skreddersydde fagsystemer';
 const description = 'Vi bygger fagsystemer som samler dokumenter, frister og godkjenninger på ett sted. Se hvordan en sak kan gå fra mottak til godkjenning.';
-const path = '/services/custom-software';
+const path = '/services/software';
 const projects = [
   {
     name: 'Brage',
@@ -81,7 +81,7 @@ const faq = [
 <Layout
   title={title + ' · Okane'}
   description={description}
-  breadcrumbs={[{ name: title, path }]}
+  breadcrumbs={[{ name: 'Tjenester', path: '/services' }, { name: title, path }]}
   schema={[{ '@type': 'Service', name: title, description, url: new URL(path, Astro.site).href, provider: { '@id': 'https://okane.no/#org' } }]}
 >
   <Header />
@@ -89,7 +89,7 @@ const faq = [
     <section class="hero service-hero">
       <div class="container split">
         <div>
-          <a class="hero__eyebrow" href="/#tjenester">← Tjenester</a>
+          <a class="hero__eyebrow" href="/services">← Tjenester</a>
           <h1 class="hero__headline hero__headline--page">{title}</h1>
           <p class="hero__sub">Ligger dokumentene i e-posten, fristene i et regneark og godkjenningen i en chat? Vi bygger et fagsystem der alle som jobber med saken, ser hva som er gjort og hvem som tar neste steg.</p>
           <div class="hero__cta">

@@ -30,7 +30,7 @@ const faq = [
 <Layout
   title="Systemintegrasjon: ERP, regnskap og Altinn · Okane"
   description="Vi kobler AI-agentene og resten av systemene deres sammen: Altinn, Tripletex, Fiken, PowerOffice, Visma og SharePoint. Forslag med pris før oppstart."
-  breadcrumbs={[{ name: 'Integrasjoner', path: '/integrations' }]}
+  breadcrumbs={[{ name: 'Tjenester', path: '/services' }, { name: 'Integrasjoner', path: '/integrations' }]}
   schema={[{"@type": "Service", "@id": "https://okane.no/integrations#service", "name": "Systemintegrasjon", "serviceType": "Systemintegrasjon", "url": "https://okane.no/integrations", "description": "Integrasjoner mot Altinn, regnskap, ERP og betaling, bygget og driftet av Okane.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
   <Header ctaLabel="Be om pris og plan" ctaHref="/agents/form" ctaEvent="pris-og-plan" />
@@ -38,7 +38,7 @@ const faq = [
   <section class="hero">
     <div class="container">
       <div class="hero__eyebrow">
-        <a href="/agents#tjenester" data-nb="Tjenester" data-en="Services">Tjenester</a>
+        <a href="/services" data-nb="Tjenester" data-en="Services">Tjenester</a>
       </div>
 
       <h1 class="hero__headline hero__headline--page">

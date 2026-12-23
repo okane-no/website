@@ -23,7 +23,7 @@ const examples = [
     icon: 'mail-forward',
     title: 'Følg opp en henvendelse',
     text: 'En reklamasjon kommer på e-post. Agenten slår opp ordren, knytter bildene til saken og foreslår hva dere må spørre kunden om før saken kan behandles.',
-    href: '/services/custom-software',
+    href: '/services/software',
     link: 'Se et eksempel på saksbehandling',
   },
   {
@@ -69,10 +69,10 @@ const faq = [
 <Layout
   title="AI-agenter for norske virksomheter · Okane"
   description={description}
-  breadcrumbs={[{ name: 'AI-agenter', path: '/agents' }]}
+  breadcrumbs={[{ name: 'Tjenester', path: '/services' }, { name: 'AI-agenter', path: '/services/agents' }]}
   schema={[{
-    '@type': 'Service', '@id': 'https://okane.no/agents#service', name: 'AI-agenter',
-    serviceType: 'Utvikling av AI-agenter', url: 'https://okane.no/agents', description,
+    '@type': 'Service', '@id': 'https://okane.no/services/agents#service', name: 'AI-agenter',
+    serviceType: 'Utvikling av AI-agenter', url: 'https://okane.no/services/agents', description,
     provider: { '@id': 'https://okane.no/#org' }, areaServed: { '@type': 'Country', name: 'Norge' },
   }]}
 >
@@ -81,7 +81,7 @@ const faq = [
     <section class="intro service-hero">
       <div class="container split">
         <div>
-          <a href="/#tjenester">← Tjenester</a>
+          <a href="/services">← Tjenester</a>
           <h1>La en AI-agent ta <em>rutinearbeidet.</em></h1>
           <p>Vi bygger agenter som leser dokumenter, sjekker tall og følger opp saker i systemene dere bruker. Dere bestemmer hva agenten kan gjøre selv, og når den skal spørre en kollega.</p>
           <div class="hero__cta">

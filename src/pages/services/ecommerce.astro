@@ -38,7 +38,7 @@ const faq = [
 <Layout
   title="Agentisk nettbutikk på Vendure, med Vipps, Bring og Fiken · Okane"
   description="Nettbutikken som driver seg selv: Vendure med handleassistent, prisforslag og produktdata fra leverandørene, og Vipps, Bring, Fiken og Brønnøysundregistrene koblet til fra start."
-  breadcrumbs={[{ name: 'Nettbutikk', path: '/services/ecommerce' }]}
+  breadcrumbs={[{ name: 'Tjenester', path: '/services' }, { name: 'Nettbutikk', path: '/services/ecommerce' }]}
   schema={[{"@type": "Service", "@id": "https://okane.no/services/ecommerce#service", "name": "Agentisk nettbutikk", "serviceType": "Utvikling og drift av nettbutikk", "url": "https://okane.no/services/ecommerce", "description": "Nettbutikker på Vendure med AI-agenter og norske integrasjoner (Vipps MobilePay, Bring, Fiken, Brønnøysundregistrene), bygget og driftet av Okane.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
   <Header ctaLabel="Fortell om butikken" ctaHref="/agents/form" ctaEvent="nettbutikk" />
@@ -46,7 +46,7 @@ const faq = [
   <section class="hero">
     <div class="container">
       <div class="hero__eyebrow">
-        <a href="/agents#tjenester">Tjenester</a>
+        <a href="/services">Tjenester</a>
       </div>
 
       <h1 class="hero__headline hero__headline--page">
