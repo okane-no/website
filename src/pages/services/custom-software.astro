@@ -1,4 +1,10 @@
 ---
+import { Image } from 'astro:assets';
+import Zoom from '~/components/ui/Zoom.astro';
+import brage from '~/assets/produkter/brage/skjema.webp';
+import borderly from '~/assets/prosjekter/borderly.webp';
+import ems from '~/assets/prosjekter/peakpower/ems.webp';
+import foreningskassa from '~/assets/prosjekter/foreningskassa.webp';
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
@@ -13,26 +19,34 @@ const projects = [
   {
     name: 'Brage',
     area: 'Rapportering til Altinn',
-    icon: 'file-search',
+    id: 'brage',
+    image: brage,
+    alt: 'Aksjekapital og aksjer i Brage, med agentens oppsummering ved siden av skjemaet.',
     text: 'Brage fyller ut Altinn-skjemaer fra virksomhetens egne dokumenter. Saksbehandleren kan se hvor hvert tall kommer fra og godkjenne skjemaet før innsending.',
     href: '/agents/brage',
   },
   {
     name: 'Borderly',
     area: 'Transport og toll',
-    icon: 'truck',
+    id: 'borderly',
+    image: borderly,
+    alt: 'Borderly viser en planlagt grensepassering på Svinesund og de fire sendingene i manifestet.',
     text: 'Transportører og speditører samler opplysninger om kjøretøy og sendinger i ett manifest. De kan sende inn opplysningene til Tolletaten via Digitoll og følge status frem til grensepassering.',
   },
   {
     name: 'Peakpower EMS',
     area: 'Energi og lading',
-    icon: 'battery-charging',
-    text: 'Kan alle kjøretøyene på depotet lades i løpet av natten? Peakpower EMS beregner ladebehovet og viser hvor stort batteri som trengs for å holde effektuttaket innenfor det strømnettet tåler.',
+    id: 'peakpower-ems',
+    image: ems,
+    alt: 'Simulert lading på Depot Øst i Peakpower EMS. Grafen viser planlagt lading og effektuttak mot nettgrensen.',
+    text: 'Kan alle kjøretøyene på depotet lades i løpet av natten? Peakpower EMS beregner ladebehovet og nødvendig batterikapasitet. I simuleringen kan dere følge strømforbruket time for time og se når batteriet avlaster nettet.',
   },
   {
     name: 'Foreningskassa',
     area: 'Medlemskontingent',
-    icon: 'users-group',
+    id: 'foreningskassa',
+    image: foreningskassa,
+    alt: 'Foreningskassa viser hvor mye av medlemskontingenten som er betalt, og hvor mye som gjenstår.',
     text: 'Kassereren kan sende kontingentkrav til hele foreningen i én omgang. Foreningskassa kobler innbetalinger med KID til riktig faktura og sender påminnelser til dem som ikke har betalt.',
   },
 ];
@@ -106,23 +120,31 @@ const faq = [
       </div>
     </section>
 
-    <section class="block projects" id="prosjekter">
+    <section class="projects" id="prosjekter">
       <div class="container">
         <h2 class="block__title">Fagsystemer vi bygger</h2>
-        <div class="project-grid">
-          {projects.map(({ name, area, icon, text, href }) => (
-            <article>
-              <div class="area"><Icon name={`tabler:${icon}`} size={24} /> {area}</div>
+        <nav aria-label="Gå til fagsystem">
+          {projects.map(({ name, id }) => <a href={`#${id}`}>{name} ↓</a>)}
+        </nav>
+        {projects.map(({ name, id, area, image, alt, text, href }) => (
+          <section class="project" id={id}>
+            <div>
+              <span class="area">{area}</span>
               <h3>{name}</h3>
               <p>{text}</p>
               {href && (
                 <a href={href} data-umami-event="nav-product" data-umami-event-location="fagsystemer" data-umami-event-label="brage">Les om {name} →</a>
               )}
-            </article>
-          ))}
-        </div>
+            </div>
+            <figure class="preview__body--shot">
+              <Image src={image} alt={alt} widths={[480, 800, 1280, 2000]} sizes="(max-width: 880px) 96vw, (max-width: 1280px) 54vw, 680px" quality={88} />
+              <figcaption>Eksempeldata <span><Icon name="tabler:zoom-in" size={16} /> Velg bildet for å forstørre</span></figcaption>
+            </figure>
+          </section>
+        ))}
       </div>
     </section>
+    <Zoom />
 
     <section class="block" id="arbeidsflyt">
       <div class="container">
@@ -198,14 +220,25 @@ const faq = [
   .owner { justify-content: space-between; border-top: 1px solid var(--border-subtle); margin: 18px 0; padding-top: 14px; }
   .demo button { width: 100%; }
   .demo [hidden] { display: none; }
-  #arbeidsflyt, #prosjekter { scroll-margin-top: 65px; }
-  .projects { background: var(--bg-subtle); }
-  .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
-  .project-grid article { padding: clamp(20px, 3vw, 36px); border: 1px solid var(--border-subtle); border-radius: 16px; background: var(--bg-canvas); }
-  .area { display: flex; align-items: center; gap: 10px; color: var(--text-link); font-size: var(--text-sm); font-weight: 600; }
-  .project-grid a { display: inline-block; font-weight: 600; margin-top: 16px; }
-  @media (max-width: 720px) {
-    .project-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
+  #arbeidsflyt, #prosjekter, .project { scroll-margin-top: 65px; }
+  .projects { padding-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--border-subtle); }
+  .projects nav { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 20px 0 28px; }
+  .projects a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  .project { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 6%; padding-block: clamp(40px, 5vw, 72px); border-top: 1px solid var(--border-default); }
+  .area { font-size: var(--text-sm); font-weight: 600; color: var(--text-link); }
+  .project h3 { font-size: clamp(30px, 3.5vw, 46px); margin: 8px 0 16px; }
+  .project p { line-height: 1.65; color: var(--text-secondary); }
+  .project a { margin-top: 12px; }
+  figure img { border: 1px solid var(--border-subtle); border-radius: 12px; box-shadow: var(--shadow-lg); }
+  figcaption, figcaption span { display: flex; align-items: center; gap: 6px; }
+  figcaption { justify-content: space-between; flex-wrap: wrap; margin-top: 16px; font-size: var(--text-xs); color: var(--text-tertiary); }
+  @media (min-width: 881px) {
+    .project:nth-of-type(even) { grid-template-columns: 3fr 2fr; }
+    .project:nth-of-type(even) figure { order: -1; }
+  }
+  @media (max-width: 880px) {
+    .project { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .projects nav { gap: 0 16px; font-size: var(--text-sm); }
   }
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 36px; }
   article { border-top: 1px solid var(--border-default); padding-top: 24px; }
