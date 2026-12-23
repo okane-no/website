@@ -430,6 +430,7 @@ p { margin: 0; }
 }
 
 /* Hero */
+.service-hero { background: linear-gradient(115deg, var(--bg-app) 35%, var(--accent-soft-bg)); }
 .hero { padding: clamp(var(--space-12), 2.5rem + 2vw, var(--space-16)) 0 var(--space-16); position: relative; overflow: hidden; }
 /* Which page this is, as a plain line above the headline */
 .hero__eyebrow { font-size: var(--text-md); font-weight: 600; color: var(--text-link); }

@@ -78,14 +78,14 @@ const faq = [
 >
   <Header />
   <main>
-    <section class="intro">
+    <section class="intro service-hero">
       <div class="container split">
         <div>
           <a href="/#tjenester">← Tjenester</a>
           <h1>La en AI-agent ta <em>rutinearbeidet.</em></h1>
           <p>Vi bygger agenter som leser dokumenter, sjekker tall og følger opp saker i systemene dere bruker. Dere bestemmer hva agenten kan gjøre selv, og når den skal spørre en kollega.</p>
           <div class="hero__cta">
-            <a class="btn btn--lg" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="automatisering">Beskriv oppgaven</a>
+            <a class="btn btn--primary btn--lg" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="automatisering">Beskriv oppgaven</a>
             <a href="#tjenester">Se flere eksempler ↓</a>
           </div>
         </div>
@@ -178,13 +178,11 @@ const faq = [
 
 <style>
   .split { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 7%; }
-  .intro { background: radial-gradient(ellipse at 85% 85%, #235b45, transparent 58%), #0b2b22; color: #fbfcfa; padding-block: clamp(48px, 6vw, 88px); }
-  .intro a { color: #c6efb6; }
+  .intro { padding-block: clamp(48px, 6vw, 88px); }
   h1 { margin-block: 24px; font-size: clamp(42px, 5.3vw, 68px); line-height: 1.03; font-weight: 650; letter-spacing: -.05em; }
-  em { display: block; color: #c6efb6; font: italic 1.08em/1.08 Georgia, serif; }
-  .intro .split > div > p { max-width: 30em; font-size: var(--type-lede); line-height: 1.55; color: #d9e7de; }
-  .intro .btn { background: #c6efb6; color: #0b2b22; border-radius: 8px; }
-  .intro .btn:hover { background: #ddffd0; }
+  em { display: block; color: var(--text-link); font: italic 1.08em/1.08 Georgia, serif; }
+  .intro .split > div > p { max-width: 30em; font-size: var(--type-lede); line-height: 1.55; color: var(--text-secondary); }
+  .intro .btn { border-radius: 8px; }
   .hero__cta { align-items: center; gap: 8px 24px; margin-top: 28px; }
   a { font-weight: 600; }
   .hero__cta a, article a, .proof-section a { display: inline-flex; align-items: center; min-height: 44px; }
