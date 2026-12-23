@@ -91,9 +91,6 @@ const faq = [
     <section class="projects" id="prosjekter">
       <div class="container">
         <h2 class="block__title">Produkter vi har utviklet</h2>
-        <nav aria-label="Gå til produkt">
-          {projects.map(({ name, id }) => <a href={`#${id}`}>{name} ↓</a>)}
-        </nav>
         {projects.map(({ name, id, area, image, alt, text, href }) => (
           <section class="project" id={id}>
             <div>
@@ -106,7 +103,6 @@ const faq = [
             </div>
             <figure class="preview__body--shot">
               <Image src={image} alt={alt} widths={[480, 800, 1280, 2000]} sizes="(max-width: 880px) 96vw, (max-width: 1280px) 54vw, 680px" quality={88} />
-              <figcaption>Eksempeldata</figcaption>
             </figure>
           </section>
         ))}
@@ -149,7 +145,7 @@ const faq = [
   .operations p + p { margin-top: 18px; }
   #arbeidsflyt, #prosjekter, .project { scroll-margin-top: 65px; }
   .projects { padding-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--border-subtle); }
-  .projects nav { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 20px 0 28px; }
+  .projects h2 { margin-bottom: 32px; }
   .projects a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
   .project { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 6%; padding-block: clamp(40px, 5vw, 72px); border-top: 1px solid var(--border-default); }
   .area { font-size: var(--text-sm); font-weight: 600; color: var(--text-link); }
@@ -157,14 +153,12 @@ const faq = [
   .project p { line-height: 1.65; color: var(--text-secondary); }
   .project a { margin-top: 12px; }
   figure img { border: 1px solid var(--border-subtle); border-radius: 12px; box-shadow: var(--shadow-lg); }
-  figcaption { margin-top: 16px; font-size: var(--text-xs); color: var(--text-tertiary); }
   @media (min-width: 881px) {
     .project:nth-of-type(even) { grid-template-columns: 3fr 2fr; }
     .project:nth-of-type(even) figure { order: -1; }
   }
   @media (max-width: 880px) {
     .project, .split, .operations .split, ol { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .projects nav { gap: 0 16px; font-size: var(--text-sm); }
     .hero, section.block { padding-block: 40px; }
     h1 { font-size: clamp(1.85rem, 9.2vw, 3.5rem); }
     .hero__sub, .hero__cta { margin-top: 18px; }
