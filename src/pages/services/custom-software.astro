@@ -1,0 +1,168 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+import FAQ from '~/components/sections/FAQ.astro';
+import CTA from '~/components/sections/CTA.astro';
+
+const title = 'Skreddersydde fagsystemer';
+const description = 'Vi bygger fagsystemer som samler dokumenter, frister og godkjenninger på ett sted. Se hvordan en sak kan gå fra mottak til godkjenning.';
+const path = '/services/custom-software';
+const stages = [
+  { status: 'Mottatt', owner: 'Kundeservice', note: 'En kunde har meldt en feil på en leveranse. Ordrebekreftelsen og bildene følger saken.', action: 'Send til vurdering' },
+  { status: 'Til vurdering', owner: 'Fagansvarlig', note: 'Bildene viser en transportskade. Fagansvarlig foreslår å sende en ny vare til kunden.', action: 'Be om godkjenning' },
+  { status: 'Til godkjenning', owner: 'Teamleder', note: 'Teamlederen har fått forslaget og kan kontrollere bildene og ordren før ny levering.', action: 'Godkjenn ny levering' },
+  { status: 'Godkjent', owner: 'Lager', note: 'Lageret har fått beskjed om å sende en ny vare. Kundeservice kan se hvem som godkjente leveringen.', action: 'Prøv på nytt' },
+];
+
+const faq = [
+  {
+    q: 'Må vi bytte ut systemene vi har?',
+    a: 'Ofte holder det å bygge det som mangler mellom systemene. Vi undersøker hvilke data vi kan hente og oppdatere i for eksempel ordresystemet, regnskapet eller arkivet. <a href="/integrations">Les om integrasjoner</a>.',
+  },
+  {
+    q: 'Hva trenger dere fra oss for å komme i gang?',
+    a: 'Vis oss en typisk oppgave og gjerne et eksempel på noe som går utenom rutinene. Bruk anonymiserte eksempler. Sammen med dem som gjør jobben, finner vi ut hva den første versjonen må kunne.',
+  },
+  {
+    q: 'Hvordan avtaler vi pris?',
+    a: 'Vi beskriver hva som skal være med i leveransen, hvilke systemer vi skal koble til og hvordan dere kan teste resultatet. Dere får en fastpris før vi starter. Ønsker dere å utvide omfanget, avtaler vi prisen for endringen først.',
+  },
+  {
+    q: 'Hvem følger opp etter lansering?',
+    a: 'Vi tilbyr en månedlig avtale for drift og videreutvikling. Vi overvåker fagsystemet og følger opp feil. Dere er med på å prioritere forbedringene.',
+  },
+];
+---
+
+<Layout
+  title={title + ' · Okane'}
+  description={description}
+  breadcrumbs={[{ name: title, path }]}
+  schema={[{ '@type': 'Service', name: title, description, url: new URL(path, Astro.site).href, provider: { '@id': 'https://okane.no/#org' } }]}
+>
+  <Header />
+  <main>
+    <section class="hero">
+      <div class="container split">
+        <div>
+          <a class="hero__eyebrow" href="/#tjenester">← Tjenester</a>
+          <h1 class="hero__headline hero__headline--page">{title}</h1>
+          <p class="hero__sub">Ligger dokumentene i e-posten, fristene i et regneark og godkjenningen i en chat? Vi bygger et fagsystem der alle som jobber med saken, ser hva som er gjort og hvem som tar neste steg.</p>
+          <div class="hero__cta">
+            <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="fagsystemer">Fortell om oppgaven</a>
+            <a href="#arbeidsflyt" class="btn btn--secondary btn--lg">Se hvordan det fungerer ↓</a>
+          </div>
+        </div>
+        <aside aria-label="Eksempel på saksbehandling">
+          <div class="demo">
+            <div class="bar"><Icon name="tabler:folder" size={21} /> Eksempelsak #1042</div>
+            <h2>Skadet vare ved levering</h2>
+            <div class="files"><Icon name="tabler:paperclip" size={18} /> Ordrebekreftelse og to bilder</div>
+            <div aria-live="polite" aria-atomic="true">
+              {stages.map((stage, i) => (
+                <div class="stage" hidden={i !== 0} data-action={stage.action}>
+                  <div class="progress" aria-hidden="true">
+                    {stages.map((_, j) => <span class:list={{ active: j <= i }} />)}
+                  </div>
+                  <strong>{i + 1} av {stages.length} · {stage.status}</strong>
+                  <p>{stage.note}</p>
+                  <div class="owner">Ansvarlig <b>{stage.owner}</b></div>
+                </div>
+              ))}
+            </div>
+            <button type="button" class="btn btn--primary btn--lg" id="next-stage" hidden>{stages[0].action}</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" id="arbeidsflyt">
+      <div class="container">
+        <h2 class="block__title">Fra innboks til avgjørelse</h2>
+        <div class="steps">
+          <article>
+            <Icon name="tabler:inbox" size={30} />
+            <h3>Samle det som hører sammen</h3>
+            <p>Når en henvendelse kommer inn, kan systemet slå opp kunden, hente ordren og legge ved dokumentene. Saksbehandleren slipper å lete i flere systemer.</p>
+          </article>
+          <article>
+            <Icon name="tabler:calendar-clock" size={30} />
+            <h3>Se hva som haster</h3>
+            <p>Den enkelte ser sine egne oppgaver og frister. Teamlederen kan finne saker som mangler en ansvarlig, og fordele dem før fristen går ut.</p>
+          </article>
+          <article>
+            <Icon name="tabler:checks" size={30} />
+            <h3>Følg opp avgjørelsen</h3>
+            <p>Dere bestemmer hvem som kan godkjenne hva. Systemet registrerer avgjørelsen og kan sende en oppgave videre til riktig avdeling eller oppdatere ordren direkte.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block pilot">
+      <div class="container split">
+        <h2 class="block__title">Vi starter med én arbeidsflyt</h2>
+        <div>
+          <p class="block__sub">Dere viser oss hvordan dere løser oppgaven i dag. Vi avtaler omfang og fastpris, og bygger en første versjon som fagfolkene deres prøver ut. Hva skjer for eksempel hvis kunden mangler et vedlegg, eller den som skal godkjenne, er på ferie?</p>
+          <a href="/how-we-work">Slik bygger og tester vi programvare →</a>
+        </div>
+      </div>
+    </section>
+    <FAQ title="Spørsmål om fagsystemer" items={faq} />
+    <CTA
+      title="Hvor stopper arbeidet opp?"
+      text="Fortell oss hva som tar tid, og hvilke systemer dere bruker i dag. Vi svarer innen en arbeidsdag."
+      primary={{ label: 'Ta kontakt', href: '/agents/form', event: 'fagsystemer' }}
+    />
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#next-stage');
+  const steps = document.querySelectorAll<HTMLElement>('.demo .stage');
+  if (button && steps.length) {
+    let index = 0;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      steps[index].hidden = true;
+      index = (index + 1) % steps.length;
+      steps[index].hidden = false;
+      button.textContent = steps[index].dataset.action ?? '';
+    });
+  }
+</script>
+
+<style>
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 6%; }
+  .hero { background: linear-gradient(115deg, var(--bg-app) 35%, var(--accent-soft-bg)); }
+  .hero__cta { margin-top: 28px; }
+  .btn { white-space: normal; height: auto; min-height: 48px; padding: 10px 18px; text-align: center; }
+  .demo { border: 1px solid var(--border-subtle); border-radius: 18px; padding: clamp(18px, 3vw, 34px); background: var(--bg-canvas); box-shadow: var(--shadow-xl); }
+  .bar, .files, .owner { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: var(--text-sm); }
+  .bar, .stage strong, article :global(svg) { color: var(--text-link); }
+  .bar, .pilot a { font-weight: 600; }
+  .demo h2, h3 { font-size: var(--type-card); line-height: 1.2; letter-spacing: -.025em; font-weight: 700; margin: 18px 0 10px; }
+  .progress { display: flex; gap: 5px; margin: 26px 0 14px; }
+  .progress span { height: 5px; flex: 1; background: var(--border-subtle); border-radius: 4px; }
+  .progress .active { background: var(--accent-bg); }
+  .stage p, article p { color: var(--text-secondary); margin-top: 10px; }
+  .owner { justify-content: space-between; border-top: 1px solid var(--border-subtle); margin: 18px 0; padding-top: 14px; }
+  .demo button { width: 100%; }
+  .demo [hidden] { display: none; }
+  #arbeidsflyt { scroll-margin-top: 64px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 36px; }
+  article { border-top: 1px solid var(--border-default); padding-top: 24px; }
+  .pilot { background: var(--bg-subtle); }
+  .pilot a { display: inline-block; margin-top: 20px; }
+  @media (max-width: 880px) {
+    .split, .steps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .hero, section.block { padding-block: 40px; }
+    .hero__sub, .hero__cta { margin-top: 18px; }
+  }
+  @media (max-width: 520px) {
+    .hero__cta a { width: 100%; }
+  }
+</style>
