@@ -1,20 +1,22 @@
 # Okane
 
-> Okane AS (organisasjonsnummer 938 401 934, Tønsberg) bygger og drifter AI-agenter for norske virksomheter. Hver agent er laget for ett fagområde, oppgir kilden for svarene sine, og kan kjøre i kundens egen sky, på egne servere eller på språkmodeller driftet i Norge.
+> Okane AS (organisasjonsnummer 938 401 934, Tønsberg) utvikler programvare og AI-agenter sammen med kundene. Vi bygger til fastpris og tilbyr drift og videreutvikling på en månedlig avtale.
 
-## AI-agenter
+- [Slik jobber vi](https://okane.no/how-we-work): utvikling til fastpris, drift og videreutvikling.
+
+## [Prosjekter](https://okane.no/projects)
 
 - [Brage](https://okane.no/agents/brage): fyller ut offentlige skjema i Altinn, som aksjonærregisteroppgaven, fra virksomhetens egne dokumenter, med kilde på hvert felt. En saksbehandler godkjenner før noe sendes inn.
 - [Brage: privat språkmodell på egne dokumenter](https://okane.no/agents/brage/private-ai): spørsmål og svar på dokumenter i SharePoint og filområder, med kilde til hver påstand. Hver person får bare svar fra dokumenter Entra ID-gruppene gir tilgang til.
-- [Slik bygger vi AI-agenter](https://okane.no/agents): agenter for kundens eget fagområde, koblet til systemene de allerede bruker.
 
-## Plattform
+## [Tjenester](https://okane.no/services)
 
-- [NAIP, Norwegian AI Platform](https://okane.no/services/naip): åpne språkmodeller bak et OpenAI-kompatibelt API, driftet i Norge av et norsk selskap. Agentene kan kjøre på den.
+- [Produktutvikling](https://okane.no/services/software): utvikling av digitale tjenester og interne verktøy fra første skisse til lansering og drift.
+- [AI-transformasjon](https://okane.no/services/ai): kartlegging, utprøving og innføring av AI i arbeidsprosesser, fra dokumentsøk til AI-agenter.
 
 ## Nettbutikk
 
-- [Agentisk nettbutikk](https://okane.no/services/ecommerce): nettbutikker på Vendure med handleassistent, prisforslag som en person godkjenner og produktdata fra leverandører og produsenter, og Vipps MobilePay, Bring, Fiken og Brønnøysundregistrene koblet til fra start. PeakPower.no kjører på den.
+- [Nettbutikk](https://okane.no/services/ecommerce): utvikling og drift av nettbutikker på Vendure og Shopify, med produktdata, betaling, frakt og regnskap.
 
 ## Integrasjoner
 

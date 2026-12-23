@@ -29,29 +29,19 @@ const faq = [
 
 <Layout
   title="Systemintegrasjon: ERP, regnskap og Altinn · Okane"
-  description="Vi kobler AI-agentene og resten av systemene deres sammen: Altinn, Tripletex, Fiken, PowerOffice, Visma og SharePoint. Forslag med pris før oppstart."
-  breadcrumbs={[{ name: 'Integrasjoner', path: '/integrations' }]}
+  description="Unngå dobbeltføring med integrasjoner mellom nettbutikk, regnskap, ERP og Altinn. Forslag med pris før oppstart."
+  breadcrumbs={[{ name: 'Tjenester', path: '/services' }, { name: 'Integrasjoner', path: '/integrations' }]}
   schema={[{"@type": "Service", "@id": "https://okane.no/integrations#service", "name": "Systemintegrasjon", "serviceType": "Systemintegrasjon", "url": "https://okane.no/integrations", "description": "Integrasjoner mot Altinn, regnskap, ERP og betaling, bygget og driftet av Okane.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
-  <Header ctaLabel="Be om pris og plan" ctaHref="/agents/form" ctaEvent="pris-og-plan" />
-
-  <section class="hero">
+  <Header />
+  <main>
+  <section class="hero service-hero">
     <div class="container">
-      <div class="hero__eyebrow">
-        <a href="/agents#tjenester" data-nb="Tjenester" data-en="Services">Tjenester</a>
-      </div>
-
-      <h1 class="hero__headline hero__headline--page">
-        <span>Slutt på</span><br>
-        <em>dobbeltføring.</em>
-      </h1>
-
-      <p class="hero__sub">
-        Vi kobler agentene og resten av systemene deres sammen, så data flyter automatisk dit de skal. Altinn er spesialfeltet vårt: Altinn Meldinger henter meldingene, og Brage sender inn skjema med systembruker. Begge drifter vi selv.
-      </p>
-
+      <div class="hero__eyebrow"><a href="/services">← Tjenester</a> · Integrasjoner</div>
+      <h1 class="hero__headline hero__headline--page">Registrer opplysningene én gang</h1>
+      <p class="hero__sub">Når en kunde bestiller i nettbutikken, kan lageret få en plukkliste og regnskapet få salget automatisk. Vi kobler sammen systemene dere bruker og følger med på at overføringene går som de skal.</p>
       <div class="hero__cta">
-        <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
+        <a href="/contact" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
         <a href="/integrations/altinn/correspondence" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="se-altinn-meldinger">Se Altinn Meldinger</a>
       </div>
     </div>
@@ -61,9 +51,9 @@ const faq = [
     <div class="container">
       <header class="block__header reveal">
         <div class="block__sub-wrap">
-          <h2 class="block__title">Data dit de skal.<br>Av seg selv.</h2>
+          <h2 class="block__title">Hva kan dere koble sammen?</h2>
           <p class="block__sub">
-            Hver manuell overføring er en feilkilde og en flaskehals. Vi fjerner dem, én integrasjon om gangen.
+            Start med det dere kopierer oftest. Vi avklarer hvor opplysningene skal hentes fra, hvem som trenger dem og hva som skal skje når noe mangler.
           </p>
         </div>
       </header>
@@ -106,14 +96,15 @@ const faq = [
   />
 
 
-  <FAQ title="Spørsmål om integrasjoner." sub="Det vi oftest får spørsmål om før en integrasjon. Lurer dere på noe annet, er det bare å spørre." items={faq} />
+  <FAQ title="Spørsmål om integrasjoner" items={faq} />
 
   <CTA
-    title="Hvilke systemer krangler hos dere?"
-    text="Fortell oss hvor data i dag flyttes for hånd, så svarer vi med hvordan vi ville automatisert det."
-    primary={{ label: 'Be om pris og plan', href: '/agents/form', event: 'pris-og-plan' }}
+    title="Hvor fører dere de samme tallene to ganger?"
+    text="Send oss navnene på systemene og et eksempel på hva dere flytter mellom dem. Vi ser på hvilke koblinger som finnes og hva som må bygges."
+    primary={{ label: 'Be om pris og plan', href: '/contact', event: 'pris-og-plan' }}
     secondary={{ label: 'Les om Altinn Meldinger', href: '/integrations/altinn/correspondence', event: 'se-altinn-integrasjon' }}
   />
 
+  </main>
   <Footer />
 </Layout>

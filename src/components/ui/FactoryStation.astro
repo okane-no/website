@@ -1,0 +1,76 @@
+---
+interface Props { step: number }
+const { step } = Astro.props;
+---
+<g class="station">
+  <path d="M14 179 120 232 226 179 120 126Z" fill="#194c39" opacity=".13" stroke="none"/>
+  <path d="M20 160v15l100 50 100 -50v-15" fill="#a6cfb1"/>
+  <path d="M120 210v15l100 -50v-15" fill="#327453"/>
+  <path d="M20 160 120 110 220 160 120 210Z" fill="#e2f3df"/>
+  <path d="M41 160 120 120 199 160 120 200Z" stroke-opacity=".35"/>
+  <path d="M37 176l4 2m6 3 4 2m6 3 4 2" stroke-width="3"/>
+  <path d="M173 191l30 -15" stroke="#cbffbe" stroke-width="3"/>
+  <path d="M49 158l85 27 52 -26 -86 -26Z" fill="#174431" stroke="none" opacity=".16"/>
+  <g class="panel">
+    <g transform="matrix(1 .32 0 1 51 20)">
+      <rect x="6" y="-4" width="124" height="124" rx="9" fill="#80b397"/>
+      <rect width="124" height="124" rx="9" fill={step === 3 ? '#184a3b' : '#fbfff7'} />
+      <path d="M0 24h124" stroke={step === 3 ? '#8fbea2' : '#143e30'}/>
+      {[13,23,33].map(x => <circle cx={x} cy="12" r="2.6" fill={x === 13 ? '#ffcb72' : '#a1d5ad'} stroke="none"/>)}
+      {step === 1 && [43,69,95].map((y,i) => (
+        <g transform={`translate(17 ${y})`}>
+          <rect width="13" height="13" rx="3" fill="#c8edc5"/>
+          <path class="draw" pathLength="1" d="M3 6l3 3 6 -7"/>
+          <path d={`M26 4h${i===1 ? 42 : 58}`} stroke-width="5"/>
+          <path d="M26 12h34" stroke="#87a894" stroke-width="3"/>
+        </g>
+      ))}
+      {step === 2 && (
+        <g>
+          <path class="draw" pathLength="1" d="M61 52v18M23 94V70h76v24M61 70v24" stroke-width="3"/>
+          <rect x="39" y="37" width="44" height="20" rx="5" fill="#ffda87"/>
+          {[12,50,88].map(x => <rect x={x} y="87" width="22" height="20" rx="4" fill="#a1d5ad"/>)}
+        </g>
+      )}
+      {step === 3 && (
+        <g stroke-width="5">
+          <path class="draw" pathLength="1" d="M16 41h19m10 0h40M29 57h32M29 73h17M16 105h9" stroke="#ffe09b"/>
+          <path class="draw" pathLength="1" d="M71 57h26M56 73h31M29 89h54" stroke="#abefbe"/>
+        </g>
+      )}
+      {step === 4 && (
+        <g>
+          <rect x="14" y="38" width="96" height="37" rx="4" fill="#c6e9cc"/>
+          <path d="M24 64l17 -12 17 9 17 -14 22 8" stroke-width="3"/>
+          <path d="M17 89h51M17 101h34" stroke-width="6" stroke="#487a61"/>
+        </g>
+      )}
+    </g>
+    {step === 1 && (
+      <g transform="translate(189 77) rotate(31)">
+        <rect x="-8" y="-9" width="16" height="85" rx="4" fill="#ffd17c"/>
+        <path d="M-8 74 0 94 8 74Z" fill="#fff4cd"/>
+        <path d="M0 13V73M-8 4H8M0 94v-7" stroke-width="3"/>
+      </g>
+    )}
+    {step === 2 && <path d="M162 120l10 48 10 -15 14 16 9 -8 -15 -16 17 -6Z" fill="#ffda87"/>}
+    {step === 3 && (
+      <g transform="translate(171 150)">
+        <rect x="-34" y="-22" width="68" height="44" rx="9" fill="#ffda87"/>
+        <path d="M-14 -7l-8 7 8 7M14 -7l8 7 -8 7M4 -11l-8 22" stroke-width="4"/>
+      </g>
+    )}
+    {step === 4 && (
+      <g transform="translate(171 145)">
+        <circle r="32" fill="#ffd17c"/>
+        <path class="draw" pathLength="1" d="M-14 0l10 10 19 -21" stroke-width="7"/>
+        <path d="M12 -41l5 -12M32 -31l10 -9M42 -14l11 -3" stroke="var(--text-link)" stroke-width="3"/>
+      </g>
+    )}
+  </g>
+</g>
+<style>
+  .station { opacity: var(--opacity, 1); }
+  .panel { transform: translateY(var(--lift, 0px)); }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: var(--offset, 0); }
+</style>

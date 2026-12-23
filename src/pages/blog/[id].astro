@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
@@ -16,7 +17,7 @@ const fmt = (d: Date) =>
   d.toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
-<Layout title={`${post.data.title} · Okane`} description={post.data.description}>
+<Layout title={`${post.data.title} · Okane`} description={post.data.description} image={post.data.cover.src} imageAlt={post.data.coverAlt}>
   <Header />
 
   <article class="article">
@@ -28,6 +29,7 @@ const fmt = (d: Date) =>
         </div>
         <h1>{post.data.title}</h1>
         <p class="article__lead">{post.data.description}</p>
+        <Image src={post.data.cover} alt={post.data.coverAlt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 760px) 94vw, 700px" loading="eager" />
       </header>
 
       <div class="prose">

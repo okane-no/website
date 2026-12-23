@@ -1,6 +1,6 @@
 ---
 // The header button goes to the form and is named after the page's main action: "Be om en demo" on
-// the agent pages, "Be om tilgang" on NAIP, "Ta kontakt" elsewhere.
+// the agent pages, "Ta kontakt" elsewhere.
 interface Props {
   ctaLabel?: string;
   ctaHref?: string;
@@ -8,7 +8,7 @@ interface Props {
   ctaEvent?: string;
 }
 
-const { ctaLabel = 'Ta kontakt', ctaHref = '/agents/form', ctaEvent = 'automatisering' } = Astro.props;
+const { ctaLabel = 'Ta kontakt', ctaHref = '/contact', ctaEvent = 'kontakt' } = Astro.props;
 ---
 
 <nav class="topnav">
@@ -25,24 +25,19 @@ const { ctaLabel = 'Ta kontakt', ctaHref = '/agents/form', ctaEvent = 'automatis
     </a>
 
     <div class="topnav__links">
+      <a href="/projects">Prosjekter</a>
       <div class="navdrop">
-        <a href="/agents">AI-agenter</a>
+        <a href="/services">Tjenester</a>
         <div class="navdrop__menu">
-          <a href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="brage">Brage</a>
-          <a href="/agents/form" class="navdrop__cta" data-umami-event="cta-click" data-umami-event-location="header-menu" data-umami-event-label="din-agent">Din egen agent?</a>
+          <a href="/services/software" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="produktutvikling">Produktutvikling</a>
+          <a href="/services/ai" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="ai-transformasjon">AI-transformasjon</a>
+          <a href="/services/ecommerce" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="nettbutikk">Nettbutikk</a>
         </div>
       </div>
       <div class="navdrop">
         <a href="/integrations">Integrasjoner</a>
         <div class="navdrop__menu">
           <a href="/integrations/altinn/correspondence" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="altinn-meldinger">Altinn Meldinger</a>
-        </div>
-      </div>
-      <div class="navdrop">
-        <a href="/services/naip">Tjenester</a>
-        <div class="navdrop__menu">
-          <a href="/services/naip" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="naip">AI-plattform</a>
-          <a href="/services/ecommerce" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="nettbutikk">Nettbutikk</a>
         </div>
       </div>
       <a href="/how-we-work" data-umami-event="nav-page" data-umami-event-location="header" data-umami-event-label="slik-jobber-vi">Slik jobber vi</a>
@@ -72,14 +67,14 @@ const { ctaLabel = 'Ta kontakt', ctaHref = '/agents/form', ctaEvent = 'automatis
 
   <div class="topnav__mobile" id="mobile-menu">
     <div class="container">
-      <div class="mobilenav__label">AI-agenter</div>
-      <a href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="brage">Brage</a>
-      <a href="/agents/form" class="mobilenav__cta" data-umami-event="cta-click" data-umami-event-location="header-menu" data-umami-event-label="din-agent">Din egen agent?</a>
+      <a href="/projects">Prosjekter</a>
+      <div class="mobilenav__label">Tjenester</div>
+      <a href="/services">Alle tjenester</a>
+      <a href="/services/software" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="produktutvikling">Produktutvikling</a>
+      <a href="/services/ai" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="ai-transformasjon">AI-transformasjon</a>
+      <a href="/services/ecommerce" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="nettbutikk">Nettbutikk</a>
       <div class="mobilenav__label">Integrasjoner</div>
       <a href="/integrations/altinn/correspondence" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="altinn-meldinger">Altinn Meldinger</a>
-      <div class="mobilenav__label">Tjenester</div>
-      <a href="/services/naip" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="naip">AI-plattform</a>
-      <a href="/services/ecommerce" data-umami-event="nav-product" data-umami-event-location="header" data-umami-event-label="nettbutikk">Nettbutikk</a>
       <div class="mobilenav__label">Okane</div>
       <a href="/how-we-work" data-umami-event="nav-page" data-umami-event-location="header" data-umami-event-label="slik-jobber-vi">Slik jobber vi</a>
       <div class="mobilenav__label">Samarbeidspartnere</div>

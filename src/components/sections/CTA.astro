@@ -1,5 +1,5 @@
 ---
-// The closing section on every page. The header button links here (#kontakt).
+// The closing section on every page.
 
 interface Action {
   label: string;
@@ -18,13 +18,13 @@ interface Props {
 const {
   title = 'Fortell oss hva dere vil bygge.',
   text = 'Send noen linjer om hva dere trenger, så svarer vi med hvordan vi ville løst det og hva det vil koste.',
-  primary = { label: 'Fortell hva dere vil automatisere', href: '/agents/form', event: 'automatisering' },
+  primary = { label: 'Ta kontakt', href: '/contact', event: 'kontakt' },
   secondary,
 } = Astro.props;
 ---
 
 <section class="cta" id="kontakt">
-  <div class="container">
+  <div class:list={['container', { illustrated: Astro.slots.has('illustration') }]}>
     <h2>{title}</h2>
     <p>{text}</p>
     <div class="cta__row">
@@ -46,5 +46,27 @@ const {
       )}
     </div>
     <slot />
+    <slot name="illustration" />
   </div>
 </section>
+
+<style>
+  .illustrated { display: grid; }
+  @media (max-width: 760px) {
+    .cta:has(.illustrated) { padding-block: 40px 32px; }
+    .illustrated { grid-template-columns: auto 1fr; gap: 18px 12px; align-items: center; }
+    .illustrated h2, .illustrated p { grid-column: 1 / -1; margin: 0; }
+    .illustrated p { line-height: 1.5; }
+    .illustrated .cta__row { margin: 0; }
+    .illustrated .btn { height: 48px; padding-inline: 22px; }
+    .illustrated > :global(svg) { justify-self: end; }
+  }
+  @media (min-width: 761px) {
+    .illustrated {
+      grid-template-columns: 1.4fr 1fr;
+      column-gap: 5%;
+      align-content: center;
+    }
+    .illustrated > :global(svg) { grid-area: 1 / 2 / 4 / 3; align-self: center; }
+  }
+</style>

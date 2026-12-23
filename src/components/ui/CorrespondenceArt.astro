@@ -1,0 +1,60 @@
+<svg viewBox="0 0 560 408" fill="none" stroke="#143e30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Delivery routes -->
+  <g class="routes">
+    <path d="M222 204H398"/>
+    <path d="M308 204V93Q308 66 335 66H398"/>
+    <path d="M308 204V315Q308 342 335 342H398"/>
+  </g>
+  <g stroke="var(--text-link)" stroke-width="3.5">
+    {[66,204,342].map(y => <path d={`M390 ${y-8}l9 8-9 8`}/>)}
+  </g>
+  <circle cx="308" cy="204" r="10" fill="#ffcf78"/>
+  <!-- Open envelope, letter and attachment -->
+  <g transform="translate(14 72) rotate(-6 119 132)">
+    <path d="M0 114L107 27Q119 17 131 27L238 114V246Q238 260 224 260H14Q0 260 0 246Z" fill="#267254"/>
+    <rect x="39" y="16" width="178" height="191" rx="9" fill="#aed9ed" transform="rotate(9 128 112)"/>
+    <rect x="23" y="4" width="186" height="202" rx="9" fill="#fbfff7"/>
+    <image href="/integrasjoner/altinn.svg" x="44" y="28" width="107" height="30"/>
+    <path d="M45 86H169M45 103H185M45 120H143" stroke="#9dbdaa" stroke-width="7"/>
+    <path d="M175 19V51a10 10 0 0 0 20 0V7a15 15 0 0 0-30 0V41" stroke="#153d30" stroke-width="6"/>
+    <path d="M175 19V51a10 10 0 0 0 20 0V7a15 15 0 0 0-30 0V41" stroke="#ffd17c" stroke-width="3"/>
+    <path d="M0 114L119 195 238 114V246Q238 260 224 260H14Q0 260 0 246Z" fill="#94d4ab"/>
+    <path d="M3 254L106 181Q119 172 132 181L235 254Q232 260 224 260H14Q6 260 3 254Z" fill="#c5efc1"/>
+    <g transform="translate(207 228)">
+      <circle r="37" fill="#175e44"/>
+      <circle r="32" stroke="#b2e7af" stroke-dasharray="2 6"/>
+      <path d="M-15 1l10 10 21-23" stroke="#f5fff2" stroke-width="7"/>
+    </g>
+  </g>
+  <!-- Archive box -->
+  <g transform="translate(428 20) rotate(4 56 48)">
+    <rect x="6" y="12" width="106" height="83" rx="7" fill="#6eb493"/>
+    <rect x="6" y="10" width="106" height="79" rx="7" fill="#bdeac1"/>
+    <rect width="118" height="24" rx="5" fill="#e3f8d6"/>
+    <rect x="39" y="43" width="40" height="17" rx="3" fill="#fbfff7"/>
+  </g>
+  <!-- Case folder -->
+  <g transform="translate(426 158) rotate(-5 60 46)">
+    <path d="M0 9Q0 0 9 0H42L57 14H105Q113 14 113 22V92H9Q0 92 0 83Z" fill="#e6a856"/>
+    <rect x="12" y="21" width="92" height="55" rx="4" fill="#fffcef"/>
+    <path d="M0 85L10 42Q11 35 19 35H118Q125 35 123 43L113 86Q112 92 105 92H8Q0 92 0 85Z" fill="#ffda8d"/>
+    <path d="M29 53H56" stroke-width="5"/>
+  </g>
+  <!-- Mail inbox -->
+  <g transform="translate(426 290) rotate(5 60 50)">
+    <rect x="20" y="5" width="83" height="58" rx="6" fill="#fbfff7"/>
+    <path d="M22 8L61 37 101 8M22 59L48 28M101 59L76 28"/>
+    <path d="M0 70L14 41H108L122 70V91Q122 99 114 99H8Q0 99 0 91Z" fill="#71afd2"/>
+    <path d="M0 67H37Q42 67 43 72Q45 80 52 80H70Q77 80 79 72Q80 67 85 67H122V91Q122 99 114 99H8Q0 99 0 91Z" fill="#b9def5"/>
+  </g>
+</svg>
+
+<style>
+  svg { display: block; width: 80%; max-width: 420px; margin: auto; }
+  .routes { stroke: var(--text-link); stroke-width: 3; stroke-dasharray: 5 10; }
+  @media (max-width: 880px) { svg { max-width: 300px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .routes { animation: delivery 2s linear infinite; }
+  }
+  @keyframes delivery { to { stroke-dashoffset: -45; } }
+</style>
