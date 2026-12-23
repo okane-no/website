@@ -12,9 +12,9 @@ import wildGames from '~/assets/prosjekter/wild-games/forside.webp';
 
 const description = 'Vi bygger og drifter nettbutikker for privat- og bedriftskunder. Få hjelp med produktdata, betaling, frakt og regnskap i Vendure eller Shopify.';
 const benefits = [
-  ['list-search', 'Hjelp kunden å velge', 'Gode filtre og sammenlignbare spesifikasjoner gjør det enklere å finne riktig variant. En handleassistent kan svare på spørsmål med utgangspunkt i databladene.'],
-  ['tags', 'Hold sortimentet oppdatert', 'Vi kan hente bilder, mål og vekt fra leverandørene og sende produktdata til Google Shopping. Når innkjøpsprisen endres, får dere et prisforslag dere kan godkjenne.'],
-  ['truck-delivery', 'Følg ordren helt frem', 'Fraktprisen vises i kassen. Når ordren er klar, kan lageret skrive ut etiketten og kunden får en sporingslenke. Salg og refusjoner går videre til regnskapet.'],
+  ['list-search', 'Gjør varene lette å finne', 'Hva skiller to nesten like produkter? Vi gjør mål, egenskaper og bruksområder søkbare, så kunden kan sammenligne variantene før kjøp.'],
+  ['tags', 'Oppdater mange varer samtidig', 'Vi kan hente bilder, mål og vekt fra leverandørene og sende produktdata til Google Shopping. Når innkjøpsprisen endres, får dere et prisforslag dere kan godkjenne.'],
+  ['truck-delivery', 'Slipp å taste ordren på nytt', 'Fraktprisen vises i kassen. Når ordren er klar, kan lageret skrive ut etiketten og kunden får en sporingslenke. Salg og refusjoner går videre til regnskapet.'],
 ];
 const shops = [
   {
@@ -48,11 +48,11 @@ const faq = [
     <section class="hero service-hero">
       <div class="container split">
         <div>
-          <a class="hero__eyebrow" href="/services">← Tjenester</a>
-          <h1 class="hero__headline hero__headline--page">Enklere å handle.<br/>Enklere å drive butikk.</h1>
-          <p class="hero__sub">Vi bygger nettbutikker som hjelper kundene å velge riktig vare. Vi kobler butikken til lager, frakt og regnskap så dere slipper å registrere samme ordre flere ganger.</p>
+          <div class="hero__eyebrow"><a href="/services">← Tjenester</a> · Nettbutikk</div>
+          <h1 class="hero__headline hero__headline--page">Én nettbutikk for bedrifter og privatkunder</h1>
+          <p class="hero__sub">La privatkunden betale med Vipps og bedriftskunden bestille på faktura. Vi tilpasser kassen til kunden og kobler nettbutikken til lager, frakt og regnskap.</p>
           <div class="hero__cta">
-            <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="nettbutikk">Fortell om butikken</a>
+            <a href="/contact" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="nettbutikk">Fortell om butikken</a>
             <a href="#butikker" class="btn btn--secondary btn--lg">Se nettbutikkene ↓</a>
           </div>
         </div>
@@ -85,7 +85,7 @@ const faq = [
     </section>
     <section class="block">
       <div class="container">
-        <h2 class="block__title">Fra produktsøk til levert pakke</h2>
+        <h2 class="block__title">Plass til flere varer og flere ordre</h2>
         <div class="caps">
           {benefits.map(([icon, title, text]) => (
             <article class="cap">
@@ -118,16 +118,16 @@ const faq = [
     </section>
     <Zoom />
     <FAQ title="Spørsmål om nettbutikk" items={faq} />
-    <CTA title="Hva selger dere?" text="Fortell oss om kundene deres og hva som tar mest tid i butikken i dag. Vi hjelper dere å velge plattform og prioritere hva dere bør gjøre først."
-      primary={{ label: 'Ta kontakt', href: '/agents/form', event: 'nettbutikk' }}/>
+    <CTA
+      title="Hva må dere fortsatt gjøre for hånd?"
+      text="Send oss gjerne lenken til butikken og et eksempel på en ordre som krever ekstra arbeid. Vi ser på hva dere kan forenkle med systemene dere har."
+      primary={{ label: 'Ta kontakt', href: '/contact', event: 'nettbutikk' }}/>
   </main>
   <Footer />
 </Layout>
 
 <style>
   .split, .shops { display: grid; grid-template-columns: 1.14fr 1fr; gap: 7%; align-items: center; }
-  h1 { font-size: clamp(38px, 4.4vw, 60px); }
-  .hero__cta { margin-top: 28px; }
   aside { background: var(--bg-canvas); padding: clamp(18px, 3vw, 36px); border-radius: 16px; box-shadow: var(--shadow-xl); }
   .kicker { display: flex; gap: 10px; align-items: center; font-weight: 600; color: var(--text-link); }
   fieldset { display: flex; gap: 8px; margin-block: 20px 6px; min-width: 0; }
@@ -154,10 +154,6 @@ const faq = [
   .shops h3 { font-size: var(--type-card); margin-block: 6px 12px; }
   @media (max-width: 880px) {
     .split, .shops, .caps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    h1 { font-size: clamp(30px, 8vw, 52px); }
-    .hero, section.block { padding-block: 40px; }
-    .hero__cta a { flex-grow: 1; }
-    .hero__sub { margin-top: 18px; }
   }
   @media (max-width: 500px) {
     dl div { flex-direction: column; gap: 3px; padding-block: 10px; }

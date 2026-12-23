@@ -6,10 +6,10 @@ import Footer from '~/components/layout/Footer.astro';
 import CTA from '~/components/sections/CTA.astro';
 
 const services = [
-  { name: 'Produktutvikling', icon: 'app-window', href: '/services/software', text: 'Utvikle en ny tjeneste eller et internt verktøy.' },
-  { name: 'AI-transformasjon', icon: 'file-search', href: '/services/ai', text: 'Finn ut hvor AI kan gjøre arbeidet enklere.' },
-  { name: 'Integrasjoner', icon: 'arrows-exchange', href: '/integrations', text: 'Bruk de samme opplysningene på tvers av systemer.' },
-  { name: 'Nettbutikker', icon: 'shopping-bag', href: '/services/ecommerce', text: 'Koble salget til lager, betaling, frakt og regnskap.' },
+  { name: 'Produktutvikling', icon: 'app-window', href: '/services/software', text: 'Lanser en digital tjeneste eller bygg et internt verktøy til fastpris.' },
+  { name: 'AI-transformasjon', icon: 'file-search', href: '/services/ai', text: 'Test hvor mye tid AI kan spare på saker dere behandler hver dag.' },
+  { name: 'Integrasjoner', icon: 'arrows-exchange', href: '/integrations', text: 'Registrer opplysningene én gang og la systemene dele dem.' },
+  { name: 'Nettbutikk', icon: 'shopping-bag', href: '/services/ecommerce', text: 'Selg til bedrifter og privatkunder i samme butikk.' },
 ];
 
 ---
@@ -25,10 +25,10 @@ const services = [
       <div class="container intro">
         <div>
           <div class="hero__eyebrow">Tjenester</div>
-          <h1 class="hero__headline hero__headline--page">Hva vil dere bygge?</h1>
-          <p class="hero__sub">Kanskje dere har en idé til en ny tjeneste, eller en oppgave som tar for mye tid. Vi utvikler programvaren sammen med dere og tar ansvar for drift og videreutvikling.</p>
+          <h1 class="hero__headline hero__headline--page">Hva vil dere få til?</h1>
+          <p class="hero__sub">Vi utvikler programvare sammen med norske bedrifter. Dere jobber direkte med utviklerne som bygger løsningen, fra første skisse til daglig drift.</p>
           <div class="hero__cta">
-            <a class="btn btn--primary btn--lg" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="services" data-umami-event-label="prosjekt">Fortell om prosjektet</a>
+            <a class="btn btn--primary btn--lg" href="/contact" data-umami-event="cta-click" data-umami-event-location="services" data-umami-event-label="prosjekt">Fortell om prosjektet</a>
             <a class="btn btn--secondary btn--lg" href="/projects">Se prosjekter</a>
           </div>
         </div>
@@ -45,9 +45,9 @@ const services = [
     </section>
 
     <CTA
-      title="Hvor skal vi begynne?"
-      text="Vi blir enige om hva den første versjonen skal gjøre, og gir dere en fastpris på utviklingen. Etter lansering kan vi drifte og videreutvikle løsningen på en månedlig avtale."
-      primary={{label: 'Ta kontakt', href: '/agents/form', event: 'prosjekt'}}
+      title="Usikker på hva dere trenger?"
+      text="Fortell hva som tar tid i dag eller hva kundene deres spør etter. Vi hjelper dere å finne et sted å starte."
+      primary={{label: 'Ta kontakt', href: '/contact', event: 'prosjekt'}}
       secondary={{label: 'Slik jobber vi →', href: '/how-we-work', event: 'slik-jobber-vi'}}
     />
   </main>

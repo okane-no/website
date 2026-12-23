@@ -1,5 +1,5 @@
 ---
-// The closing section on every page. The header button links here (#kontakt).
+// The closing section on every page.
 
 interface Action {
   label: string;
@@ -18,7 +18,7 @@ interface Props {
 const {
   title = 'Fortell oss hva dere vil bygge.',
   text = 'Send noen linjer om hva dere trenger, så svarer vi med hvordan vi ville løst det og hva det vil koste.',
-  primary = { label: 'Fortell hva dere vil automatisere', href: '/agents/form', event: 'automatisering' },
+  primary = { label: 'Ta kontakt', href: '/contact', event: 'kontakt' },
   secondary,
 } = Astro.props;
 ---

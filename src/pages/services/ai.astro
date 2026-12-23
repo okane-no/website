@@ -44,7 +44,7 @@ const examples = [
 
 const faq = [
   {
-    q: 'Hvor starter vi hvis vi har mange ideer?',
+    q: 'Hvordan velger vi mellom flere ideer?',
     a: 'Ta med et par oppgaver som går igjen. Vi vurderer hvor ofte dere gjør dem, hvilke data som finnes og hva som skjer hvis svaret blir feil. Så velger vi en oppgave der vi kan måle om AI hjelper.',
   },
   {
@@ -78,15 +78,15 @@ const faq = [
 >
   <Header />
   <main>
-    <section class="intro service-hero">
+    <section class="hero service-hero">
       <div class="container split">
         <div>
-          <a href="/services">← Tjenester</a> · {title}
-          <h1>La fagfolkene bruke mer tid på faget.</h1>
-          <p>Vi hjelper dere å finne ut hvor AI kan korte ned ventetid, redusere feil og gi plass til flere kunder. Vi bygger løsningen inn i systemene dere bruker og måler effekten sammen med dere.</p>
+          <div class="hero__eyebrow"><a href="/services">← Tjenester</a> · {title}</div>
+          <h1 class="hero__headline hero__headline--page">Hvor lønner det seg å bruke AI?</h1>
+          <p class="hero__sub">Vi hjelper dere å finne oppgavene der AI kan spare mest tid. Teamet deres prøver løsningen på egne saker. Vi måler tidsbruk og feil før dere bestemmer om flere skal ta den i bruk.</p>
           <div class="hero__cta">
-            <a class="btn btn--primary btn--lg" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="ai-transformasjon">Finn et sted å starte</a>
-            <a href="#regnestykke">Beregn tidsgevinsten ↓</a>
+            <a class="btn btn--primary btn--lg" href="/contact" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="ai-transformasjon">Fortell om oppgaven</a>
+            <a class="btn btn--secondary btn--lg" href="#regnestykke">Beregn spart tid ↓</a>
           </div>
         </div>
         <AiArt />
@@ -95,7 +95,7 @@ const faq = [
 
     <section class="block" id="tjenester">
       <div class="container">
-        <h2 class="block__title">Hva vil dere forbedre?</h2>
+        <h2 class="block__title">Tre måter å måle effekten av AI på</h2>
         <div class="examples">
           {examples.map(({ icon, title, text, measure, href, link }) => (
             <article>
@@ -115,15 +115,15 @@ const faq = [
       <div class="container split">
         <div>
           <div class="eyebrow">Slik jobber vi sammen</div>
-          <h2 class="block__title">Hva er verdt å investere i?</h2>
-          <p>Dere får et utviklingsteam som følger arbeidet fra første vurdering til daglig drift. Vi begynner med én oppgave og bruker resultatene til å velge neste steg.</p>
+          <h2 class="block__title">Fra første test til daglig bruk</h2>
+          <p>Et raskt svar er lite verdt hvis en kollega må bruke like lang tid på å rette det. Derfor måler vi hele oppgaven, også tiden som går til kontroll.</p>
         </div>
         <div>
-          <h3>Et konkret forslag med fastpris</h3>
+          <h3>Velg én oppgave</h3>
           <p>Vi kartlegger hvor teamet mister tid, hvilke data som finnes og hva dere allerede har av verktøy. Dere får en anbefaling om hva vi bør endre først, hvordan vi måler nytten og hva det vil koste.</p>
-          <h3>Et grunnlag for å velge veien videre</h3>
-          <p>Vi prøver løsningen på kjente saker, også der opplysninger mangler. Vi sammenligner feil, tidsbruk og kostnader med dagens praksis. Hvis effekten er for liten, kan dere stoppe der.</p>
-          <h3>En løsning flere kan bruke</h3>
+          <h3>Sammenlign med dagens praksis</h3>
+          <p>Vi prøver løsningen på kjente saker, også der opplysninger mangler. Dere ser hvor ofte svaret kan brukes, hvor mye tid dere sparer og hva hver sak koster. Så bestemmer dere om vi skal gå videre.</p>
+          <h3>Ta med resten av teamet</h3>
           <p>Vi setter opp tilganger, kobler til fagsystemene og trener teamet på sakene som krever skjønn. Etter lansering kan vi ta ansvar for drift og videreutvikling på en månedlig avtale.</p>
         </div>
       </div>
@@ -184,9 +184,9 @@ const faq = [
 
     <FAQ title="Før dere setter i gang" items={faq} />
     <CTA
-      title="Hva skulle dere hatt mer tid til?"
-      text="Beskriv en oppgave og hvor ofte dere gjør den. Vi tar en prat om hva som kan forenkles, og hvordan dere kan måle om det lønner seg."
-      primary={{ label: 'Beskriv oppgaven', href: '/agents/form', event: 'ai-transformasjon' }}
+      title="Hvor hoper sakene seg opp?"
+      text="Gi oss et eksempel på en oppgave som ofte blir liggende. Vi hjelper dere å vurdere om AI egner seg, og hvordan dere kan måle effekten."
+      primary={{ label: 'Beskriv oppgaven', href: '/contact', event: 'ai-transformasjon' }}
     />
   </main>
   <Footer />
@@ -194,14 +194,9 @@ const faq = [
 
 <style>
   .split { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 7%; }
-  .intro { padding-block: clamp(48px, 6vw, 88px); }
-  h1 { text-wrap: balance; margin-block: 24px; font-size: clamp(36px, 4.8vw, 64px); line-height: 1.03; font-weight: 650; letter-spacing: -.05em; }
   .agents .split > div p { margin: 18px 0; font-size: var(--text-lg); color: var(--text-secondary); line-height: 1.55; }
-  .intro .split > div > p { max-width: 30em; font-size: var(--type-lede); line-height: 1.55; color: var(--text-secondary); }
-  .intro .btn { border-radius: 8px; }
-  .hero__cta { align-items: center; gap: 8px 24px; margin-top: 28px; }
   a { font-weight: 600; }
-  .hero__cta a, article a, .proof-section a { display: inline-flex; align-items: center; min-height: 44px; }
+  article a, .proof-section a { display: inline-flex; align-items: center; min-height: 44px; }
   .demo { background: var(--bg-canvas); color: var(--text-primary); padding: clamp(20px, 3vw, 36px); border-radius: 18px; box-shadow: var(--shadow-xl); }
   .eyebrow, strong { display: flex; align-items: center; gap: 8px; color: var(--text-link); font-weight: 600; }
   .eyebrow { font-size: var(--text-md); }
@@ -241,16 +236,10 @@ const faq = [
   figure img { border-radius: 12px; border: 1px solid var(--border-default); box-shadow: var(--shadow-lg); }
   @media (max-width: 880px) {
     .split, .proof-section .split, .examples { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    .intro, section.block { padding-block: 40px; }
-    h1 { font-size: clamp(28px, 9vw, 60px); margin-block: 16px; }
-    .hero__cta { margin-top: 18px; }
     article { gap: 10px; padding-top: 18px; }
     .examples { gap: 20px; }
   }
   @media (max-width: 480px) {
-    .intro .btn { width: 100%; }
-    .hero__cta { justify-content: center; gap: 4px; }
-    .intro .split > div > p { font-size: var(--text-base); }
     .demo { font-size: var(--text-md); padding: 16px; }
     .verdict { padding: 14px; }
   }

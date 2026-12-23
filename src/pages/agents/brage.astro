@@ -49,7 +49,7 @@ const questions = [
   breadcrumbs={[{ name: 'Prosjekter', path: '/projects' }, { name: 'Brage', path: '/agents/brage' }]}
   schema={[{"@type": "SoftwareApplication", "@id": "https://okane.no/agents/brage#app", "name": "Brage", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "nb-NO", "url": "https://okane.no/agents/brage", "description": "Fyller ut offentlige skjema i Altinn fra virksomhetens egne dokumenter, med kilde på hvert felt. En saksbehandler godkjenner før innsending.", "featureList": ["Fyller ut skjema i Altinn fra egne dokumenter, med kilde på hvert felt", "Sender aksjonærregisteroppgaven (RF-1086) til Skatteetaten med systembruker i Altinn", "Spørsmål og svar på egne dokumenter, med kilde til hver påstand", "Leser dokumenter fra SharePoint gjennom Microsoft Graph og fra filområder", "Hver person får bare svar fra dokumenter Entra ID-gruppene eller en direkte deling gir tilgang til", "Kan kjøre på en privat språkmodell i Ollama, i egen infrastruktur", "Hybrid søk med vektorer (pgvector) og fulltekst"], "publisher": {"@id": "https://okane.no/#org"}}]}
 >
-  <Header ctaLabel="Be om demo" ctaHref="/agents/form" ctaEvent="demo-brage" />
+  <Header ctaLabel="Be om demo" ctaHref="/contact" ctaEvent="demo-brage" />
 
   <main>
     <section class="hero service-hero">
@@ -59,7 +59,7 @@ const questions = [
           <h1 class="hero__headline hero__headline--page">Brage fyller ut.<br/>Dere godkjenner.</h1>
           <p class="hero__sub">Brage finner opplysningene i dokumentene deres og fyller ut Altinn-skjemaet. Dere kan sjekke hvor tallene kommer fra før dere sender inn.</p>
           <div class="hero__cta">
-            <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="demo-brage">Be om en demo</a>
+            <a href="/contact" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="demo-brage">Be om en demo</a>
             <a href="#utforsk" class="btn btn--secondary btn--lg">Utforsk Brage ↓</a>
           </div>
         </div>
@@ -115,7 +115,7 @@ const questions = [
     <CTA
       title="Se Brage i arbeid"
       text="Hvilket skjema bruker dere mest tid på? Vi viser hvordan Brage kan fylle det ut med opplysninger fra deres egne dokumenter."
-      primary={{ label: 'Be om en demo', href: '/agents/form', event: 'demo-brage' }}
+      primary={{ label: 'Be om en demo', href: '/contact', event: 'demo-brage' }}
     />
   </main>
   <Footer />

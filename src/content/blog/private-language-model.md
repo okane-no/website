@@ -7,7 +7,7 @@ date: 2026-11-20
 tag: 'Språkmodeller'
 cta:
   text: 'Fortell hva dere vil automatisere'
-  href: '/agents/form'
+  href: '/contact'
 ---
 
 En ansatt vil finne oppsigelsesfristen i en kundeavtale. For å svare trenger agenten tilgang til avtalen og eventuelle tillegg. Hvilke deler av dokumentene får språkmodellen se, og hvor blir teksten behandlet?

@@ -27,10 +27,10 @@ const examples = products.filter(product => product.id !== featured.id);
       <div class="container split">
         <div>
           <div class="hero__eyebrow"><a href="/services">← Tjenester</a> · {title}</div>
-          <h1 class="hero__headline hero__headline--page">Dere kjenner behovet. Vi bygger produktet sammen.</h1>
-          <p class="hero__sub">Vi hjelper dere å utvikle en ny tjeneste for kundene eller et verktøy for kollegene. Sammen med brukerne finner vi ut hva den første versjonen må kunne. Så bygger vi den til fastpris.</p>
+          <h1 class="hero__headline hero__headline--page">Et eget produkt uten å ansette et utviklingsteam</h1>
+          <p class="hero__sub">Har dere en idé til en tjeneste kundene vil betale for, eller et verktøy kollegene savner? Vi tester ideen med brukerne, bygger første versjon til fastpris og kan ta ansvar for driften.</p>
           <div class="hero__cta">
-            <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="produktutvikling">Fortell om ideen</a>
+            <a href="/contact" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="produktutvikling">Fortell om ideen</a>
             <a href="#prosjekter" class="btn btn--secondary btn--lg">Se hva vi har bygget ↓</a>
           </div>
         </div>
@@ -42,9 +42,9 @@ const examples = products.filter(product => product.id !== featured.id);
       <div class="split feature" id={featured.id}>
         <div>
           <div class="hero__eyebrow">{featured.name} · {featured.area}</div>
-          <h2 class="block__title">Hvem har betalt kontingenten?</h2>
-          <p>For å svare på det må en kasserer ofte sammenligne medlemslisten med innbetalingene i nettbanken. Hver gang noen betaler, må listen oppdateres.</p>
-          <p>I Foreningskassa kan kassereren sende ut alle kravene på én gang. Systemet kobler hver betaling med KID til riktig medlem. Da ser kassereren hvem som trenger en påminnelse.</p>
+          <h2 class="block__title">Full oversikt over kontingenten</h2>
+          <p>Før en kasserer kan sende ut purringer, må hver innbetaling i nettbanken sjekkes mot medlemslisten. Vi bygget Foreningskassa for å gjøre den jobben automatisk.</p>
+          <p>Kassereren sender ut kravene samlet. Når et medlem betaler med KID, registreres betalingen på riktig person. Da gjenstår bare listen over dem som trenger en påminnelse.</p>
         </div>
         <figure class="preview__body--shot">
           <Image src={featured.image} alt={featured.alt} widths={[480,800,1280,2000]} sizes="(max-width: 880px) 94vw, (max-width: 1280px) 52vw, 650px" quality={88} />
@@ -73,23 +73,23 @@ const examples = products.filter(product => product.id !== featured.id);
       <div class="container split">
         <div>
           <div class="hero__eyebrow">Samarbeidet</div>
-          <h2 class="block__title">Dette kan dere forvente av oss</h2>
+          <h2 class="block__title">Et team som kjenner produktet</h2>
         </div>
         <div>
-          <h3>En utvikler som kjenner produktet</h3>
+          <h3>Direkte kontakt med utvikleren</h3>
           <p>Dere jobber direkte med en seniorutvikler fra første møte. Vi lager en skisse som brukerne kan prøve, og avklarer hvilke deler av systemene deres vi kan bygge videre på.</p>
-          <h3>En avtalt leveranse til fastpris</h3>
+          <h3>Forutsigbare kostnader</h3>
           <p>Før vi starter utviklingen, blir vi enige om hvilke oppgaver brukerne skal kunne løse, hvordan vi tester dem og hva det koster. Nye ønsker kan vente til neste versjon eller prises separat.</p>
-          <h3>Oppfølging etter lansering</h3>
+          <h3>Drift og videreutvikling</h3>
           <p>På en månedlig avtale kan vi overvåke driften, rette feil og utvikle produktet videre. Vi går gjennom tilbakemeldinger fra brukerne sammen med dere og prioriterer neste forbedring.</p>
           <a href="/how-we-work">Slik jobber vi →</a>
         </div>
       </div>
     </section>
     <CTA
-      title="Hva vil dere gjøre enklere?"
-      text="Fortell oss om en oppgave kundene eller kollegene deres bruker for mye tid på. Det holder for en første prat."
-      primary={{ label: 'Ta kontakt', href: '/agents/form', event: 'produktutvikling' }}
+      title="Hva skal den første versjonen kunne?"
+      text="Fortell hvem produktet er for og hva de skal få gjort. Sammen finner vi ut hva dere bør teste først, og hva som kan vente."
+      primary={{ label: 'Ta kontakt', href: '/contact', event: 'produktutvikling' }}
     />
   </main>
   <Footer />
@@ -97,8 +97,6 @@ const examples = products.filter(product => product.id !== featured.id);
 
 <style>
   .split { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 6%; }
-  h1 { font-size: clamp(36px, 4.35vw, 58px); }
-  .hero__cta { margin-top: 28px; }
   [id] { scroll-margin-top: 74px; }
   .portfolio { padding-block: clamp(48px, 6vw, 84px); }
   .feature { grid-template-columns: 1fr 1.25fr; }
@@ -118,12 +116,6 @@ const examples = products.filter(product => product.id !== featured.id);
   .agreement p + h3 { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--border-default); }
   @media (max-width: 880px) {
     .split, .agreement .split, .examples { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    .hero, section.block { padding-block: 40px; }
-    h1 { font-size: clamp(30px, 8vw, 48px); }
-    .hero__sub, .hero__cta { margin-top: 18px; }
     .feature p { font-size: var(--text-base); }
-  }
-  @media (max-width: 520px) {
-    .hero__cta a { flex-grow: 1; }
   }
 </style>

@@ -13,7 +13,7 @@ import CTA from '~/components/sections/CTA.astro';
   breadcrumbs={[{ name: 'Integrasjoner', path: '/integrations' }, { name: 'Altinn Meldinger', path: '/integrations/altinn/correspondence' }]}
   schema={[{"@type": "Service", "@id": "https://okane.no/integrations/altinn/correspondence#service", "name": "Altinn Meldinger", "serviceType": "Altinn-integrasjon", "url": "https://okane.no/integrations/altinn/correspondence", "description": "Henter meldinger og vedlegg fra Altinn for mange selskaper og leverer dem i virksomhetens egne systemer.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
 >
-  <Header ctaLabel="Be om pris og plan" ctaHref="/agents/form" ctaEvent="pris-og-plan" />
+  <Header ctaLabel="Be om pris og plan" ctaHref="/contact" ctaEvent="pris-og-plan" />
 
   <section class="hero">
     <div class="container">
@@ -31,7 +31,7 @@ import CTA from '~/components/sections/CTA.astro';
       </p>
 
       <div class="hero__cta">
-        <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
+        <a href="/contact" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
       </div>
 
       <div class="hero__meta">
@@ -174,7 +174,7 @@ import CTA from '~/components/sections/CTA.astro';
   <CTA
     title="Hvor mange innbokser følger dere med på?"
     text="Fortell hvor mange selskaper det gjelder og hvor meldingene skal havne, så svarer vi med hvordan vi ville satt det opp."
-    primary={{ label: 'Be om pris og plan', href: '/agents/form', event: 'pris-og-plan' }}
+    primary={{ label: 'Be om pris og plan', href: '/contact', event: 'pris-og-plan' }}
   />
 
   <Footer />

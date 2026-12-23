@@ -424,7 +424,8 @@ p { margin: 0; }
   .topnav__cta { min-height: 44px; height: auto; white-space: normal; text-align: center; line-height: 1.25; }
 }
 @media (max-width: 370px) {
-  .topnav__inner { padding-inline: 12px; }
+  .topnav__inner { padding-inline: 12px; gap: 8px; }
+  .topnav__inner .topnav__brand { font-size: var(--text-base); gap: 5px; }
   .topnav__right { gap: 4px; }
   .topnav__cta { padding-inline: 8px; }
 }
@@ -891,16 +892,6 @@ footer { padding: var(--space-16) 0 var(--space-12); border-top: 1px solid var(-
 .privat-note p { font-size: var(--text-base); color: var(--text-secondary); line-height: 1.55; max-width: 38em; }
 .cap__body p a { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Din egen agent? (/agents/form): an embedded Microsoft Form beside a booking link */
-.hero--compact { padding-bottom: var(--space-10); }
-section.block.block--tight { padding-top: var(--space-12); }
-.form-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
-/* Microsoft Forms sets no height for the embed, so it gets one tall enough for a short form without scrolling inside */
-.forms-embed { display: block; width: 100%; height: 780px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-canvas); }
-.form-aside { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); padding: var(--space-6); background: var(--bg-subtle); border-radius: var(--radius-lg); }
-.form-aside h2 { font-size: var(--text-lg); font-weight: 700; letter-spacing: var(--tracking-tight); }
-.form-aside p { font-size: var(--text-md); color: var(--text-secondary); line-height: 1.5; }
-@media (max-width: 880px) { .form-layout { grid-template-columns: 1fr; gap: var(--space-10); } }
 
 /* Partner logos on /partners: a light tile, so the logo keeps its own colours in both themes */
 .partner__logo { display: inline-flex; margin-bottom: var(--space-5); padding: var(--space-4) var(--space-5); background: #fff; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
@@ -916,3 +907,24 @@ section.block.block--tight { padding-top: var(--space-12); }
 .partner-strip__text strong { color: var(--text-primary); font-weight: 700; }
 .partner-strip__link { flex: none; font-size: var(--text-md); font-weight: 600; }
 @media (max-width: 880px) { .partner-strip__inner { flex-direction: column; align-items: flex-start; } }
+
+/* Shared service introductions and mobile reading rhythm */
+.service-hero .hero__headline { font-size: clamp(2rem, 4.4vw, 3.75rem); max-width: 19ch; }
+.service-hero .hero__sub { margin-top: 22px; }
+.service-hero .hero__cta { margin-top: 28px; }
+@media (max-width: 880px) {
+  .hero, section.block, .cta, .article { padding-block: 40px; }
+  .service-hero .hero__headline { font-size: clamp(1.875rem, 8.7vw, 3.25rem); }
+  .hero__sub, .service-hero .hero__sub, .cta p { margin-top: 16px; }
+  .hero__cta, .service-hero .hero__cta, .cta__row { margin-top: 24px; }
+  .block__header { margin-bottom: 28px; }
+  .qa { padding-block: 24px; }
+  .hero__eyebrow a, a.hero__eyebrow { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+}
+@media (max-width: 560px) {
+  .hero__cta .btn, .cta__row .btn {
+    width: 100%; min-height: 48px; height: auto; padding: 10px 16px;
+    white-space: normal; text-align: center; line-height: 1.35;
+  }
+  .footer__bottom .row { width: 100%; justify-content: space-between; }
+}

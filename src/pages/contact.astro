@@ -1,0 +1,65 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+import { BOOKING_URL, FORMS_URL } from '~/lib/contact';
+import { Icon } from 'astro-icon/components';
+---
+
+<Layout
+  title="Kontakt oss · Okane"
+  description="Har du et spørsmål eller en idé? Skriv til hei@okane.no eller bestill et videomøte med Okane. Vi svarer innen én arbeidsdag."
+  breadcrumbs={[{ name: 'Kontakt', path: '/contact' }]}
+>
+  <Header ctaLabel="Book møte" ctaHref={BOOKING_URL} ctaEvent="book-mote" />
+  <main class="hero">
+    <div class="container contact">
+      <div>
+        <h1 class="hero__headline hero__headline--page">Kontakt oss</h1>
+        <p class="hero__sub">Har du et spørsmål, en idé eller noe du trenger hjelp med? Send oss noen linjer. Vi svarer innen én arbeidsdag.</p>
+      </div>
+      <div class="options">
+        <a href="mailto:hei@okane.no" data-umami-event="cta-click" data-umami-event-location="contact" data-umami-event-label="epost">
+          <Icon name="tabler:mail" size={26} />
+          <span>Send en e-post<strong>hei@okane.no</strong></span>
+          <Icon name="tabler:arrow-up-right" size={22} />
+        </a>
+        <a href={BOOKING_URL} data-umami-event="cta-click" data-umami-event-location="contact" data-umami-event-label="book-mote">
+          <Icon name="tabler:calendar" size={26} />
+          <span>30 minutter på video<strong>Book et møte</strong></span>
+          <Icon name="tabler:arrow-up-right" size={22} />
+        </a>
+        <details>
+          <summary>Har du en oppgave du vil automatisere?</summary>
+          <div id="skjema">
+            <a href={FORMS_URL}>Åpne skjema i Microsoft Forms ↗</a>
+            <iframe src={FORMS_URL + '&embed=true'} title="Hva vil du automatisere?" loading="lazy"></iframe>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 8%; padding-block: 40px 80px; }
+  h1 { margin-top: 0; }
+  .options { min-width: 0; }
+  .options > a { display: flex; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--border-default); }
+  .options > a:first-child { border-top: 1px solid var(--border-default); }
+  span { flex: 1; color: var(--text-secondary); }
+  strong { display: block; color: var(--text-link); font-size: var(--type-card); letter-spacing: var(--tracking-tight); }
+  summary { cursor: pointer; padding-block: 20px; font-weight: 600; }
+  #skjema { scroll-margin-top: 150px; }
+  #skjema a { display: none; }
+  iframe { display: block; width: 100%; height: 820px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
+  @media (max-width: 880px) {
+    .contact { grid-template-columns: 1fr; padding-block: 0; gap: 32px; }
+    .options > a { gap: 12px; padding: 16px 0; }
+  }
+  @media (max-width: 600px) {
+    iframe { display: none; }
+    #skjema a { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
+  }
+</style>
