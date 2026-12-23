@@ -6,63 +6,101 @@ import Footer from '~/components/layout/Footer.astro';
 import Hero from '~/components/sections/Hero.astro';
 import PartnerStrip from '~/components/sections/PartnerStrip.astro';
 import CTA from '~/components/sections/CTA.astro';
+
+const services = [
+  {
+    icon: 'app-window',
+    title: 'Skreddersydde fagsystemer',
+    text: 'Vis oss hvordan dere behandler en sak i dag. Vi bygger et verktøy der dere kan samle dokumenter, følge status og godkjenne arbeidet på ett sted.',
+    href: '/how-we-work',
+    link: 'Slik bygger vi programvare',
+  },
+  {
+    icon: 'file-search',
+    title: 'Automatisering med AI',
+    text: 'Vi bygger agenter som leser avtaler, finner svar med kilde og fyller ut skjemaer. Dere bestemmer hva en fagperson skal kontrollere før noe sendes.',
+    href: '/agents',
+    link: 'Se hva en agent kan gjøre',
+  },
+  {
+    icon: 'arrows-exchange',
+    title: 'Integrasjoner',
+    text: 'Vi kobler Altinn, regnskap og arkiv sammen. Med Altinn Meldinger kan dere for eksempel få brev og vedlegg fra flere selskaper rett inn i saksbehandlingssystemet.',
+    href: '/integrations',
+    link: 'Se hvilke systemer vi kobler sammen',
+  },
+  {
+    icon: 'shopping-bag',
+    title: 'Nettbutikker',
+    text: 'Vi bygger nettbutikker med betaling, frakt og regnskap på plass. Vi kan også hente produktdata fra leverandørene og foreslå nye priser for godkjenning.',
+    href: '/services/ecommerce',
+    link: 'Utforsk nettbutikkene våre',
+  },
+];
 ---
 
-<Layout>
+<Layout
+  title="Okane – Fagsystemer, AI-agenter, integrasjoner og nettbutikker"
+  description="Vi bygger og drifter programvare for norske virksomheter. Se hvordan vi automatiserer dokumentarbeid, kobler sammen systemer og bygger nettbutikker."
+>
   <Header />
-  <Hero />
-  <section class="block" id="samarbeid">
-    <div class="container">
-      <h2 class="block__title">Tre måter å jobbe sammen på</h2>
-      <div class="models">
-        <article>
-          <Icon name="tabler:tag" size={36} />
-          <h3>White-label</h3>
-          <p>Vil dere utvide tilbudet til kundene deres? Dere selger en av løsningene våre under eget navn og med egen profil.</p>
-          <p>Dere har kontakten med kundene. Vi tar oss av teknologien og driften.</p>
-          <a href="/partners">Se hvordan vi jobber med partnere →</a>
-        </article>
-        <article>
-          <Icon name="tabler:settings" size={36} />
-          <h3>Utvikling og drift</h3>
-          <p>Trenger dere en løsning til egen virksomhet? Vi avtaler hva den skal gjøre og bygger den til fastpris i programvarefabrikken vår.</p>
-          <p>Etter lansering drifter, overvåker og videreutvikler vi løsningen på en månedlig avtale.</p>
-          <a href="/how-we-work#fire-vegger">Se hvordan fabrikken fungerer →</a>
-        </article>
-        <article>
-          <Icon name="tabler:affiliate" size={36} />
-          <h3>Inntektsdeling</h3>
-          <p>Har dere kunder til et nytt produkt? Vi utvikler det sammen. Okane dekker alle utviklingskostnader frem til lansering og tar risikoen hvis salget uteblir.</p>
-          <p>Dere står for salget. Når kundene betaler, får vi en avtalt andel av inntektene.</p>
-          <a href="/how-we-work#samarbeid">Sammenlign avtalene →</a>
-        </article>
+  <main>
+    <Hero />
+    <section class="container services" id="tjenester">
+      <div class="heading">
+        <h2>Dette kan vi bygge for dere</h2>
+        <a href="/showcase">Se alle prosjekter ↗</a>
       </div>
-    </div>
-  </section>
-  <PartnerStrip />
-  <CTA
-    title="Hva vil dere bygge?"
-    text="Fortell oss hvem som trenger løsningen og hvordan de gjør jobben i dag. Vi svarer innen en arbeidsdag."
-    primary={{ label: 'Ta kontakt', href: '/agents/form', event: 'prosjekt' }}
-  />
+      <div class="grid-services">
+        {services.map(({ icon, title, text, href, link }) => (
+          <article>
+            <div class="symbol"><Icon name={`tabler:${icon}`} size={28} /></div>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <a href={href} data-umami-event="nav-product" data-umami-event-location="services" data-umami-event-label={title}>{link} →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <PartnerStrip />
+    <section class="container approach" id="samarbeid">
+      <h2>Fra første skisse<br>til daglig drift</h2>
+      <div>
+        <p>Vi starter med dem som skal bruke løsningen. Sammen velger vi én oppgave, prøver ut en første versjon og justerer den før vi setter den i drift.</p>
+        <p>Vi tilbyr fastpris på utvikling med en månedlig avtale for drift og videreutvikling. Dere kan også selge løsningene våre under eget navn. For nye produkter kan vi dekke hele utviklingskostnaden og ta risikoen mens dere står for salget og vi deler inntektene.</p>
+        <a href="/how-we-work#samarbeid">Sammenlign samarbeidsformene →</a>
+      </div>
+    </section>
+    <CTA
+      title="Hva tar for mye tid i dag?"
+      text="Beskriv en oppgave dere vil forenkle, eller et produkt dere vil bygge. Vi svarer innen en arbeidsdag."
+      primary={{ label: 'Ta kontakt', href: '/agents/form', event: 'prosjekt' }}
+    />
+  </main>
   <Footer />
 </Layout>
 
 <style>
-  .models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-8); }
-  article { display: flex; flex-direction: column; gap: var(--space-4); padding: clamp(20px, 2.3vw, 32px); background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: 20px; }
-  article:nth-child(2) { background: var(--accent-soft-bg); }
-  article:last-child {
-    background: var(--o-spruce-dark);
-    border-color: transparent;
-    color: var(--o-white);
-    --text-secondary: #e1ede5;
-    --text-link: #c6f5b6;
+  .services, .approach { padding-block: clamp(48px, 6vw, 88px); }
+  .heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; margin-bottom: 36px; }
+  h2 { font-size: var(--type-section); letter-spacing: -.04em; font-weight: 650; line-height: 1.08; text-wrap: balance; }
+  .grid-services, .approach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6%; }
+  article { display: flex; gap: 22px; border-top: 1px solid var(--border-default); padding-block: 32px; }
+  .symbol { align-self: flex-start; display: grid; place-items: center; background: var(--accent-soft-bg); color: var(--text-link); flex: 0 0 52px; height: 52px; border-radius: 50%; }
+  h3 { font-size: var(--type-card); font-weight: 650; letter-spacing: -.025em; line-height: 1.2; }
+  p { color: var(--text-secondary); line-height: 1.65; margin-block: 14px 20px; }
+  .approach p:first-child { margin-top: 0; font-size: var(--type-lede); color: var(--text-primary); }
+  a { font-weight: 600; color: var(--text-link); }
+  @media (max-width: 800px) {
+    .grid-services, .approach { grid-template-columns: 1fr; }
+    .approach { gap: 24px; }
+    article { gap: 16px; padding-block: 24px; }
+    .symbol { flex-basis: 40px; height: 40px; }
   }
-  article :global(svg) { color: var(--text-link); margin-bottom: var(--space-3); }
-  h3 { font-size: var(--type-card); letter-spacing: var(--tracking-tight); font-weight: 700; }
-  p { color: var(--text-secondary); line-height: 1.6; }
-  article a { border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); margin-top: auto; padding-top: var(--space-4); color: var(--text-link); font-weight: 600; }
-  article a:hover { text-decoration: underline; }
-  @media (max-width: 930px) { .models { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    article { flex-direction: column; }
+    .symbol { width: 40px; }
+  }
 </style>

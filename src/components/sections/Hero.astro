@@ -1,47 +1,85 @@
 ---
-import FactoryHeroArt from '~/components/ui/FactoryHeroArt.astro';
+import { Image } from 'astro:assets';
+import brage from '~/assets/produkter/brage/skjema.webp';
+import peakpower from '~/assets/prosjekter/peakpower/forside-2026-12.png';
+
+const projects = [
+  {
+    name: 'Brage',
+    summary: 'Fra selskapsdokumenter til utfylt Altinn-skjema',
+    href: '/agents/brage',
+    image: brage,
+    alt: 'Brage viser utkast til aksjonærregisteroppgaven med kilder og kontroller.',
+  },
+  {
+    name: 'PeakPower',
+    summary: 'Nettbutikk med en handleassistent som leser datablad',
+    href: '/showcase#netthandel',
+    image: peakpower,
+    alt: 'Forsiden til PeakPower med strømutstyr til bobil, båt og hytte.',
+  },
+];
 ---
 
-<section class="hero">
+<section class="intro">
   <div class="container">
     <div>
-      <h1 class="hero__headline">Vi bygger programvare<br><span>sammen med dere.</span></h1>
-      <p class="hero__sub">
-        Vi bygger og drifter programvare og AI-agenter for dere. Vil dere selge til egne kunder?
-        Dere kan tilby løsningene våre under eget navn eller utvikle et nytt produkt med oss og dele inntektene.
-      </p>
-      <div class="hero__cta">
-        <a href="#samarbeid" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="samarbeid">Velg samarbeidsform ↓</a>
-        <a href="/showcase" class="btn btn--secondary btn--lg" data-umami-event="nav-page" data-umami-event-location="hero" data-umami-event-label="prosjekter">Se prosjektene våre</a>
+      <h1>Programvare for<br><em>jobben dere gjør.</em></h1>
+      <p>Vi bygger og drifter fagsystemer, nettbutikker og AI-agenter. Vi kobler sammen systemene deres slik at ordrer går rett til regnskapet og opplysninger fra dokumenter finner veien inn i skjemaene.</p>
+      <div class="actions">
+        <a class="btn btn--lg" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="prosjekt">Fortell om behovet deres</a>
+        <a href="#tjenester">Se hva vi lager ↓</a>
       </div>
     </div>
-    <div class="factory"><FactoryHeroArt /></div>
+    <div class="gallery">
+      <fieldset>
+        <legend class="sr-only">Velg prosjekt</legend>
+        {projects.map((project, i) => (
+          <label>
+            <input type="radio" name="project" checked={i === 0} value={project.name} class="sr-only" />
+            {project.name}
+          </label>
+        ))}
+      </fieldset>
+      {projects.map((project, i) => (
+        <a class="project" href={project.href} data-umami-event="nav-product" data-umami-event-location="hero" data-umami-event-label={project.name}>
+          <Image src={project.image} alt={project.alt} widths={[480, 800, 1280]} sizes="(max-width: 880px) 95vw, 46vw" loading={i === 0 ? 'eager' : 'lazy'} />
+          <span>{project.summary} <b aria-hidden="true">↗</b></span>
+        </a>
+      ))}
+    </div>
   </div>
 </section>
 
 <style>
-  .hero {
-    --direction: 110deg;
-    background: linear-gradient(var(--direction), var(--bg-app) 30%, var(--accent-soft-bg));
-    padding-block: clamp(44px, 7vw, 112px);
+  .intro {
+    background: radial-gradient(ellipse at 85% 85%, #235b45, transparent 58%), #0b2b22;
+    color: #fbfcfa;
+    padding-block: clamp(48px, 6vw, 96px);
   }
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(var(--border-strong) 1px, transparent 1.2px) center / 18px 18px;
-    mask-image: linear-gradient(var(--direction), transparent 48%, #0008);
-  }
-  .container { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: var(--space-8); }
-  h1 { margin: 0; font-size: clamp(36px, 5.2vw, 66px); letter-spacing: -0.045em; }
-  h1 span { color: var(--text-link); }
-  .hero__sub { max-width: 29em; }
-  .factory :global(.hero__art.fh) { display: block; position: static; transform: none; width: 100%; }
-  @media (max-width: 840px) {
-    .hero { --direction: 180deg; }
-    .container { grid-template-columns: 1fr; }
-    h1 { font-size: clamp(34px, 8.8vw, 58px); }
-    .factory { width: min(76%, 340px); margin-inline: auto; }
-    .hero__cta, .hero__sub { margin-top: var(--space-6); }
+  .container { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; }
+  h1 { font-size: clamp(44px, 5.5vw, 72px); line-height: 1.04; letter-spacing: -.05em; font-weight: 650; }
+  em { color: #c6efb6; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.045em; font-size: 1.08em; }
+  p { margin-top: 26px; max-width: 28em; font-size: var(--type-lede); line-height: 1.55; color: #d9e7de; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 26px; margin-top: 36px; }
+  a { color: inherit; font-weight: 600; }
+  .btn { background: #c6efb6; color: #0b2b22; border-radius: 8px; }
+  .btn:hover { background: #ddffd0; }
+  .gallery { min-width: 0; }
+  fieldset { display: flex; gap: 24px; margin-bottom: 18px; }
+  label { cursor: pointer; color: #cadbd2; font-weight: 600; padding-bottom: 5px; border-bottom: 2px solid transparent; }
+  label:has(:checked) { color: #c6efb6; border-color: currentColor; }
+  label:has(:focus-visible) { outline: 2px solid white; outline-offset: 4px; }
+  .project { display: block; }
+  .project + .project { display: none; }
+  .gallery:has(label:last-child :checked) .project { display: none; }
+  .gallery:has(label:last-child :checked) .project:last-child { display: block; }
+  img { width: 100%; aspect-ratio: 1.6; object-fit: cover; object-position: top; border-radius: 10px; box-shadow: 0 18px 40px #001b1638; }
+  .project span { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; font-size: var(--text-sm); }
+  b { font-size: 22px; color: #c6efb6; }
+  @media (max-width: 880px) {
+    .container { grid-template-columns: 1fr; gap: 42px; }
+    h1 { font-size: clamp(36px, 10.4vw, 68px); }
+    .actions { margin-top: 24px; }
   }
 </style>
