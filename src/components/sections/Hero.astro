@@ -1,26 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import brage from '~/assets/produkter/brage/skjema.webp';
-import peakpower from '~/assets/prosjekter/peakpower/forside-2026-12.png';
-
-const projects = [
-  {
-    name: 'Brage',
-    event: 'Brage',
-    summary: 'Fra selskapsdokumenter til utfylt Altinn-skjema',
-    href: '/agents/brage',
-    image: brage,
-    alt: 'Brage viser aksjekapital og antall aksjer i et utkast til aksjonærregisteroppgaven.',
-  },
-  {
-    name: 'Peakpower.no',
-    event: 'PeakPower',
-    summary: 'Nettbutikk med en handleassistent som leser datablad',
-    href: '/projects#netthandel',
-    image: peakpower,
-    alt: 'Forsiden til Peakpower.no med strømutstyr til bobil, båt og hytte.',
-  },
-];
+import ProductArt from '~/components/ui/ProductArt.astro';
 ---
 
 <section class="intro">
@@ -33,23 +12,7 @@ const projects = [
         <a href="/projects">Se hva vi har bygget ↗</a>
       </div>
     </div>
-    <div class="gallery">
-      <fieldset>
-        <legend class="sr-only">Velg prosjekt</legend>
-        {projects.map((project, i) => (
-          <label>
-            <input type="radio" name="project" checked={i === 0} value={project.name} class="sr-only" />
-            {project.name}
-          </label>
-        ))}
-      </fieldset>
-      {projects.map((project, i) => (
-        <a class="project" href={project.href} data-umami-event="nav-product" data-umami-event-location="hero" data-umami-event-label={project.event}>
-          <Image src={project.image} alt={project.alt} widths={[480, 800, 1280]} sizes="(max-width: 880px) 95vw, 46vw" loading={i === 0 ? 'eager' : 'lazy'} />
-          <span>{project.summary} <b aria-hidden="true">↗</b></span>
-        </a>
-      ))}
-    </div>
+    <ProductArt />
   </div>
 </section>
 
@@ -67,18 +30,6 @@ const projects = [
   a { color: inherit; font-weight: 600; }
   .btn { background: #c6efb6; color: #0b2b22; border-radius: 8px; }
   .btn:hover { background: #ddffd0; }
-  .gallery { min-width: 0; }
-  fieldset { display: flex; gap: 24px; margin-bottom: 18px; }
-  label { cursor: pointer; color: #cadbd2; font-weight: 600; padding-bottom: 5px; border-bottom: 2px solid transparent; }
-  label:has(:checked) { color: #c6efb6; border-color: currentColor; }
-  label:has(:focus-visible) { outline: 2px solid white; outline-offset: 4px; }
-  .project { display: block; }
-  .project + .project { display: none; }
-  .gallery:has(label:last-child :checked) .project { display: none; }
-  .gallery:has(label:last-child :checked) .project:last-child { display: block; }
-  img { width: 100%; aspect-ratio: 1.6; object-fit: cover; object-position: top; border-radius: 10px; box-shadow: 0 18px 40px #001b1638; }
-  .project span { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; font-size: var(--text-sm); }
-  b { font-size: 22px; color: #c6efb6; }
   @media (max-width: 880px) {
     .intro { padding-block: 36px 24px; }
     .container { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -86,10 +37,6 @@ const projects = [
     p { margin-top: 18px; line-height: 1.5; max-width: 36em; }
     .actions { margin-top: 22px; gap: 4px 18px; }
     .actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
-    fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 12px; }
-    label { display: grid; place-items: center; min-height: 46px; padding: 0; border-bottom-color: #ffffff38; }
-    .project span { margin-top: 10px; line-height: 1.4; min-height: 40px; }
-    .gallery { width: 100%; max-width: 580px; justify-self: center; }
   }
   @media (max-width: 560px) {
     p { font-size: var(--text-base); }

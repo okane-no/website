@@ -11,7 +11,7 @@
 
 ## [Tjenester](https://okane.no/services)
 
-- [Skreddersydde fagsystemer](https://okane.no/services/software): saksbehandling, dokumenter og godkjenning i én arbeidsflyt, koblet til eksisterende systemer.
+- [Produktutvikling](https://okane.no/services/software): utvikling av digitale tjenester og interne verktøy fra første skisse til lansering og drift.
 - [Slik bygger vi AI-agenter](https://okane.no/services/agents): agenter for kundens eget fagområde, koblet til systemene de allerede bruker.
 
 ## Nettbutikk
