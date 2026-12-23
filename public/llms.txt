@@ -12,7 +12,7 @@
 ## [Tjenester](https://okane.no/services)
 
 - [Produktutvikling](https://okane.no/services/software): utvikling av digitale tjenester og interne verktøy fra første skisse til lansering og drift.
-- [Slik bygger vi AI-agenter](https://okane.no/services/agents): agenter for kundens eget fagområde, koblet til systemene de allerede bruker.
+- [AI-transformasjon](https://okane.no/services/ai): kartlegging, utprøving og innføring av AI i arbeidsprosesser, fra dokumentsøk til AI-agenter.
 
 ## Nettbutikk
 

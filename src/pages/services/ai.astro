@@ -6,73 +6,76 @@ import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
 import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
+import AiArt from '~/components/ui/AiArt.astro';
 import Zoom from '~/components/ui/Zoom.astro';
 import brage from '~/assets/produkter/brage/skjema.webp';
 
-const description = 'Vi bygger AI-agenter som leser dokumenter, kontrollerer opplysninger og følger opp saker i systemene dere bruker. Dere bestemmer når en person skal godkjenne.';
+const title = 'AI-transformasjon';
+const path = '/services/ai';
+const description = 'Vi hjelper dere å finne ut hvor AI kan spare tid eller redusere feil. Sammen tester vi løsningen, måler resultatet og tar den i bruk i systemene dere allerede har.';
 
 const examples = [
   {
     icon: 'file-search',
-    title: 'Finn svaret i avtalen',
-    text: 'En kunde vil vite når avtalen kan sies opp. Agenten finner riktig avtale, viser avsnittet om oppsigelse og lager et svar dere kan sende til kunden.',
+    title: 'Finn svar i egne dokumenter',
+    text: 'En kunde spør når avtalen kan sies opp. Kundebehandleren får et svar med lenke til riktig avsnitt og kan sjekke ordlyden før kunden får svar.',
     href: '/agents/brage/private-ai',
     link: 'Se hvordan dokumentsøk fungerer',
   },
   {
     icon: 'mail-forward',
-    title: 'Følg opp en henvendelse',
-    text: 'En reklamasjon kommer på e-post. Agenten slår opp ordren, knytter bildene til saken og foreslår hva dere må spørre kunden om før saken kan behandles.',
+    title: 'Få oversikt over en sak',
+    text: 'Når en kollega tar over en sak, kan AI oppsummere e-postene, trekke ut det kunden er lovet og vise hvilke spørsmål som fortsatt står åpne.',
     href: '/services/software',
     link: 'Les om produktutvikling',
   },
   {
     icon: 'shopping-bag',
-    title: 'Hold nettbutikken oppdatert',
-    text: 'En leverandør sender en ny prisliste. Agenten finner produktene som har endret pris, beregner nye prisforslag og viser dem for den som skal godkjenne.',
+    title: 'Oppdater en produktkatalog',
+    text: 'En leverandør sender nye datablad. AI henter ut mål og egenskaper, sammenligner dem med nettbutikken og viser endringene for den som har ansvar for produktene.',
     href: '/services/ecommerce',
     link: 'Se hvordan vi bygger nettbutikker',
   },
 ];
 
 const steps = [
-  ['Velg én oppgave', 'Vis oss hvordan dere gjør jobben i dag. Vi ser på hvor lang tid den tar, og hva som kjennetegner et godt resultat.'],
-  ['Prøv på egne data', 'I løpet av første uke prøver vi en første versjon i et testmiljø. Vi bruker både vanlige saker og eksempler der noe mangler.'],
-  ['Mål resultatet', 'Fagfolkene deres går gjennom forslagene. Vi måler hvor ofte agenten treffer, hva den overser og hvor mye tid dere bruker på kontroll.'],
-  ['Sett agenten i drift', 'Vi kobler agenten til systemene deres og avtaler hvilke handlinger som krever godkjenning. Vi følger med på driften og retter feil.'],
+  ['Finn tidstyvene', 'Vi følger en oppgave fra start til slutt sammen med dem som gjør jobben. Hvor går tiden? Når oppstår det feil? Noen ganger holder det å koble to systemer sammen.'],
+  ['Test i liten skala', 'Vi velger én oppgave og prøver ut en løsning på kjente saker. Fagfolkene deres vurderer svarene, også når opplysningene er mangelfulle eller motstridende.'],
+  ['Mål forskjellen', 'Vi sammenligner tidsbruk og feil før og etter testen. Tiden det tar å kontrollere og rette forslagene, teller også med. Dere avgjør om gevinsten forsvarer kostnaden.'],
+  ['Ta løsningen i bruk', 'Vi kobler løsningen til verktøyene dere bruker, og øver med teamet på når de må gripe inn. Etter lansering følger vi med på kvaliteten og justerer sammen med dere.'],
 ];
 
 const faq = [
   {
-    q: 'Hvilke systemer kan agenten jobbe i?',
-    a: 'Vi kan koble agenten til blant annet SharePoint, Microsoft 365, kunderegisteret og regnskapssystemet. Før vi starter, sjekker vi hvilke data agenten kan lese og hva den kan oppdatere. <a href="/integrations">Les om integrasjoner</a>.',
+    q: 'Hvor starter vi hvis vi har mange ideer?',
+    a: 'Ta med et par oppgaver som går igjen. Vi vurderer hvor ofte dere gjør dem, hvilke data som finnes og hva som skjer hvis svaret blir feil. Så velger vi en oppgave der vi kan måle om AI hjelper.',
+  },
+  {
+    q: 'Kan vi bruke systemene vi har fra før?',
+    a: 'Ja. Vi undersøker først hva dere kan gjøre med verktøyene dere allerede betaler for. Ved behov kan vi koble til for eksempel SharePoint, Microsoft 365, kunderegisteret eller regnskapssystemet. <a href="/integrations">Les om integrasjoner</a>.',
   },
   {
     q: 'Hvem får se dokumentene?',
-    a: 'Agenten følger tilgangene dere allerede har. Når en ansatt stiller et spørsmål, henter agenten svaret fra dokumenter den ansatte selv har tilgang til.',
+    a: 'Vi avklarer hvilke kilder løsningen skal bruke og tester tilgangene før lansering. Ved dokumentsøk skal hver ansatt bare få svar fra dokumenter de selv har tilgang til. Vi kan også sette opp <a href="/blog/private-language-model">en privat språkmodell</a>.',
   },
   {
-    q: 'Hva om agenten tar feil?',
-    a: 'I piloten tester vi når agenten bør stoppe og be om hjelp. Hvis den mangler grunnlag for et svar, skal den si fra. Oppgaver den ikke løser godt nok, blir hos fagfolkene deres.',
+    q: 'Hva om en AI-agent tar feil?',
+    a: 'Vi avtaler hva agenten kan gjøre på egen hånd, og tester når den skal stoppe og be om hjelp. Dere kan kreve at en medarbeider ser over og godkjenner en handling før agenten utfører den.',
   },
   {
-    q: 'Hvor kan agenten kjøre?',
-    a: 'Vi kan drifte agenten i deres sky eller på egne servere med <a href="/blog/private-language-model">en privat språkmodell</a>.',
-  },
-  {
-    q: 'Hva koster det å bygge en agent?',
-    a: 'Prisen avhenger av oppgaven, datakildene og hvilke systemer vi skal koble til. Vi avtaler hva agenten skal klare og gir dere en fastpris for utviklingen. Vi tilbyr også en månedlig avtale for drift og videreutvikling.',
+    q: 'Hvordan avtaler vi pris?',
+    a: 'Vi avtaler hvilke oppgaver løsningen skal håndtere, hvilke systemer vi skal koble til og hvordan vi skal teste resultatet. Dere får en fastpris på utviklingen. Vi tilbyr også drift og videreutvikling på en månedlig avtale.',
   },
 ];
 ---
 
 <Layout
-  title="AI-agenter for norske virksomheter · Okane"
+  title="AI-transformasjon og AI-agenter for norske virksomheter · Okane"
   description={description}
-  breadcrumbs={[{ name: 'Tjenester', path: '/services' }, { name: 'AI-agenter', path: '/services/agents' }]}
+  breadcrumbs={[{ name: 'Tjenester', path: '/services' }, { name: title, path }]}
   schema={[{
-    '@type': 'Service', '@id': 'https://okane.no/services/agents#service', name: 'AI-agenter',
-    serviceType: 'Utvikling av AI-agenter', url: 'https://okane.no/services/agents', description,
+    '@type': 'Service', '@id': new URL(path + '#service', Astro.site).href, name: title,
+    serviceType: 'Innføring av AI og utvikling av AI-agenter', url: new URL(path, Astro.site).href, description,
     provider: { '@id': 'https://okane.no/#org' }, areaServed: { '@type': 'Country', name: 'Norge' },
   }]}
 >
@@ -82,14 +85,41 @@ const faq = [
       <div class="container split">
         <div>
           <a href="/services">← Tjenester</a>
-          <h1>La en AI-agent ta <em>rutinearbeidet.</em></h1>
-          <p>Vi bygger agenter som leser dokumenter, sjekker tall og følger opp saker i systemene dere bruker. Dere bestemmer hva agenten kan gjøre selv, og når den skal spørre en kollega.</p>
+          <h1>{title}</h1>
+          <p>Hvor i arbeidsdagen kan AI gjøre en forskjell? Vi går gjennom oppgavene sammen med dere, prøver ut løsninger med dem som skal bruke dem og måler hva dere faktisk sparer i tid og arbeid.</p>
           <div class="hero__cta">
-            <a class="btn btn--primary btn--lg" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="automatisering">Beskriv oppgaven</a>
-            <a href="#tjenester">Se flere eksempler ↓</a>
+            <a class="btn btn--primary btn--lg" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="ai-transformasjon">Snakk med oss om AI</a>
+            <a href="#tjenester">Se eksempler ↓</a>
           </div>
         </div>
+        <AiArt />
+      </div>
+    </section>
 
+    <section class="block" id="tjenester">
+      <div class="container">
+        <h2 class="block__title">Tre måter å bruke AI på</h2>
+        <div class="examples">
+          {examples.map(({ icon, title, text, href, link }) => (
+            <article>
+              <Icon name={`tabler:${icon}`} size={30} />
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <a href={href} data-umami-event="nav-product" data-umami-event-location="ai-transformasjon" data-umami-event-label={icon}>{link} →</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="block agents" id="agenter">
+      <div class="container split">
+        <div>
+          <h2 class="block__title">AI-agenter</h2>
+          <p>En AI-agent kan følge en oppgave gjennom flere systemer. Når en faktura kommer inn, kan agenten finne bestillingen, sammenligne varelinjene og sende saken til riktig person.</p>
+          <p>Dere bestemmer hva agenten får gjøre selv. Prøv de to fakturaene og se hvordan et frakttillegg endrer hvem som må følge opp.</p>
+          <a href="/how-we-work">Se hvordan vi selv bruker AI-agenter →</a>
+        </div>
         <aside class="demo" aria-label="Interaktivt eksempel på fakturakontroll">
           <div class="eyebrow"><Icon name="tabler:receipt" size={21} /> Eksempel på fakturakontroll</div>
           <fieldset>
@@ -118,22 +148,6 @@ const faq = [
       </div>
     </section>
 
-    <section class="block" id="tjenester">
-      <div class="container">
-        <h2 class="block__title">Hva kan en agent gjøre hos dere?</h2>
-        <div class="examples">
-          {examples.map(({ icon, title, text, href, link }) => (
-            <article>
-              <Icon name={`tabler:${icon}`} size={30} />
-              <h3>{title}</h3>
-              <p>{text}</p>
-              <a href={href} data-umami-event="nav-product" data-umami-event-location="ai-agents" data-umami-event-label={icon}>{link} →</a>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
     <section class="block proof-section" id="prinsipper">
       <div class="container split">
         <div>
@@ -141,7 +155,7 @@ const faq = [
           <h2 class="block__title">Hvor kommer tallene fra?</h2>
           <p>Når Brage fyller ut aksjonærregisteroppgaven, kan dere åpne kilden ved hvert felt og kontrollere tallet mot aksjeeierboken. Mangler det dokumentasjon, lar Brage feltet stå tomt.</p>
           <p>Dere ser hva agenten har gjort, retter eventuelle feil og godkjenner før noe sendes inn.</p>
-          <a href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="ai-agents" data-umami-event-label="brage">Se hvordan Brage fungerer →</a>
+          <a href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="ai-transformasjon" data-umami-event-label="brage">Se hvordan Brage fungerer →</a>
         </div>
         <figure class="preview__body--shot">
           <Image src={brage} widths={[480, 800, 1280, 2000]} sizes="(max-width: 880px) 95vw, 52vw" quality={88}
@@ -153,7 +167,7 @@ const faq = [
 
     <section class="block" id="slik">
       <div class="container">
-        <h2 class="block__title">Fra første test til daglig drift</h2>
+        <h2 class="block__title">Fra første test til nye arbeidsvaner</h2>
         <ol class="caps caps--steps">
           {steps.map(([title, text], i) => (
             <li class="cap">
@@ -167,9 +181,9 @@ const faq = [
     </section>
     <FAQ title="Før dere setter i gang" items={faq} />
     <CTA
-      title="Hvilken oppgave gjentar dere hver dag?"
-      text="Fortell oss hva dere gjør for hånd og hvilke systemer dere bruker. Vi svarer innen en arbeidsdag."
-      primary={{ label: 'Beskriv oppgaven', href: '/agents/form', event: 'automatisering' }}
+      title="Hvor kan AI hjelpe dere?"
+      text="Fortell oss om en oppgave som tar tid, eller en idé dere vil prøve ut. Vi svarer innen en arbeidsdag."
+      primary={{ label: 'Beskriv oppgaven', href: '/agents/form', event: 'ai-transformasjon' }}
     />
   </main>
   <Footer />
@@ -178,8 +192,8 @@ const faq = [
 <style>
   .split { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 7%; }
   .intro { padding-block: clamp(48px, 6vw, 88px); }
-  h1 { margin-block: 24px; font-size: clamp(42px, 5.3vw, 68px); line-height: 1.03; font-weight: 650; letter-spacing: -.05em; }
-  em { display: block; color: var(--text-link); font: italic 1.08em/1.08 Georgia, serif; }
+  h1 { margin-block: 24px; font-size: clamp(36px, 4.8vw, 64px); line-height: 1.03; font-weight: 650; letter-spacing: -.05em; }
+  .agents .split > div p { margin: 18px 0; font-size: var(--text-lg); color: var(--text-secondary); line-height: 1.55; }
   .intro .split > div > p { max-width: 30em; font-size: var(--type-lede); line-height: 1.55; color: var(--text-secondary); }
   .intro .btn { border-radius: 8px; }
   .hero__cta { align-items: center; gap: 8px 24px; margin-top: 28px; }
@@ -211,7 +225,7 @@ const faq = [
   article a { margin-top: auto; }
   h3 { font-weight: 700; font-size: var(--text-lg); line-height: 1.25; }
   article p, .proof-section p { color: var(--text-secondary); line-height: 1.6; }
-  .proof-section { background: var(--bg-subtle); }
+  .agents { background: var(--bg-subtle); }
   .proof-section .split { grid-template-columns: 2fr 3fr; }
   .proof-section h2 { margin-block: 14px 20px; }
   .proof-section p { margin-bottom: 14px; }
@@ -219,7 +233,7 @@ const faq = [
   @media (max-width: 880px) {
     .split, .proof-section .split, .examples { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .intro, section.block { padding-block: 40px; }
-    h1 { font-size: clamp(34px, 10vw, 60px); margin-block: 16px; }
+    h1 { font-size: clamp(28px, 9vw, 60px); margin-block: 16px; }
     .hero__cta { margin-top: 18px; }
     article { gap: 10px; padding-top: 18px; }
     .examples { gap: 20px; }
