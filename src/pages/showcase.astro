@@ -1,0 +1,38 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+import Products from '~/components/sections/Products.astro';
+import AltinnIntegrations from '~/components/sections/AltinnIntegrations.astro';
+import Commerce from '~/components/sections/Commerce.astro';
+import FAQ from '~/components/sections/FAQ.astro';
+import CTA from '~/components/sections/CTA.astro';
+---
+
+<Layout
+  title="Prosjekter – Brage, Altinn Meldinger og PeakPower · Okane"
+  description="Se hvordan vi har bygget en skjemahjelper for Altinn, en integrasjon for postmottak og en nettbutikk for PeakPower."
+  breadcrumbs={[{ name: 'Prosjekter', path: '/showcase' }]}
+>
+  <Header />
+  <section class="hero hero--compact">
+    <div class="container">
+      <h1 class="hero__headline hero__headline--page">Dette har vi bygget</h1>
+      <div class="hero__cta">
+        <a class="btn btn--secondary" href="#produkter">Brage</a>
+        <a class="btn btn--secondary" href="#altinn">Altinn Meldinger</a>
+        <a class="btn btn--secondary" href="#netthandel">PeakPower</a>
+      </div>
+    </div>
+  </section>
+  <Products />
+  <AltinnIntegrations />
+  <Commerce />
+  <FAQ />
+  <CTA
+    title="Har dere en lignende oppgave?"
+    text="Vis oss hvordan dere løser den i dag, så ser vi på hva vi kan bygge sammen."
+    primary={{ label: 'Ta kontakt', href: '/agents/form', event: 'prosjekter' }}
+  />
+  <Footer />
+</Layout>

@@ -1,14 +1,17 @@
 # Okane
 
-> Okane AS (organisasjonsnummer 938 401 934, Tønsberg) bygger og drifter AI-agenter for norske virksomheter. Hver agent er laget for ett fagområde, oppgir kilden for svarene sine, og kan kjøre i kundens egen sky, på egne servere eller på språkmodeller driftet i Norge.
+> Okane AS (organisasjonsnummer 938 401 934, Tønsberg) utvikler programvare og AI-agenter sammen med kundene. Vi tilbyr fastpris gjennom vår egen programvarefabrikk. I partnerskap dekker vi utviklingen og tar risikoen mot en andel av inntektene. Partneren står for salget.
 
-## AI-agenter
+- [Slik jobber vi](https://okane.no/how-we-work): fastpris og partnerskap med inntektsdeling.
+
+## [Prosjekter](https://okane.no/showcase)
 
 - [Brage](https://okane.no/agents/brage): fyller ut offentlige skjema i Altinn, som aksjonærregisteroppgaven, fra virksomhetens egne dokumenter, med kilde på hvert felt. En saksbehandler godkjenner før noe sendes inn.
 - [Brage: privat språkmodell på egne dokumenter](https://okane.no/agents/brage/private-ai): spørsmål og svar på dokumenter i SharePoint og filområder, med kilde til hver påstand. Hver person får bare svar fra dokumenter Entra ID-gruppene gir tilgang til.
-- [Slik bygger vi AI-agenter](https://okane.no/agents): agenter for kundens eget fagområde, koblet til systemene de allerede bruker.
 
-## Plattform
+## Tjenester
+
+- [Slik bygger vi AI-agenter](https://okane.no/agents): agenter for kundens eget fagområde, koblet til systemene de allerede bruker.
 
 - [NAIP, Norwegian AI Platform](https://okane.no/services/naip): åpne språkmodeller bak et OpenAI-kompatibelt API, driftet i Norge av et norsk selskap. Agentene kan kjøre på den.
 

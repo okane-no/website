@@ -11,13 +11,13 @@ interface Props {
   schema?: Record<string, unknown>[];
   // Pages that shouldn't be in search yet
   noindex?: boolean;
-  // The trail below the front page, e.g. AI-agenter › Brage, for the breadcrumb in search results
+  // The trail below the front page, e.g. Prosjekter › Brage, for the breadcrumb in search results
   breadcrumbs?: { name: string; path: string }[];
 }
 
 const {
-  title = 'Okane – AI-agenter for norske virksomheter',
-  description = 'Okane bygger AI-agenter som gjør fagarbeid med kilde på hvert svar, i deres sky, på egne servere eller på språkmodeller i Norge. Brage fyller ut Altinn-skjema.',
+  title = 'Okane – Programvare til fastpris eller med inntektsdeling',
+  description = 'Vi utvikler programvare og AI-agenter sammen med dere. Avtal en fastpris eller bli salgspartner og del inntektene med oss.',
   image = '/og/okane.png',
   imageAlt = 'Okane: Agenten gjør grovarbeidet. Fagfolkene tar beslutningene. AI-agenter for norsk fagarbeid.',
   schema = [],
@@ -41,7 +41,7 @@ const organisation = {
   identifier: { '@type': 'PropertyValue', propertyID: 'Organisasjonsnummer', value: '938401934' },
   address: { '@type': 'PostalAddress', addressLocality: 'Tønsberg', addressRegion: 'Vestfold', addressCountry: 'NO' },
   areaServed: { '@type': 'Country', name: 'Norge' },
-  knowsAbout: ['AI-agenter', 'Språkmodeller', 'Retrieval-augmented generation', 'Altinn-integrasjon', 'Systemintegrasjon'],
+  knowsAbout: ['Programvareutvikling', 'AI-agenter', 'Språkmodeller', 'Retrieval-augmented generation', 'Altinn-integrasjon', 'Systemintegrasjon'],
   sameAs: ['https://virksomhet.brreg.no/nb/oppslag/enheter/938401934'],
 };
 const website = { '@type': 'WebSite', '@id': 'https://okane.no/#website', url: 'https://okane.no/', name: 'Okane', inLanguage: 'nb-NO', publisher: { '@id': 'https://okane.no/#org' } };

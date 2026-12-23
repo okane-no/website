@@ -1,30 +1,18 @@
 ---
-import HeroArt from '~/components/ui/HeroArt.astro';
+import FactoryHeroArt from '~/components/ui/FactoryHeroArt.astro';
 ---
 
 <section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <h1 class="hero__headline">
-        <span>Agenten gjør grovarbeidet.</span><br>
-        <em>Fagfolkene tar beslutningene.</em>
-      </h1>
-
-      <p class="hero__sub">
-        Vi bygger og drifter AI-agenter som tar rutinearbeidet, så dere får tid til det som krever faglig skjønn. Dere bestemmer hvor mye agenten gjør på egen hånd.
-      </p>
-
-      <div class="hero__cta">
-        <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="automatisering">Fortell hva dere vil automatisere</a>
-      </div>
-
-      <div class="hero__meta">
-        <span><b>Kjørende agent</b> første uke</span>
-        <span><b>I deres sky</b> eller på egne servere</span>
-        <span><b>Språkmodeller</b> i Norge</span>
-      </div>
+  <div class="container">
+    <h1 class="hero__headline">Vi bygger programvare<br>sammen med dere.</h1>
+    <p class="hero__sub">
+      Vi utvikler programvare og AI-agenter til fastpris. Har dere kunder å selge til?
+      Da kan vi ta kostnaden og risikoen ved å utvikle produktet mot en andel av salget.
+    </p>
+    <div class="hero__cta">
+      <a href="#samarbeid" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="samarbeid">Velg samarbeidsform</a>
+      <a href="/showcase" class="btn btn--secondary btn--lg" data-umami-event="nav-page" data-umami-event-location="hero" data-umami-event-label="prosjekter">Se prosjektene våre</a>
     </div>
-
-    <HeroArt />
+    <FactoryHeroArt />
   </div>
 </section>

@@ -12,12 +12,11 @@ import forside from '~/assets/prosjekter/peakpower/forside-2026-12.png';
 // How Okane delivers software: an in-house software factory of agents writes the code, and our
 // engineers build the four walls the agents work inside. That is why we price the delivery, not hours.
 
-// Hourly consultancy against the factory, one row per question a buyer asks
 const compare = [
-  { q: 'Dere betaler for', them: 'Konsulenttimer, også for koden', us: 'Seniortid og tokens' },
-  { q: 'Koden skrives av', them: 'Konsulenter, i arbeidstiden', us: 'Agenter i fabrikken, døgnet rundt' },
-  { q: 'Seniorene bruker tiden på', them: 'Å skrive koden selv', us: 'Å definere oppgaven, godkjenne planen og gå gjennom resultatet' },
-  { q: 'Kvaliteten sikres av', them: 'Vanene til den enkelte utvikler', us: 'Regler og tester hver endring må gjennom' },
+  { q: 'Når passer det?', fixed: 'Dere vet hva dere trenger og vil kjenne prisen på forhånd.', partner: 'Dere har en salgskanal og flere kunder med samme behov.' },
+  { q: 'Hvem betaler for utviklingen?', fixed: 'Dere betaler avtalt pris for leveransen.', partner: 'Okane dekker utviklingen og tar risikoen hvis ingen kjøper.' },
+  { q: 'Hva gjør dere?', fixed: 'Dere viser oss arbeidsflyten og tester løsningen mot avtalte krav.', partner: 'Dere henter inn behov fra kundene og står for salget.' },
+  { q: 'Hva avtaler vi først?', fixed: 'Omfang, pris og kriterier for godkjenning.', partner: 'Første versjon, salgsansvar og hvordan vi beregner og fordeler inntektene.' },
 ];
 
 // From task to production: the senior engineer at steps 1, 2 and 4, the agents at 3
@@ -73,19 +72,19 @@ const faq = [
     a: 'De bygger og vedlikeholder de fire veggene, tar de vanskelige arkitekturvalgene og snakker med dere: forstår behovet, skriver oppgavene og godkjenner det som går i produksjon.',
   },
   {
-    q: 'Blir det billigere enn et vanlig konsulentprosjekt?',
-    a: 'Som regel, fordi arbeidet som tar flest timer, gjøres av agenter. Dere betaler for seniortiden og tokens agentene bruker, og veggene vi allerede har bygget, betaler dere ikke for på nytt.',
+    q: 'Hva om vi ønsker mer enn det fastprisen dekker?',
+    a: 'Vi går gjennom endringen sammen og avtaler eventuell ny pris før vi utvider leveransen.',
   },
   {
-    q: 'Hva koster det?',
-    a: 'Det avhenger av hva som skal bygges. Etter et arbeidsmøte får dere et anslag på seniortid og tokens. PeakPower.no ble bygget for en brøkdel av hva et vanlig konsulentprosjekt ville kostet.',
+    q: 'Hvordan starter vi et partnerskap?',
+    a: 'Ta med et eksempel på en kunde som vil kjøpe løsningen. Vi ser sammen på behovet, hva kunden vil betale og hvordan dere kan nå flere med samme behov. Deretter vurderer vi om vi kan finansiere utviklingen mot en andel av salgsinntektene.',
   },
 ];
 ---
 
 <Layout
-  title="Slik jobber vi: en programvarefabrikk, ikke timer · Okane"
-  description="Hos Okane bygger AI-agentene. Vår egen programvarefabrikk lar AI-agenter skrive, teste og levere koden, mens utviklerne våre bygger rammene de jobber innenfor. Det gjør leveransene billigere."
+  title="Slik jobber vi – fastpris og inntektsdeling · Okane"
+  description="Sammenlign fastpris og partnerskap med inntektsdeling. Se hvordan seniorutviklere og AI-agenter jobber sammen i programvarefabrikken vår."
   breadcrumbs={[{ name: 'Slik jobber vi', path: '/how-we-work' }]}
 >
   <Header ctaLabel="Ta kontakt" ctaHref="/agents/form" ctaEvent="slik-jobber-vi" />
@@ -115,13 +114,13 @@ const faq = [
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="samarbeid">
     <div class="container">
       <header class="block__header reveal">
         <div class="block__sub-wrap">
-          <h2 class="block__title">Timene går til<br>det som teller.</h2>
+          <h2 class="block__title">Hvilken avtale passer dere?</h2>
           <p class="block__sub">
-            I et vanlig konsulentprosjekt går de fleste timene til å skrive kode. Hos oss skriver agentene koden, og seniortimene går til å styre arbeidet. Dere betaler for langt færre timer.
+            Vi bygger i den samme programvarefabrikken uansett avtale. Forskjellen ligger i hvem som finansierer utviklingen og hvordan vi får betalt.
           </p>
         </div>
       </header>
@@ -131,16 +130,16 @@ const faq = [
           <thead>
             <tr>
               <th scope="col"><span class="sr-only">Spørsmål</span></th>
-              <th scope="col">Konsulent på timer</th>
-              <th scope="col">Okane</th>
+              <th scope="col">Fastpris</th>
+              <th scope="col">Inntektsdeling</th>
             </tr>
           </thead>
           <tbody>
             {compare.map((r) => (
               <tr>
                 <th scope="row">{r.q}</th>
-                <td class="muted">{r.them}</td>
-                <td><b>{r.us}</b></td>
+                <td>{r.fixed}</td>
+                <td>{r.partner}</td>
               </tr>
             ))}
           </tbody>
@@ -206,40 +205,6 @@ const faq = [
     </div>
   </section>
 
-  <section class="block">
-    <div class="container">
-      <header class="block__header reveal">
-        <div class="block__sub-wrap">
-          <h2 class="block__title">Tokenomics.</h2>
-          <p class="block__sub">
-            En agent koster tokens, ikke timer, og tokens er billige sammenlignet med en konsulenttime. Når agentene gjør arbeidet og utviklerne passer på rammene, faller kostnaden for hver leveranse.
-          </p>
-        </div>
-      </header>
-
-      <div class="caps caps--three-up reveal">
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Tokens i stedet for timer</h4>
-            <p>Arbeidet som tar flest timer i et vanlig prosjekt, gjør agentene for noen kroner i tokens. Seniortiden brukes bare der den trengs.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Seniorer der det teller</h4>
-            <p>Erfarne utviklere bruker tiden på arkitektur, sikkerhet og de vanskelige valgene. Agentene skriver resten av koden.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Endringer koster lite</h4>
-            <p>Når veggene står, er en ny funksjon en ny oppgave til fabrikken, ikke et nytt prosjekt med ny prislapp.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <Proof
     title="PeakPower.no: hele butikken for prisen av et forprosjekt."
     text="Nettbutikken, koblingene til Vipps, Bring og Fiken og agentene som holder prisene og produktdataene oppdatert, er bygget i fabrikken. Fra første linje kode til drift har det kostet omtrent det et vanlig konsulentprosjekt bruker før koden skrives."
@@ -254,7 +219,7 @@ const faq = [
 
   <CTA
     title="Hva vil dere bygge?"
-    text="Fortell hva dere trenger, så svarer vi med hvordan fabrikken ville løst det og omtrent hva det vil koste."
+    text="Fortell oss hva dere trenger, og om dere vil ha et tilbud til fastpris eller diskutere et partnerskap."
     primary={{ label: 'Fortell hva dere vil bygge', href: '/agents/form', event: 'slik-jobber-vi' }}
   />
 

@@ -3,29 +3,48 @@ import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
 import Hero from '~/components/sections/Hero.astro';
-import Products from '~/components/sections/Products.astro';
-import AltinnIntegrations from '~/components/sections/AltinnIntegrations.astro';
-import Commerce from '~/components/sections/Commerce.astro';
 import PartnerStrip from '~/components/sections/PartnerStrip.astro';
-import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
 ---
 
-<Layout
-  title="Okane – AI-agenter for norske virksomheter"
-  description="Okane bygger AI-agenter for norsk fagarbeid, med kilde på hvert svar. Brage fyller ut Altinn-skjema fra virksomhetens egne dokumenter."
->
-  <Header ctaLabel="Ta kontakt" ctaHref="/agents/form" ctaEvent="automatisering" />
+<Layout>
+  <Header />
   <Hero />
+  <section class="block" id="samarbeid">
+    <div class="container">
+      <h2 class="block__title">To måter å jobbe sammen på</h2>
+      <div class="models">
+        <article>
+          <h3>Fastpris</h3>
+          <p>Trenger dere et verktøy til egen virksomhet? Vi går gjennom en konkret oppgave med dem som gjør jobben. Sammen avtaler vi hva løsningen skal klare, hvordan vi tester den og hva den skal koste.</p>
+          <p>Seniorutviklerne våre leder arbeidet i programvarefabrikken, der AI-agenter skriver og tester kode. Vi tar regningen hvis den avtalte leveransen krever flere timer enn planlagt.</p>
+          <a href="/how-we-work#fire-vegger">Se hvordan fabrikken fungerer →</a>
+        </article>
+        <article>
+          <h3>Partnerskap med inntektsdeling</h3>
+          <p>Har dere kunder som trenger den samme løsningen? Dere kjenner markedet og står for salget. Sammen velger vi hva den første versjonen må kunne for at kundene skal kjøpe den.</p>
+          <p>Okane dekker utviklingskostnadene og tar risikoen hvis salget uteblir. Når dere selger produktet, får vi en avtalt andel av inntektene.</p>
+          <a href="/how-we-work#samarbeid">Sammenlign avtalene →</a>
+        </article>
+      </div>
+    </div>
+  </section>
   <PartnerStrip />
-  <Products />
-  <AltinnIntegrations />
-  <Commerce />
-  <FAQ />
   <CTA
-    title="Hva gjør dere på repeat?"
-    text="Beskriv arbeidet, så svarer vi innen en arbeidsdag med et forslag og en pris."
-    primary={{ label: 'Fortell hva dere vil automatisere', href: '/agents/form', event: 'automatisering' }}
+    title="Hva vil dere bygge?"
+    text="Fortell oss hvem som trenger løsningen og hvordan de gjør jobben i dag. Vi svarer innen en arbeidsdag."
+    primary={{ label: 'Ta kontakt', href: '/agents/form', event: 'prosjekt' }}
   />
   <Footer />
 </Layout>
+
+<style>
+  .models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-8); }
+  article { display: flex; flex-direction: column; gap: var(--space-4); padding: clamp(20px, 3vw, 44px); background: var(--bg-subtle); border-radius: var(--radius-2xl); }
+  article:last-child { background: var(--accent-soft-bg); }
+  h3 { font-size: var(--text-xl); font-weight: 700; }
+  p { color: var(--text-secondary); line-height: 1.6; }
+  article a { margin-top: auto; padding-top: var(--space-4); color: var(--text-link); font-weight: 600; }
+  article a:hover { text-decoration: underline; }
+  @media (max-width: 760px) { .models { grid-template-columns: 1fr; } }
+</style>
