@@ -12,22 +12,16 @@ const services = [
   { name: 'Nettbutikker', icon: 'shopping-bag', href: '/services/ecommerce', text: 'Koble salget til lager, betaling, frakt og regnskap.' },
 ];
 
-const steps = [
-  { name: 'Nettbutikk', title: 'Kunden melder fra', text: 'Kunden åpner ordren i nettbutikken, velger varen og legger ved et bilde av skaden.' },
-  { name: 'AI-agent', title: 'Agenten finner fakta', text: 'Agenten henter kjøpsdatoen og oppsummerer kundens beskrivelse av skaden. Den sier fra hvis noe mangler.' },
-  { name: 'Fagsystem', title: 'Dere tar avgjørelsen', text: 'Saksbehandleren ser bildet, ordren og vilkårene side om side og godkjenner at kunden får en ny vare.' },
-  { name: 'Integrasjon', title: 'Lageret får beskjed', text: 'Lagersystemet mottar en ny plukkordre. Når pakken er sendt, får kunden sporingslenken i nettbutikken.' },
-];
 ---
 
 <Layout
   title="Tjenester – programvare, AI-transformasjon og integrasjoner · Okane"
-  description="Vi utvikler og drifter fagsystemer, AI-agenter, integrasjoner og nettbutikker. Se hvordan tjenestene kan fungere sammen fra første henvendelse til ferdig behandlet sak."
+  description="Se hvordan Okane hjelper dere med produktutvikling, AI-transformasjon, integrasjoner og nettbutikker."
   breadcrumbs={[{ name: 'Tjenester', path: '/services' }]}
 >
   <Header />
   <main>
-    <section class="hero service-hero">
+    <section class="hero">
       <div class="container intro">
         <div>
           <div class="hero__eyebrow">Tjenester</div>
@@ -48,21 +42,6 @@ const steps = [
           ))}
         </nav>
       </div>
-    </section>
-
-    <section class="container example">
-      <div class="hero__eyebrow">Slik kan tjenestene brukes sammen</div>
-      <h2 class="block__title">Fra reklamasjon til ny vare</h2>
-      <p class="lead">En kunde har fått en skadet vare. Hvordan kan dere løse saken uten å be kunden gjenta seg eller registrere ordren på nytt?</p>
-      <ol>
-        {steps.map(({name, title, text}, i) => (
-          <li>
-            <div class="stage"><span>{i+1}</span>{name}</div>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </li>
-        ))}
-      </ol>
     </section>
 
     <CTA
@@ -86,29 +65,14 @@ const steps = [
   }
   .symbol, .stage span { display: grid; place-items: center; border-radius: 50%; }
   .symbol { width: 52px; height: 52px; background: var(--bg-canvas); color: var(--text-link); }
-  strong, h3 { font-size: var(--text-xl); letter-spacing: var(--tracking-tight); line-height: 1.2; }
+  strong { font-size: var(--text-xl); letter-spacing: var(--tracking-tight); line-height: 1.2; }
   strong { display: block; margin-bottom: 5px; color: var(--text-primary); }
   nav a:is(:hover, :focus-visible) { text-decoration: none; }
   nav a:is(:hover, :focus-visible) strong { color: var(--text-link); text-decoration: underline; text-underline-offset: 4px; }
   nav a:is(:hover, :focus-visible) .symbol { color: var(--accent-fg); background: var(--accent-bg); }
-  .example { padding-block: clamp(48px, 6vw, 88px); }
-  h2 { margin: 12px 0 20px; }
-  .lead { max-width: 46em; font-size: var(--text-lg); }
-  p { color: var(--text-secondary); line-height: 1.55; }
-  ol { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-  .stage { display: flex; align-items: center; gap: 12px; color: var(--text-link); font-weight: 600; }
-  .stage span { width: 36px; height: 36px; background: var(--accent-soft-bg); }
-  .stage::after { content: ''; flex: 1; border-top: 1px dashed var(--border-default); margin-right: -16px; }
-  li:last-child .stage::after { display: none; }
-  h3 { margin: 20px 0 10px; }
   @media (max-width: 1000px) {
     .intro { grid-template-columns: 1fr; }
     .hero__sub { max-width: 38em; }
-    ol { grid-template-columns: 1fr; margin-top: 32px; }
-    li { position: relative; padding-left: 50px; }
-    .stage span { position: absolute; left: 0; top: -5px; }
-    .stage::after { position: absolute; top: 36px; bottom: -18px; left: 18px; border-left: 1px dashed var(--border-default); }
-    h3 { margin: 6px 0; }
   }
   @media (max-width: 560px) {
     nav a { padding: 18px 0; gap: 10px; font-size: var(--text-sm); }
