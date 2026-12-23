@@ -453,40 +453,9 @@ p { margin: 0; }
 
 /* Hero grid + live product cards */
 .hero-grid { display: block; }
-/* The hero picture sits beside the lede, under the headline, and only where there is room for it */
 .hero > .container { position: relative; }
-.hero__art { position: absolute; right: var(--space-8); bottom: 0; width: clamp(260px, 22vw, 320px); height: auto; overflow: visible; }
-@media (max-width: 1240px) { .hero__art { display: none; } }
 /* The front-page lede reads as two lines on a laptop */
 .hero-grid .hero__sub { max-width: 40em; }
-.art-paper { fill: var(--bg-canvas); stroke: var(--border-default); stroke-width: 1.2; }
-.art-paper--back { fill: var(--bg-subtle); }
-.art-card { fill: var(--bg-canvas); stroke: var(--border-default); stroke-width: 1.2; }
-.art-ink { fill: var(--text-primary); }
-.art-line { fill: var(--border-default); }
-.art-mark { fill: var(--accent-soft-bg); stroke: var(--text-link); stroke-width: 1; }
-.art-field { fill: var(--bg-app); stroke: var(--border-subtle); stroke-width: 1.2; }
-.art-field--empty { fill: none; stroke: var(--border-default); stroke-dasharray: 4 4; }
-.art-dot { fill: var(--text-link); }
-.art-value { fill: var(--text-primary); }
-.art-link { stroke: var(--text-link); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 0.012 0.018; }
-.art-seal { fill: var(--accent-bg); }
-.art-check { stroke: var(--accent-fg); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-
-/* One sequence on load: each value travels from its document into the form, then the check lands */
-@media (prefers-reduced-motion: no-preference) {
-  .art-link { stroke-dasharray: 1; stroke-dashoffset: 1; animation: art-draw 0.7s var(--ease-standard, ease) forwards; }
-  .art-link--1 { animation-delay: 0.3s; } .art-link--2 { animation-delay: 0.8s; } .art-link--3 { animation-delay: 1.3s; }
-  .art-mark, .art-dot, .art-value { opacity: 0; animation: art-in 0.35s ease forwards; }
-  .art-mark--1 { animation-delay: 0.2s; } .art-dot--1, .art-value--1 { animation-delay: 0.9s; }
-  .art-mark--2 { animation-delay: 0.7s; } .art-dot--2, .art-value--2 { animation-delay: 1.4s; }
-  .art-mark--3 { animation-delay: 1.2s; } .art-dot--3, .art-value--3 { animation-delay: 1.9s; }
-  .art-approve { transform-box: fill-box; transform-origin: center; opacity: 0; animation: art-seal 0.45s cubic-bezier(.2,.9,.3,1.3) 2.4s forwards; }
-  .art-check { stroke-dasharray: 1; stroke-dashoffset: 1; animation: art-draw 0.35s ease 2.7s forwards; }
-}
-@keyframes art-draw { to { stroke-dashoffset: 0; } }
-@keyframes art-in { to { opacity: 1; } }
-@keyframes art-seal { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
 .livecards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); margin-top: var(--space-16); border-top: 2px solid var(--text-primary); }
 .livecard { display: flex; flex-direction: column; gap: var(--space-1); padding-top: var(--space-4); }
 .livecard__status { font-size: var(--text-sm); font-weight: 600; color: var(--text-tertiary); }

@@ -1,6 +1,6 @@
 ---
 import Layout from '~/layouts/Layout.astro';
-import HeroArt from '~/components/ui/HeroArt.astro';
+import CorrespondenceArt from '~/components/ui/CorrespondenceArt.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
 import CTA from '~/components/sections/CTA.astro';
@@ -15,32 +15,25 @@ import CTA from '~/components/sections/CTA.astro';
 >
   <Header ctaLabel="Be om pris og plan" ctaHref="/contact" ctaEvent="pris-og-plan" />
 
-  <section class="hero">
-    <div class="container">
-      <div class="hero__eyebrow">
-        <a href="/integrations">Integrasjoner</a>
+  <section class="hero service-hero">
+    <div class="container delivery">
+      <div>
+        <div class="hero__eyebrow"><a href="/integrations">← Integrasjoner</a> · Altinn Meldinger</div>
+        <h1 class="hero__headline hero__headline--page">Meldinger fra Altinn,<br/> rett inn i systemene&nbsp;deres.</h1>
+        <p class="hero__sub">
+          Vi henter meldinger og vedlegg fra Altinn-innboksen for alle selskapene dere har ansvar for, og leverer dem der dere jobber: i arkivet, saksbehandlingssystemet, SharePoint eller e-posten. Ingen trenger å logge inn i Altinn for å se om noe har kommet.
+        </p>
+
+        <div class="hero__cta">
+          <a href="/contact" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
+        </div>
       </div>
-
-      <h1 class="hero__headline hero__headline--page">
-        <span>Meldinger fra Altinn,</span><br>
-        <em>rett inn i systemene deres.</em>
-      </h1>
-
-      <p class="hero__sub">
-        Vi henter meldinger og vedlegg fra Altinn-innboksen for alle selskapene dere har ansvar for, og leverer dem der dere jobber: i arkivet, saksbehandlingssystemet, SharePoint eller e-posten. Ingen trenger å logge inn i Altinn for å se om noe har kommet.
-      </p>
-
-      <div class="hero__cta">
-        <a href="/contact" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="pris-og-plan">Be om pris og plan</a>
-      </div>
-
+      <CorrespondenceArt />
       <div class="hero__meta">
         <span><b>Alle selskapene</b> i én oversikt</span>
         <span><b>Uleste</b> til noen åpner dem</span>
         <span><b>Historikk</b> på hver melding</span>
       </div>
-
-      <HeroArt />
     </div>
   </section>
 
@@ -179,3 +172,12 @@ import CTA from '~/components/sections/CTA.astro';
 
   <Footer />
 </Layout>
+
+<style>
+  .delivery { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 36px 5%; }
+  .delivery h1 { font-size: clamp(1.875rem, 4.1vw, 3.375rem); max-width: none; }
+  .hero__meta { grid-column: 1 / -1; margin-top: 0; }
+  @media (max-width: 880px) {
+    .delivery { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  }
+</style>
