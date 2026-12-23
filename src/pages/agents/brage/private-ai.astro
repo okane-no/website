@@ -6,6 +6,7 @@ import Footer from '~/components/layout/Footer.astro';
 import Proof from '~/components/sections/Proof.astro';
 import CTA from '~/components/sections/CTA.astro';
 import Zoom from '~/components/ui/Zoom.astro';
+import BrageLogo from '~/components/ui/BrageLogo.astro';
 import svar from '~/assets/produkter/brage/svar-med-kilde.webp';
 import dokumenter from '~/assets/produkter/brage/dokumenter.webp';
 import skjema from '~/assets/produkter/brage/skjema.webp';
@@ -100,8 +101,8 @@ const schema = [
 
   <section class="hero">
     <div class="container">
-      <div class="hero__eyebrow">
-        <a href="/agents/brage">Brage</a>
+      <div class="hero__brand">
+        <a href="/agents/brage"><BrageLogo height={56} /></a>
       </div>
 
       <h1 class="hero__headline hero__headline--page">

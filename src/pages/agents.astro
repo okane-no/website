@@ -1,4 +1,5 @@
 ---
+import BrageLogo from '~/components/ui/BrageLogo.astro';
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
@@ -196,7 +197,7 @@ const faq = [
 
       <div class="pcards pcards--two reveal">
         <a class="pcard" href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="ai-agents" data-umami-event-label="brage">
-          <h3>Brage</h3>
+          <h3><BrageLogo height={44} /></h3>
           <p>Fyller ut skjemaet fra virksomhetens egne dokumenter, med kilde på hvert felt. En person godkjenner før noe sendes.</p>
           <span class="pcard__link">Se Brage</span>
         </a>

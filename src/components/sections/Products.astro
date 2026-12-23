@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import BrageLogo from '~/components/ui/BrageLogo.astro';
 import skjema from '~/assets/produkter/brage/skjema.webp';
 ---
 
@@ -7,6 +8,7 @@ import skjema from '~/assets/produkter/brage/skjema.webp';
   <div class="container">
     <div class="spotlight reveal">
       <div class="spotlight__text">
+        <div class="spotlight__brand"><BrageLogo height={52} /></div>
         <h2 class="block__title">Brage fyller ut<br>Altinn-skjemaene.</h2>
         <p class="block__sub">
           Opplysningene ligger allerede i dokumentene deres. Brage fyller ut skjemaet fra dem og viser hvor hvert tall kommer fra. En person godkjenner før noe sendes.
