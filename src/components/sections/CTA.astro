@@ -24,7 +24,7 @@ const {
 ---
 
 <section class="cta" id="kontakt">
-  <div class="container">
+  <div class:list={['container', { illustrated: Astro.slots.has('illustration') }]}>
     <h2>{title}</h2>
     <p>{text}</p>
     <div class="cta__row">
@@ -46,5 +46,18 @@ const {
       )}
     </div>
     <slot />
+    <slot name="illustration" />
   </div>
 </section>
+
+<style>
+  .illustrated { display: grid; }
+  @media (min-width: 761px) {
+    .illustrated {
+      grid-template-columns: 1.4fr 1fr;
+      column-gap: 5%;
+      align-content: center;
+    }
+    .illustrated > :global(svg) { grid-area: 1 / 2 / 4 / 3; align-self: center; }
+  }
+</style>

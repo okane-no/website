@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
+import TimeArt from '~/components/ui/TimeArt.astro';
 import Hero from '~/components/sections/Hero.astro';
 import PartnerStrip from '~/components/sections/PartnerStrip.astro';
 import CTA from '~/components/sections/CTA.astro';
@@ -88,7 +89,9 @@ const services = [
       title="Hva tar for mye tid i dag?"
       text="Beskriv en oppgave dere vil forenkle, eller et produkt dere vil bygge. Vi svarer innen en arbeidsdag."
       primary={{ label: 'Ta kontakt', href: '/agents/form', event: 'prosjekt' }}
-    />
+    >
+      <TimeArt slot="illustration" />
+    </CTA>
   </main>
   <Footer />
 </Layout>
