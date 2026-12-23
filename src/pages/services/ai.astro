@@ -6,43 +6,40 @@ import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
 import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
+import TimeEstimate from '~/components/ui/TimeEstimate.astro';
 import AiArt from '~/components/ui/AiArt.astro';
 import Zoom from '~/components/ui/Zoom.astro';
 import brage from '~/assets/produkter/brage/skjema.webp';
 
 const title = 'AI-transformasjon';
 const path = '/services/ai';
-const description = 'Vi hjelper dere å finne ut hvor AI kan spare tid eller redusere feil. Sammen tester vi løsningen, måler resultatet og tar den i bruk i systemene dere allerede har.';
+const description = 'Få ned svartiden, fang opp avvik og frigjør tid til kundene. Vi hjelper dere å prioritere, utvikle og måle effekten av AI i virksomheten.';
 
 const examples = [
   {
     icon: 'file-search',
-    title: 'Finn svar i egne dokumenter',
-    text: 'En kunde spør når avtalen kan sies opp. Kundebehandleren får et svar med lenke til riktig avsnitt og kan sjekke ordlyden før kunden får svar.',
+    title: 'Raskere svar til kunden',
+    text: 'Når en kunde spør om oppsigelsestiden, får kundebehandleren opp riktig avsnitt i avtalen mens kunden fortsatt er på telefonen.',
+    measure: 'Hvor mange får svar ved første kontakt?',
     href: '/agents/brage/private-ai',
     link: 'Se hvordan dokumentsøk fungerer',
   },
   {
     icon: 'mail-forward',
-    title: 'Få oversikt over en sak',
-    text: 'Når en kollega tar over en sak, kan AI oppsummere e-postene, trekke ut det kunden er lovet og vise hvilke spørsmål som fortsatt står åpne.',
+    title: 'Kortere kø av saker',
+    text: 'Når en kollega tar over en sak, ligger det en oppsummering klar med det kunden er lovet, frister og spørsmål som fortsatt står åpne.',
+    measure: 'Hvor lenge venter en sak på neste steg?',
     href: '/services/software',
     link: 'Les om produktutvikling',
   },
   {
     icon: 'shopping-bag',
-    title: 'Oppdater en produktkatalog',
-    text: 'En leverandør sender nye datablad. AI henter ut mål og egenskaper, sammenligner dem med nettbutikken og viser endringene for den som har ansvar for produktene.',
+    title: 'Flere varer klare for salg',
+    text: 'AI leser leverandørens datablad og foreslår spesifikasjoner og produkttekster. Den som har ansvar for sortimentet, kan gå rett til kontroll og publisering.',
+    measure: 'Hvor raskt er en ny vare ute i butikken?',
     href: '/services/ecommerce',
     link: 'Se hvordan vi bygger nettbutikker',
   },
-];
-
-const steps = [
-  ['Finn tidstyvene', 'Vi følger en oppgave fra start til slutt sammen med dem som gjør jobben. Hvor går tiden? Når oppstår det feil? Noen ganger holder det å koble to systemer sammen.'],
-  ['Test i liten skala', 'Vi velger én oppgave og prøver ut en løsning på kjente saker. Fagfolkene deres vurderer svarene, også når opplysningene er mangelfulle eller motstridende.'],
-  ['Mål forskjellen', 'Vi sammenligner tidsbruk og feil før og etter testen. Tiden det tar å kontrollere og rette forslagene, teller også med. Dere avgjør om gevinsten forsvarer kostnaden.'],
-  ['Ta løsningen i bruk', 'Vi kobler løsningen til verktøyene dere bruker, og øver med teamet på når de må gripe inn. Etter lansering følger vi med på kvaliteten og justerer sammen med dere.'],
 ];
 
 const faq = [
@@ -84,41 +81,28 @@ const faq = [
     <section class="intro service-hero">
       <div class="container split">
         <div>
-          <a href="/services">← Tjenester</a>
-          <h1>{title}</h1>
-          <p>Hvor i arbeidsdagen kan AI gjøre en forskjell? Vi går gjennom oppgavene sammen med dere, prøver ut løsninger med dem som skal bruke dem og måler hva dere faktisk sparer i tid og arbeid.</p>
+          <a href="/services">← Tjenester</a> · {title}
+          <h1>La fagfolkene bruke mer tid på faget.</h1>
+          <p>Vi hjelper dere å finne ut hvor AI kan korte ned ventetid, redusere feil og gi plass til flere kunder. Vi bygger løsningen inn i systemene dere bruker og måler effekten sammen med dere.</p>
           <div class="hero__cta">
-            <a class="btn btn--primary btn--lg" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="ai-transformasjon">Snakk med oss om AI</a>
-            <a href="#tjenester">Se eksempler ↓</a>
+            <a class="btn btn--primary btn--lg" href="/agents/form" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="ai-transformasjon">Finn et sted å starte</a>
+            <a href="#regnestykke">Beregn tidsgevinsten ↓</a>
           </div>
         </div>
         <AiArt />
       </div>
     </section>
 
-    <section class="block" id="slik">
-      <div class="container">
-        <h2 class="block__title">Fra første test til nye arbeidsvaner</h2>
-        <ol class="caps caps--steps">
-          {steps.map(([title, text], i) => (
-            <li class="cap">
-              <span class="cap__num" aria-hidden="true">{i + 1}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
     <section class="block" id="tjenester">
       <div class="container">
-        <h2 class="block__title">Tre måter å bruke AI på</h2>
+        <h2 class="block__title">Hva vil dere forbedre?</h2>
         <div class="examples">
-          {examples.map(({ icon, title, text, href, link }) => (
+          {examples.map(({ icon, title, text, measure, href, link }) => (
             <article>
               <Icon name={`tabler:${icon}`} size={30} />
               <h3>{title}</h3>
               <p>{text}</p>
+              <p class="measure">{measure}</p>
               <a href={href} data-umami-event="nav-product" data-umami-event-location="ai-transformasjon" data-umami-event-label={icon}>{link} →</a>
             </article>
           ))}
@@ -126,11 +110,30 @@ const faq = [
       </div>
     </section>
 
+    <TimeEstimate />
+    <section class="block rollout" id="slik">
+      <div class="container split">
+        <div>
+          <div class="eyebrow">Slik jobber vi sammen</div>
+          <h2 class="block__title">Hva er verdt å investere i?</h2>
+          <p>Dere får et utviklingsteam som følger arbeidet fra første vurdering til daglig drift. Vi begynner med én oppgave og bruker resultatene til å velge neste steg.</p>
+        </div>
+        <div>
+          <h3>Et konkret forslag med fastpris</h3>
+          <p>Vi kartlegger hvor teamet mister tid, hvilke data som finnes og hva dere allerede har av verktøy. Dere får en anbefaling om hva vi bør endre først, hvordan vi måler nytten og hva det vil koste.</p>
+          <h3>Et grunnlag for å velge veien videre</h3>
+          <p>Vi prøver løsningen på kjente saker, også der opplysninger mangler. Vi sammenligner feil, tidsbruk og kostnader med dagens praksis. Hvis effekten er for liten, kan dere stoppe der.</p>
+          <h3>En løsning flere kan bruke</h3>
+          <p>Vi setter opp tilganger, kobler til fagsystemene og trener teamet på sakene som krever skjønn. Etter lansering kan vi ta ansvar for drift og videreutvikling på en månedlig avtale.</p>
+        </div>
+      </div>
+    </section>
     <section class="block agents" id="agenter">
       <div class="container split">
         <div>
-          <h2 class="block__title">AI-agenter</h2>
-          <p>En AI-agent kan følge en oppgave gjennom flere systemer. Når en faktura kommer inn, kan agenten finne bestillingen, sammenligne varelinjene og sende saken til riktig person.</p>
+          <div class="eyebrow">AI-agenter</div>
+          <h2 class="block__title">Bruk tiden på avvikene</h2>
+          <p>En AI-agent kan sammenligne hver faktura med bestillingen og sende avvik til innkjøperen. Da slipper teamet å lete frem og kontrollere alle varelinjene for hånd.</p>
           <p>Dere bestemmer hva agenten får gjøre selv. Prøv de to fakturaene og se hvordan et frakttillegg endrer hvem som må følge opp.</p>
           <a href="/how-we-work">Se hvordan vi selv bruker AI-agenter →</a>
         </div>
@@ -179,27 +182,10 @@ const faq = [
     </section>
     <Zoom />
 
-    <section class="block rollout">
-      <div class="container split">
-        <div>
-          <div class="eyebrow">Etter piloten</div>
-          <h2 class="block__title">Hvordan får flere nytte av AI?</h2>
-          <p>En løsning som fungerer for én medarbeider, må også fungere når en kollega tar over. Vi hjelper dere å gjøre den til en del av arbeidsdagen.</p>
-        </div>
-        <div>
-          <h3>Avklar ansvaret</h3>
-          <p>Vi avtaler hvem hos dere som vurderer kvaliteten på svarene, hvilke opplysninger løsningen kan bruke og når en fagperson skal overta.</p>
-          <h3>Øv på vanskelige saker</h3>
-          <p>Teamet prøver seg på saker der kilder mangler eller sier ulike ting. Sammen lager vi en rutine for å kontrollere og rette svarene.</p>
-          <h3>Velg neste forbedring</h3>
-          <p>Vi ser på tilbakemeldinger, feil og tidsbruk sammen med dere. På en månedlig avtale kan vi følge opp driften og tilpasse løsningen for flere team.</p>
-        </div>
-      </div>
-    </section>
     <FAQ title="Før dere setter i gang" items={faq} />
     <CTA
-      title="Hvor kan AI hjelpe dere?"
-      text="Fortell oss om en oppgave som tar tid, eller en idé dere vil prøve ut. Vi svarer innen en arbeidsdag."
+      title="Hva skulle dere hatt mer tid til?"
+      text="Beskriv en oppgave og hvor ofte dere gjør den. Vi tar en prat om hva som kan forenkles, og hvordan dere kan måle om det lønner seg."
       primary={{ label: 'Beskriv oppgaven', href: '/agents/form', event: 'ai-transformasjon' }}
     />
   </main>
@@ -209,7 +195,7 @@ const faq = [
 <style>
   .split { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 7%; }
   .intro { padding-block: clamp(48px, 6vw, 88px); }
-  h1 { margin-block: 24px; font-size: clamp(36px, 4.8vw, 64px); line-height: 1.03; font-weight: 650; letter-spacing: -.05em; }
+  h1 { text-wrap: balance; margin-block: 24px; font-size: clamp(36px, 4.8vw, 64px); line-height: 1.03; font-weight: 650; letter-spacing: -.05em; }
   .agents .split > div p { margin: 18px 0; font-size: var(--text-lg); color: var(--text-secondary); line-height: 1.55; }
   .intro .split > div > p { max-width: 30em; font-size: var(--type-lede); line-height: 1.55; color: var(--text-secondary); }
   .intro .btn { border-radius: 8px; }
@@ -233,13 +219,13 @@ const faq = [
   .verdict { padding: 18px; margin-top: 20px; background: var(--accent-soft-bg); border-radius: 10px; }
   .result:first-child .verdict { background: var(--warning-bg); }
   .result:first-child strong { color: var(--warning-fg); }
-  .verdict p, .cap p { margin-top: 6px; font-size: var(--text-md); color: var(--text-secondary); }
+  .verdict p { margin-top: 6px; font-size: var(--text-md); color: var(--text-secondary); }
   section[id] { scroll-margin-top: 65px; }
-  .examples, .caps { margin-top: 36px; }
+  .examples { margin-top: 36px; }
   .examples { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px; }
   article { display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--border-default); padding-top: 24px; }
   article :global(svg) { color: var(--text-link); }
-  article a { margin-top: auto; }
+  article .measure { font-weight: 600; color: var(--text-primary); margin-top: auto; }
   h3 { font-weight: 700; font-size: var(--text-lg); line-height: 1.25; }
   article p, .proof-section p { color: var(--text-secondary); line-height: 1.6; }
   .rollout .split { align-items: start; }
@@ -247,7 +233,8 @@ const faq = [
   .rollout p { color: var(--text-secondary); line-height: 1.6; margin-top: 8px; }
   .rollout h3 { border-top: 1px solid var(--border-default); padding-top: 16px; }
   .rollout p + h3 { margin-top: 24px; }
-  .agents, .rollout { background: var(--bg-subtle); }
+  .agents h2 { margin-top: 16px; }
+  .agents { background: var(--bg-subtle); }
   .proof-section .split { grid-template-columns: 2fr 3fr; }
   .proof-section h2 { margin-block: 14px 20px; }
   .proof-section p { margin-bottom: 14px; }

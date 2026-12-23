@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
@@ -22,28 +23,25 @@ const fmt = (d: Date) =>
   <section class="hero">
     <div class="container">
 
-      <h1 class="hero__headline hero__headline--page">
-        <span data-nb="Notater fra" data-en="Notes from">Notater fra</span><br>
-        <em data-nb="verkstedet." data-en="the workshop.">verkstedet.</em>
-      </h1>
-
-      <p class="hero__sub">
-        Om AI-agenter, språkmodeller og drift: det vi lærer når vi bygger agentene, og det kundene spør om før de tar dem i bruk.
-      </p>
+      <h1 class="hero__headline hero__headline--page">Notater fra verkstedet</h1>
+      <p class="hero__sub">Det vi lærer om AI, programvare og drift, og spørsmålene kundene stiller oss underveis.</p>
     </div>
   </section>
 
   <section class="block" style="padding-top: 0; border-top: 0;">
     <div class="container">
       <div class="post-list reveal">
-        {posts.map((post) => (
+        {posts.map((post, i) => (
           <a class="post" href={`/blog/${post.id}`}>
-            <div class="post__date mono">{fmt(post.data.date)}</div>
+            <Image src={post.data.cover} alt="" widths={[360, 640, 960, 1280]} sizes="(max-width: 720px) 92vw, 360px" loading={i === 0 ? 'eager' : 'lazy'} />
             <div class="post__body">
-              <h3>{post.data.title}</h3>
+              <div class="article__meta">
+                <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+                {post.data.tag && <span class="chip">{post.data.tag}</span>}
+              </div>
+              <h2>{post.data.title}</h2>
               <p>{post.data.description}</p>
             </div>
-            {post.data.tag && <span class="chip post__tag">{post.data.tag}</span>}
           </a>
         ))}
       </div>

@@ -9,46 +9,30 @@ import FactoryArt from '~/components/ui/FactoryArt.astro';
 import FactoryHeroArt from '~/components/ui/FactoryHeroArt.astro';
 import forside from '~/assets/prosjekter/peakpower/forside-2026-12.png';
 
-// How Okane delivers software: an in-house software factory of agents writes the code, and our
-// engineers build the four walls the agents work inside. That is why we price the delivery, not hours.
-
-// From task to production: the senior engineer at steps 1, 2 and 4, the agents at 3
 const steps = [
   {
-    title: 'Seniorutvikleren definerer oppgaven',
-    body: 'Sammen med dere skriver seniorutvikleren oppgaven og akseptansekriteriene: hva som skal gjøres, og når det er ferdig.',
+    title: 'Vi avtaler hva som skal skje',
+    body: 'Dere og utvikleren blir enige om at kunden skal få én e-post når riktig størrelse er tilbake på lager.',
   },
   {
-    title: 'Seniorutvikleren godkjenner planen',
-    body: 'En agent leser koden og foreslår en plan, delt opp i små endringer. Ingen kode skrives før seniorutvikleren har godkjent den.',
+    title: 'Utvikleren godkjenner planen',
+    body: 'En agent foreslår hvordan vi kobler lageret til e-post. Utvikleren sjekker at planen hindrer doble varsler.',
   },
   {
-    title: 'Agentene bygger',
-    body: 'Agentene skriver koden og testene etter den godkjente planen, og retter det kvalitetskontrollene finner.',
+    title: 'Agentene bygger og tester',
+    body: 'Agentene lager skjemaet og tester varslingen. Hva skjer hvis en annen størrelse kommer på lager først?',
   },
   {
-    title: 'Seniorutvikleren går gjennom resultatet',
-    body: 'Seniorutvikleren sjekker endringen mot akseptansekriteriene. Først når den er godkjent, går den i produksjon.',
+    title: 'Utvikleren prøver varslingen',
+    body: 'Seniorutvikleren tester hele forløpet. Når riktig e-post kommer frem én gang, kan vi lansere funksjonen.',
   },
 ];
 
 const walls = [
-  {
-    title: 'Styring',
-    body: 'Hva agentene får røre, og hvilke endringer et menneske må godkjenne.',
-  },
-  {
-    title: 'Designsystem',
-    body: 'Farger, typografi og komponenter, definert én gang, så alt henger sammen.',
-  },
-  {
-    title: 'Rammeverk',
-    body: 'Arkitekturen og mønstrene koden skal følge, så agentene aldri starter på et blankt ark.',
-  },
-  {
-    title: 'Kvalitetskontroller',
-    body: 'Tester og sikkerhetssjekker som stopper alt som ikke består, uansett hvem eller hva som skrev det.',
-  },
+  { title: 'Tilgang', body: 'Vi avgrenser hvilke deler av systemet agentene kan endre, og hva en utvikler må godkjenne.' },
+  { title: 'Design', body: 'Vi bruker de samme knappene, skjemaene og fargene gjennom hele produktet.' },
+  { title: 'Arkitektur', body: 'Utviklerne bestemmer hvordan delene av løsningen henger sammen og hvordan de utveksler data.' },
+  { title: 'Kvalitet', body: 'Automatiske tester og sikkerhetssjekker stopper endringer som ikke oppfyller kravene.' },
 ];
 
 const faq = [
@@ -61,8 +45,8 @@ const faq = [
     a: 'Den må gjennom de samme testene og sikkerhetssjekkene som all annen kode, og ingenting går i produksjon uten godkjenning fra en seniorutvikler.',
   },
   {
-    q: 'Hva gjør utviklerne deres hele dagen?',
-    a: 'De bygger og vedlikeholder de fire veggene, tar de vanskelige arkitekturvalgene og snakker med dere: forstår behovet, skriver oppgavene og godkjenner det som går i produksjon.',
+    q: 'Hva trenger dere fra oss?',
+    a: 'Vis oss hvordan dere jobber i dag, og hva dere vil endre. Vi trenger en kontaktperson som kan avklare spørsmål underveis og brukere som kan prøve løsningen.',
   },
   {
     q: 'Hva om vi ønsker mer enn det fastprisen dekker?',
@@ -82,40 +66,36 @@ const faq = [
 >
   <Header ctaLabel="Ta kontakt" ctaHref="/agents/form" ctaEvent="slik-jobber-vi" />
 
+  <main>
   <section class="hero">
     <div class="container intro">
       <div>
+        <div class="hero__eyebrow">Slik jobber vi</div>
         <h1 class="hero__headline hero__headline--page">
-          <span>Agentene bygger.</span><br>
-          <em>Vi setter rammene.</em>
+          Fast pris.<br/>Tett samarbeid.
         </h1>
 
         <p class="hero__sub">
-          Vi har bygget vår egen programvarefabrikk. AI-agenter planlegger, skriver, tester og leverer koden døgnet rundt, innenfor rammene utviklerne våre har bygget. En seniorutvikler definerer hver oppgave, godkjenner planen og går gjennom resultatet før det leveres.
+          Dere jobber direkte med en seniorutvikler. Sammen avtaler vi hva vi skal levere og hva det koster. I programvarefabrikken vår skriver og tester AI-agenter koden. Utvikleren tar ansvar for resultatet.
         </p>
 
         <div class="hero__cta">
           <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="slik-jobber-vi">Fortell hva dere vil bygge</a>
-          <a href="#fire-vegger" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="fire-vegger">Se de fire veggene</a>
+          <a href="#fabrikken" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="fabrikken">Se fabrikken i arbeid</a>
         </div>
 
-        <div class="hero__meta">
-          <span><b>Døgnet rundt</b> i fabrikken</span>
-          <span><b>Fire vegger</b> rundt hver agent</span>
-          <span><b>Færre timer</b> per leveranse</span>
-        </div>
       </div>
       <FactoryHeroArt />
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="fabrikken">
     <div class="container">
       <header class="block__header reveal">
         <div class="block__sub-wrap">
-          <h2 class="block__title">Fra oppgave<br>til produksjon.</h2>
+          <h2 class="block__title">Fra ønske til funksjon</h2>
           <p class="block__sub">
-            Agentene jobber på egen hånd, døgnet rundt. Følg én oppgave fra den blir skrevet til den er i produksjon.
+            En nettbutikk vil varsle kunder når en vare er tilbake på lager. Følg oppgaven gjennom fabrikken og se hva utvikleren og agentene gjør underveis.
           </p>
         </div>
       </header>
@@ -143,11 +123,10 @@ const faq = [
         </div>
       </div>
 
-      <!-- The four walls the agents work inside: what our engineers build -->
       <div class="walls reveal" id="fire-vegger">
-        <h3 class="walls__title">Innenfor fire vegger.</h3>
+        <h3 class="walls__title">Hvem bestemmer hva agentene får gjøre?</h3>
         <p class="walls__lede">
-          En agent er aldri bedre enn rammene den jobber innenfor. Derfor bruker utviklerne våre tiden på de fire veggene.
+          Utviklerne setter rammene for hvert prosjekt. Fire valg styrer hvordan agentene jobber.
         </p>
         <div class="caps caps--steps">
           {walls.map((w) => (
@@ -159,24 +138,21 @@ const faq = [
             </div>
           ))}
         </div>
-        <p class="block__note">
-          Veggene bygges én gang og blir bedre for hvert prosjekt. Derfor går neste leveranse raskere enn den forrige.
-        </p>
       </div>
     </div>
   </section>
 
   <Proof
-    title="Peakpower.no: hele butikken for prisen av et forprosjekt."
-    text="Nettbutikken, koblingene til Vipps, Bring og Fiken og agentene som holder prisene og produktdataene oppdatert, er bygget i fabrikken. Fra første linje kode til drift har det kostet omtrent det et vanlig konsulentprosjekt bruker før koden skrives."
+    title="Slik bygget vi Peakpower.no"
+    text="Vi brukte programvarefabrikken til å bygge nettbutikken og koble den til Vipps, Bring og Fiken. Når leverandørene endrer prisene, kan en agent regne ut nye prisforslag som butikken godkjenner."
     href="/services/ecommerce"
-    label="Se nettbutikken"
+    label="Les om nettbutikk"
     event="peakpower"
     image={forside}
     alt="Forsiden til Peakpower.no, en Vendure-butikk for litiumbatterier og Victron Energy-utstyr til bobil, båt og hytte"
   />
 
-  <FAQ title="Spørsmål om hvordan vi jobber." items={faq} />
+  <FAQ title="Spørsmål om samarbeidet" items={faq} />
 
   <CTA
     title="Hva vil dere bygge?"
@@ -184,18 +160,22 @@ const faq = [
     primary={{ label: 'Fortell hva dere vil bygge', href: '/agents/form', event: 'slik-jobber-vi' }}
   />
 
+  </main>
   <Footer />
 </Layout>
 
 <style>
+  #fabrikken { scroll-margin-top: 65px; }
+  .hero__cta { margin-top: 28px; }
+  .hero__cta a { white-space: normal; text-align: center; }
   /* Section headers: the title takes a third, the text the other two thirds */
   .block__sub-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .block__sub { max-width: 46em; font-size: var(--text-lg); }
   @media (max-width: 880px) { .block__sub-wrap { grid-template-columns: 1fr; } }
 
   /* The four walls, under the factory in the same section */
-  .walls { margin-top: clamp(var(--space-16), 3rem + 3vw, 6rem); scroll-margin-top: 96px; }
-  .walls__title { font-size: var(--type-card, var(--text-2xl)); font-weight: 700; letter-spacing: var(--tracking-tight); }
+  .walls { padding-top: 40px; border-top: 1px solid var(--border-default); margin-top: clamp(var(--space-16), 3rem + 3vw, 6rem); scroll-margin-top: 96px; }
+  .walls__title { font-size: clamp(26px, 3vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: var(--tracking-tight); }
   .walls__lede { margin: var(--space-3) 0 var(--space-8); max-width: 46em; color: var(--text-secondary); font-size: var(--text-lg); line-height: 1.55; }
 
   .intro { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: var(--space-8); }

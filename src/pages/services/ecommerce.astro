@@ -1,245 +1,166 @@
 ---
 import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
-import Proof from '~/components/sections/Proof.astro';
 import FAQ from '~/components/sections/FAQ.astro';
 import CTA from '~/components/sections/CTA.astro';
-import forside from '~/assets/prosjekter/peakpower/forside.png';
+import Zoom from '~/components/ui/Zoom.astro';
+import peakpower from '~/assets/prosjekter/peakpower/forside-2026-12.png';
+import wildGames from '~/assets/prosjekter/wild-games/forside.webp';
 
-// Agentic e-commerce on Vendure with the Norwegian integrations included. Peakpower.no is the
-// reference shop: every capability below runs there (the shop assistant behind a flag).
-
+const description = 'Vi bygger og drifter nettbutikker for privat- og bedriftskunder. Få hjelp med produktdata, betaling, frakt og regnskap i Vendure eller Shopify.';
+const benefits = [
+  ['list-search', 'Hjelp kunden å velge', 'Gode filtre og sammenlignbare spesifikasjoner gjør det enklere å finne riktig variant. En handleassistent kan svare på spørsmål med utgangspunkt i databladene.'],
+  ['tags', 'Hold sortimentet oppdatert', 'Vi kan hente bilder, mål og vekt fra leverandørene og sende produktdata til Google Shopping. Når innkjøpsprisen endres, får dere et prisforslag dere kan godkjenne.'],
+  ['truck-delivery', 'Følg ordren helt frem', 'Fraktprisen vises i kassen. Når ordren er klar, kan lageret skrive ut etiketten og kunden får en sporingslenke. Salg og refusjoner går videre til regnskapet.'],
+];
+const shops = [
+  {
+    name: 'Peakpower.no', platform: 'Vendure', image: peakpower, url: 'https://peakpower.no',
+    alt: 'Batterier og strømutstyr på forsiden til Peakpower.no.',
+    text: 'Hvilket batteri passer til båten? For Peakpower.no har vi samlet tekniske spesifikasjoner fra produsentene i butikken. Vi har også koblet betaling, frakt og regnskap til Vipps, Bring og Fiken.',
+  },
+  {
+    name: 'Wild Games', platform: 'Shopify', image: wildGames, url: 'https://www.wildgames.no/',
+    alt: 'Nettbutikken til Wild Games med samlekort og tilbehør.',
+    text: 'Samlere leter ofte etter ett bestemt kort i et stort sortiment. Vi organiserte butikken rundt enkeltkort, kortpakker og tilbehør. Wild Games kan selv legge ut nye varer og styre kampanjer i Shopify.',
+  },
+];
 const faq = [
-  {
-    q: 'Hvorfor Vendure og ikke Shopify?',
-    a: 'Vendure er åpen kildekode og bygget for å utvides, så agentene og de norske integrasjonene blir en del av butikken i stedet for apper med hver sin månedspris. Passer Shopify bedre for det dere skal selge, sier vi det.',
-  },
-  {
-    q: 'Kan agentene endre prisene selv?',
-    a: 'Bare der dere slår det på. Ellers lager agenten et prisforslag med innkjøpspris, konkurrentenes priser og marginen, og en person godkjenner det før kundene ser det.',
-  },
-  {
-    q: 'Trenger vi egne avtaler med Vipps, Bring og Fiken?',
-    a: 'Ja. Avtalene står i butikkens navn, så pengene går rett til dere. Vi hjelper med søknadene og kobler dem til butikken.',
-  },
-  {
-    q: 'Kan dere flytte nettbutikken vi har i dag?',
-    a: 'Ja. Produkter, kunder og ordrehistorikk flyttes med, og vi bytter over når den nye butikken er testet.',
-  },
-  {
-    q: 'Hva koster det?',
-    a: 'Det avhenger av sortimentet og hvilke systemer butikken skal kobles til. Etter et arbeidsmøte får dere et forslag med pris for å bygge butikken og drifte den videre.',
-  },
+  { q: 'Bør vi velge Shopify eller Vendure?', a: 'Shopify passer godt når dere vil styre sortiment og kampanjer selv med ferdige verktøy. Vendure gir oss større frihet til å tilpasse kjøpsflyten, prisreglene og integrasjonene. Vi ser på hvordan dere selger i dag og anbefaler en plattform ut fra det.' },
+  { q: 'Kan dere flytte nettbutikken vi har i dag?', a: 'Ja. Vi kartlegger produkter, kunder, ordrehistorikk og koblinger til andre systemer. Vi avtaler hva som skal flyttes, og tester kjøp og retur før vi bytter over.' },
+  { q: 'Hvem bestemmer prisene?', a: 'Dere setter reglene. En agent kan foreslå endringer ut fra innkjøpspris, margin og konkurrentenes priser. Dere velger hvilke forslag som må godkjennes før publisering.' },
+  { q: 'Trenger vi egne avtaler med Vipps, Bring og Fiken?', a: 'Ja. Avtalene står i butikkens navn. Vi hjelper med søknadene og kobler tjenestene til butikken.' },
+  { q: 'Hva koster en nettbutikk?', a: 'Vi går gjennom sortimentet, hvordan dere håndterer ordre og hvilke systemer dere vil koble til. Så får dere en fastpris på utviklingen. Vi tilbyr drift og videreutvikling på en månedlig avtale.' },
 ];
 ---
 
 <Layout
-  title="Agentisk nettbutikk på Vendure, med Vipps, Bring og Fiken · Okane"
-  description="Nettbutikken som driver seg selv: Vendure med handleassistent, prisforslag og produktdata fra leverandørene, og Vipps, Bring, Fiken og Brønnøysundregistrene koblet til fra start."
+  title="Nettbutikk for privat- og bedriftskunder · Okane"
+  description={description}
   breadcrumbs={[{ name: 'Tjenester', path: '/services' }, { name: 'Nettbutikk', path: '/services/ecommerce' }]}
-  schema={[{"@type": "Service", "@id": "https://okane.no/services/ecommerce#service", "name": "Agentisk nettbutikk", "serviceType": "Utvikling og drift av nettbutikk", "url": "https://okane.no/services/ecommerce", "description": "Nettbutikker på Vendure med AI-agenter og norske integrasjoner (Vipps MobilePay, Bring, Fiken, Brønnøysundregistrene), bygget og driftet av Okane.", "provider": {"@id": "https://okane.no/#org"}, "areaServed": {"@type": "Country", "name": "Norge"}}]}
+  schema={[{ '@type': 'Service', '@id': 'https://okane.no/services/ecommerce#service', name: 'Nettbutikk', serviceType: 'Utvikling og drift av nettbutikk', url: 'https://okane.no/services/ecommerce', description, provider: { '@id': 'https://okane.no/#org' } }]}
 >
-  <Header ctaLabel="Fortell om butikken" ctaHref="/agents/form" ctaEvent="nettbutikk" />
-
-  <section class="hero">
-    <div class="container">
-      <div class="hero__eyebrow">
-        <a href="/services">Tjenester</a>
+  <Header />
+  <main>
+    <section class="hero service-hero">
+      <div class="container split">
+        <div>
+          <a class="hero__eyebrow" href="/services">← Tjenester</a>
+          <h1 class="hero__headline hero__headline--page">Enklere å handle.<br/>Enklere å drive butikk.</h1>
+          <p class="hero__sub">Vi bygger nettbutikker som hjelper kundene å velge riktig vare. Vi kobler butikken til lager, frakt og regnskap så dere slipper å registrere samme ordre flere ganger.</p>
+          <div class="hero__cta">
+            <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="nettbutikk">Fortell om butikken</a>
+            <a href="#butikker" class="btn btn--secondary btn--lg">Se nettbutikkene ↓</a>
+          </div>
+        </div>
+        <aside aria-label="Eksempel på kjøp">
+          <div class="kicker"><Icon name="tabler:shopping-bag" size={22}/> Eksempel på utsjekk</div>
+          <fieldset>
+            <legend>Hvem handler?</legend>
+            <label><input class="sr-only" type="radio" name="buyer" value="private" checked />Privat</label>
+            <label><input class="sr-only" type="radio" name="buyer" value="business" />Bedrift</label>
+          </fieldset>
+          <div aria-live="polite">
+            {[
+              ['Navn og adresse', 'Hent på Posten', 'Vipps MobilePay'],
+              ['Oppslag på organisasjonsnummer', 'Levering til bedriften', 'Faktura'],
+            ].map(([customer, shipping, payment]) => (
+              <dl>
+                <div><dt>Kunde</dt><dd>{customer}</dd></div>
+                <div><dt>Frakt</dt><dd>{shipping}</dd></div>
+                <div><dt>Betaling</dt><dd>{payment}</dd></div>
+              </dl>
+            ))}
+          </div>
+          <div class="logos">
+            <img src="/integrasjoner/vipps.svg" alt="Vipps" width="80" height="24"/>
+            <img src="/integrasjoner/bring.svg" alt="Bring" width="74" height="30"/>
+            <img src="/integrasjoner/fiken.svg" alt="Fiken" width="68" height="26"/>
+          </div>
+        </aside>
       </div>
-
-      <h1 class="hero__headline hero__headline--page">
-        <span>Nettbutikken</span><br>
-        <em>som driver seg selv.</em>
-      </h1>
-
-      <p class="hero__sub">
-        Vi bygger nettbutikken på Vendure, med agenter som tar det daglige arbeidet og de norske systemene koblet til fra start. Etterpå drifter vi den.
-      </p>
-
-      <div class="hero__cta">
-        <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="nettbutikk">Fortell om butikken deres</a>
-        <a href="https://peakpower.no" rel="noopener" class="btn btn--secondary btn--lg" data-umami-event="outbound" data-umami-event-location="hero" data-umami-event-label="peakpower">Se Peakpower.no</a>
+    </section>
+    <section class="block">
+      <div class="container">
+        <h2 class="block__title">Fra produktsøk til levert pakke</h2>
+        <div class="caps">
+          {benefits.map(([icon, title, text]) => (
+            <article class="cap">
+              <Icon name={`tabler:${icon}`} size={30} />
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+        <a href="/integrations">Se hvilke systemer vi kobler sammen →</a>
       </div>
-
-      <div class="hero__meta">
-        <span><b>Vendure</b> med åpen kildekode</span>
-        <span><b>Vipps, Bring og Fiken</b> fra start</span>
-        <span><b>Driftet</b> av oss</span>
-      </div>
-
-      <div class="hero__device">
-        <div class="preview">
-          <div class="preview__bar">
-            <div class="lights"><span></span><span></span><span></span></div>
-            <div class="preview__url">Peakpower.no</div>
-          </div>
-          <div class="preview__body preview__body--shot">
-            <Image
-              src={forside}
-              alt="Forsiden til Peakpower.no, en Vendure-butikk for litiumbatterier og Victron Energy-utstyr til bobil, båt og hytte"
-              widths={[760, 1200, 2000, 2560]}
-              sizes="(max-width: 880px) 100vw, 1100px"
-              loading="eager"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="container">
-      <header class="block__header reveal">
-        <div class="block__sub-wrap">
-          <h2 class="block__title">Agentene tar<br>det daglige.</h2>
-          <p class="block__sub">
-            Det som tar tid i en nettbutikk, er sjelden selve salget. Det er spørsmålene, prisene og produktdataene. Der gjør agentene jobben, og dere bestemmer hva de får gjøre selv.
-          </p>
-        </div>
-      </header>
-
-      <div class="caps caps--steps reveal">
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Handleassistent</h4>
-            <p>Svarer kundene ut fra katalogen og databladene, sammenligner produkter og legger riktig variant i handlekurven.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Priser med godkjenning</h4>
-            <p>Følger med på konkurrentenes priser og foreslår ny pris ut fra innkjøpspris og margin. En person godkjenner.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Produktdata av seg selv</h4>
-            <p>Henter produkter fra leverandørenes kataloger og fyller inn spesifikasjoner, mål, vekt og bilder fra produsenten.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Funnet i AI-søk</h4>
-            <p>Produktene er beskrevet så ChatGPT og andre AI-assistenter kan forstå og anbefale dem.</p>
-          </div>
+    </section>
+    <section class="block" id="butikker">
+      <div class="container">
+        <h2 class="block__title">Nettbutikker vi har bygget</h2>
+        <div class="shops">
+          {shops.map(({name, platform, image, url, alt, text}) => (
+            <article>
+              <figure class="preview__body--shot">
+                <Image src={image} alt={alt} widths={[480,800,1280,2000]} sizes="(max-width: 880px) 92vw, 590px" quality={88}/>
+              </figure>
+              <div class="kicker">{platform}</div>
+              <h3>{name}</h3>
+              <p>{text}</p>
+              <a href={url} rel="noopener" data-umami-event="outbound" data-umami-event-location="nettbutikk" data-umami-event-label={name}>Besøk {name} ↗</a>
+            </article>
+          ))}
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="container">
-      <header class="block__header reveal">
-        <div class="block__sub-wrap">
-          <h2 class="block__title">Batterier<br>inkludert.</h2>
-          <p class="block__sub">
-            Alt en norsk nettbutikk trenger, ferdig koblet til. Dere starter med det andre bruker måneder på å sette sammen.
-          </p>
-        </div>
-      </header>
-
-      <div class="caps reveal">
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Betaling</h4>
-            <p>Vipps MobilePay i kassen, og faktura for bedriftskunder.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Frakt</h4>
-            <p>Fraktpris fra Bring i kassen, booking av sendingen, etikett og sporing til kunden.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Regnskap</h4>
-            <p>Hver betalte ordre blir et salg i Fiken, og refusjoner føres tilbake. Det Fiken avviser, vises i en egen liste.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Privat og bedrift</h4>
-            <p>Bedriftskunder registrerer seg med organisasjonsnummer, slås opp i Brønnøysundregistrene og ser priser uten mva.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Synlighet</h4>
-            <p>Produktfeed til Google Shopping, kampanjepriser og nyhetsbrev, uten tredjepartsapper.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__body">
-            <h4>Kundene klarer seg selv</h4>
-            <p>Verifiserte anmeldelser, varsel når varen er tilbake, «kjøpes ofte sammen» og retur fra Min side.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <Proof
-    title="Peakpower.no kjører på den."
-    text="Peakpower.no selger litiumbatterier og Victron Energy-utstyr til bobil, båt og hytte. Butikken, lageret, frakten og regnskapet er ett system, og vi bygger og drifter det."
-    href="https://peakpower.no"
-    label="Se Peakpower.no"
-    event="peakpower"
-  />
-
-  <section class="block">
-    <div class="container">
-      <header class="block__header reveal">
-        <div class="block__sub-wrap">
-          <h2 class="block__title">Slik kommer<br>dere i gang.</h2>
-          <p class="block__sub">
-            Fra første møte til butikken er i drift, med samme folk hele veien.
-          </p>
-        </div>
-      </header>
-
-      <div class="caps caps--steps reveal">
-        <div class="cap">
-          <div class="cap__num">1</div>
-          <div class="cap__body">
-            <h4>Arbeidsmøte</h4>
-            <p>Vi går gjennom sortimentet, leverandørene og systemene dere bruker, og dere får et forslag med pris.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__num">2</div>
-          <div class="cap__body">
-            <h4>Oppsett</h4>
-            <p>Butikken settes opp på Vendure i deres design, med betaling, frakt, regnskap og agentene koblet til.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__num">3</div>
-          <div class="cap__body">
-            <h4>Flytting</h4>
-            <p>Produkter, kunder og ordrehistorikk flyttes over, og vi bytter når den nye butikken er testet.</p>
-          </div>
-        </div>
-        <div class="cap">
-          <div class="cap__num">4</div>
-          <div class="cap__body">
-            <h4>I drift</h4>
-            <p>Vi overvåker butikken, tar sikkerhetskopier og holder den oppdatert.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <FAQ title="Spørsmål om nettbutikk." items={faq} />
-
-  <CTA
-    title="Hva selger dere?"
-    text="Fortell om butikken og systemene dere bruker i dag, så svarer vi med en plan og en pris."
-    primary={{ label: 'Fortell om butikken deres', href: '/agents/form', event: 'nettbutikk' }}
-  />
-
+    </section>
+    <Zoom />
+    <FAQ title="Spørsmål om nettbutikk" items={faq} />
+    <CTA title="Hva selger dere?" text="Fortell oss om kundene deres og hva som tar mest tid i butikken i dag. Vi hjelper dere å velge plattform og prioritere hva dere bør gjøre først."
+      primary={{ label: 'Ta kontakt', href: '/agents/form', event: 'nettbutikk' }}/>
+  </main>
   <Footer />
 </Layout>
+
+<style>
+  .split, .shops { display: grid; grid-template-columns: 1.14fr 1fr; gap: 7%; align-items: center; }
+  h1 { font-size: clamp(38px, 4.4vw, 60px); }
+  .hero__cta { margin-top: 28px; }
+  aside { background: var(--bg-canvas); padding: clamp(18px, 3vw, 36px); border-radius: 16px; box-shadow: var(--shadow-xl); }
+  .kicker { display: flex; gap: 10px; align-items: center; font-weight: 600; color: var(--text-link); }
+  fieldset { display: flex; gap: 8px; margin-block: 20px 6px; min-width: 0; }
+  legend { font-size: var(--type-card); font-weight: 700; letter-spacing: -.025em; margin-bottom: 12px; }
+  label { flex: 1; border-radius: 8px; border: 1px solid var(--border-default); display: grid; place-items: center; min-height: 44px; font-weight: 600; cursor: pointer; }
+  label:has(:checked) { color: var(--accent-fg); background: var(--accent-bg); }
+  label:has(:focus-visible) { outline: 2px solid var(--text-link); outline-offset: 2px; }
+  dl + dl, aside:has(input[value="business"]:checked) dl:first-child { display: none; }
+  aside:has(input[value="business"]:checked) dl:last-child { display: block; }
+  dl div { display: flex; justify-content: space-between; gap: 10px; padding-block: 15px; border-bottom: 1px solid var(--border-default); }
+  dt, article p { color: var(--text-secondary); }
+  dd { text-align: right; font-weight: 600; overflow-wrap: anywhere; }
+  .logos { display: flex; justify-content: space-evenly; align-items: center; gap: 18px; margin-top: 24px; }
+  .logos img { max-width: 26%; height: auto; filter: brightness(0); opacity: .75; }
+  :global([data-theme="dark"]) .logos img { filter: brightness(0) invert(1); }
+  h2 { margin-bottom: 36px; }
+  h3 { font-weight: 700; font-size: var(--text-xl); letter-spacing: -.025em; line-height: 1.2; }
+  article p { line-height: 1.6; }
+  .block a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; font-weight: 600; }
+  .cap :global(svg) { color: var(--text-link); }
+  #butikker { background: var(--bg-subtle); scroll-margin-top: 70px; }
+  .shops { grid-template-columns: 1fr 1fr; align-items: start; gap: 44px; }
+  figure img { border-radius: 12px; margin-bottom: 24px; box-shadow: var(--shadow-lg); }
+  .shops h3 { font-size: var(--type-card); margin-block: 6px 12px; }
+  @media (max-width: 880px) {
+    .split, .shops, .caps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    h1 { font-size: clamp(30px, 8vw, 52px); }
+    .hero, section.block { padding-block: 40px; }
+    .hero__cta a { flex-grow: 1; }
+    .hero__sub { margin-top: 18px; }
+  }
+  @media (max-width: 500px) {
+    dl div { flex-direction: column; gap: 3px; padding-block: 10px; }
+    dd { text-align: left; }
+  }
+</style>

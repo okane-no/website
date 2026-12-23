@@ -1,4 +1,6 @@
 ---
+cover: ../../assets/blog/private-language-model.webp
+coverAlt: 'En hengelås mellom en skytjeneste og lokale servere.'
 title: 'Privat språkmodell i Azure eller på egne servere?'
 description: 'Hva bør dere avklare før dere kobler en språkmodell til interne dokumenter? Vi ser på drift, tilgang og hvordan dere kan teste med egne eksempler.'
 date: 2026-11-20

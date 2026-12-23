@@ -12,21 +12,6 @@ import CTA from '~/components/sections/CTA.astro';
 const title = 'Produktutvikling';
 const description = 'Vi utvikler digitale produkter sammen med dere, fra første skisse til lansering og drift. Se Brage, Borderly, Peakpower EMS og Foreningskassa.';
 const path = '/services/software';
-const phases = [
-  {
-    title: 'Velg én oppgave',
-    text: 'Vi snakker med dem som skal bruke produktet. For en kasserer kan det viktigste være å se hvem som fortsatt skylder kontingent.',
-  },
-  {
-    title: 'Prøv en skisse',
-    text: 'Vi viser hvordan det kan fungere på skjermen. Kan kassereren finne riktig medlem og se om betalingen er registrert? Vi justerer skissen sammen.',
-  },
-  {
-    title: 'Bygg og lanser',
-    text: 'Vi avtaler hva første versjon skal inneholde og gir dere en fastpris. Vi bygger løsningen, kobler til systemene dere bruker og tester med dere før lansering.',
-  },
-];
-
 const faq = [
   {
     q: 'Hvor ferdig må ideen være?',
@@ -74,20 +59,6 @@ const faq = [
       </div>
     </section>
 
-    <section class="container process" id="arbeidsflyt">
-      <h2 class="block__title">Fra idé til første versjon</h2>
-      <ol>
-        {phases.map(({ title, text }, i) => (
-          <li>
-            <span class="number">0{i + 1}</span>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </li>
-        ))}
-      </ol>
-      <a href="/how-we-work">Slik jobber utviklerne våre med AI-agenter →</a>
-    </section>
-
     <section class="projects" id="prosjekter">
       <div class="container">
         <h2 class="block__title">Produkter vi har utviklet</h2>
@@ -110,12 +81,13 @@ const faq = [
     </section>
     <Zoom />
 
-    <section class="block operations">
+    <section class="block operations" id="arbeidsflyt">
       <div class="container split">
-        <h2 class="block__title">Etter lansering</h2>
+        <h2 class="block__title">Hva skal med i første versjon?</h2>
         <div>
-          <p class="block__sub">Når brukerne tar produktet i bruk, ser vi hvor de står fast og hva de savner. Sammen velger vi hva vi skal forbedre først.</p>
-          <p>Vi tilbyr drift og videreutvikling på en månedlig avtale. Vi overvåker løsningen, retter feil og følger opp nye behov.</p>
+          <p class="block__sub">Hva må brukerne kunne gjøre den dagen dere lanserer? Vi prøver ut en skisse med dem, velger hva vi skal bygge sammen med dere og gir dere en fastpris.</p>
+          <p>Etter lansering kan vi ta ansvar for drift og videreutvikling på en månedlig avtale. Dere prioriterer forbedringene sammen med oss.</p>
+          <a href="/how-we-work">Slik jobber vi →</a>
         </div>
       </div>
     </section>
@@ -133,13 +105,9 @@ const faq = [
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 6%; }
   h1 { font-size: clamp(1.85rem, 5.1vw, 4rem); }
   .hero__cta { margin-top: 28px; }
-  .process { padding-block: clamp(44px, 6vw, 80px); }
-  ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin: 36px 0 24px; }
-  .number { display: flex; align-items: center; gap: 16px; font-weight: 700; color: var(--text-link); font-family: var(--font-mono); }
-  .number::after { content: ''; height: 1px; background: var(--border-default); flex: 1; }
   h3 { font-size: var(--type-card); line-height: 1.2; letter-spacing: -.025em; font-weight: 700; margin: 16px 0 10px; }
-  li p, .operations p + p { line-height: 1.6; color: var(--text-secondary); }
-  .process a { font-weight: 600; display: inline-block; padding-block: 8px; }
+  .operations p + p { line-height: 1.6; color: var(--text-secondary); }
+  .operations a { margin-top: 12px; font-weight: 600; display: inline-block; padding-block: 8px; }
   .operations { background: var(--bg-subtle); }
   .operations .split { align-items: start; grid-template-columns: 1fr 2fr; }
   .operations p + p { margin-top: 18px; }
@@ -158,7 +126,7 @@ const faq = [
     .project:nth-of-type(even) figure { order: -1; }
   }
   @media (max-width: 880px) {
-    .project, .split, .operations .split, ol { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .project, .split, .operations .split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .hero, section.block { padding-block: 40px; }
     h1 { font-size: clamp(1.85rem, 9.2vw, 3.5rem); }
     .hero__sub, .hero__cta { margin-top: 18px; }
