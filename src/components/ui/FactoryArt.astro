@@ -1,78 +1,394 @@
 ---
-interface Props { step: number }
-const { step } = Astro.props;
+// The software factory on /how-we-work: tasks flow through three agent lanes on their own, around the clock.
+// A senior engineer (amber) sits at the three checkpoints: defines the task, approves the plan,
+// reviews the result. Everything between those checkpoints moves without a person.
+//
+// Driven by scroll: as the figure passes through the viewport, a task moves station by station
+// (data-step 1–4), and the matching step in the list given by `stepsSelector` lights up.
+// Two drawings of the same factory: wide (left to right) above 900 px, upright (top to bottom)
+// on phones and tablets in portrait. The script works on whichever one is showing.
+
+interface Props {
+  // The caption panel: one <li> per step (the current one gets .is-current) and a .steps-bar
+  stepsSelector?: string;
+}
+const { stepsSelector = '[data-factory-steps]' } = Astro.props;
+
+const lanes = [150, 210, 270];
+const lanesV = [110, 180, 250];
+const senior = '<circle r="14" class="fa-senior" /><circle cy="-3.5" r="4" class="fa-senior-glyph" /><path d="M-7 8a7 6 0 0 1 14 0" class="fa-senior-glyph" />';
+const approved = '<circle r="14" class="fa-senior" /><path d="M-6 0.5l4 4l8 -8.5" class="fa-check" />';
+const spark = (x: number, y: number) => `M${x} ${y - 8}l2.4 5.6l5.6 2.4l-5.6 2.4l-2.4 5.6l-2.4 -5.6l-5.6 -2.4l5.6 -2.4z`;
 ---
-<svg viewBox="0 0 240 240" aria-hidden="true" fill="none" stroke="#143e30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M14 179 120 232 226 179 120 126Z" fill="#194c39" opacity=".13" stroke="none"/>
-  <path d="M20 160v15l100 50 100 -50v-15" fill="#a6cfb1"/>
-  <path d="M120 210v15l100 -50v-15" fill="#327453"/>
-  <path d="M20 160 120 110 220 160 120 210Z" fill="#e2f3df"/>
-  <path d="M41 160 120 120 199 160 120 200Z" stroke-opacity=".35"/>
-  <path d="M37 176l4 2m6 3 4 2m6 3 4 2" stroke-width="3"/>
-  <path d="M173 191l30 -15" stroke="#cbffbe" stroke-width="3"/>
-  <path d="M49 158l85 27 52 -26 -86 -26Z" fill="#174431" stroke="none" opacity=".16"/>
-  <g class="panel">
-    <g transform="matrix(1 .32 0 1 51 20)">
-      <rect x="6" y="-4" width="124" height="124" rx="9" fill="#80b397"/>
-      <rect width="124" height="124" rx="9" fill={step === 3 ? '#184a3b' : '#fbfff7'} />
-      <path d="M0 24h124" stroke={step === 3 ? '#8fbea2' : '#143e30'}/>
-      {[13,23,33].map(x => <circle cx={x} cy="12" r="2.6" fill={x === 13 ? '#ffcb72' : '#a1d5ad'} stroke="none"/>)}
-      {step === 1 && [43,69,95].map((y,i) => (
-        <g transform={`translate(17 ${y})`}>
-          <rect width="13" height="13" rx="3" fill="#c8edc5"/>
-          <path d="M3 6l3 3 6 -7"/>
-          <path d={`M26 4h${i===1 ? 42 : 58}`} stroke-width="5"/>
-          <path d="M26 12h34" stroke="#87a894" stroke-width="3"/>
+
+<figure class="factory" data-steps={stepsSelector}>
+  <svg class="fa-h" data-orient="h" viewBox="0 0 1100 400" role="img" aria-labelledby="factory-title factory-desc">
+    <title id="factory-title">Programvarefabrikken</title>
+    <desc id="factory-desc">
+      En seniorutvikler definerer oppgaven og godkjenner planen. Agenter bygger og tester i tre
+      parallelle løp døgnet rundt. Seniorutvikleren går gjennom resultatet før det går i produksjon.
+    </desc>
+
+    <!-- Status: it runs at night too -->
+    <g class="fa-status">
+      <rect x="40" y="2" width="258" height="30" rx="15" class="fa-chip" />
+      <circle cx="60" cy="17" r="5" class="fa-live" />
+      <text x="74" y="22" class="fa-chip-text">Kjører døgnet rundt</text>
+      <path d="M232 10.5a7 7 0 1 0 8.5 9.5a5.5 5.5 0 0 1 -8.5 -9.5z" class="fa-moon" />
+      <g class="fa-sun"><circle cx="233" cy="17" r="3.6" /><path d="M233 9.5v2.2M233 22.3v2.2M225.5 17h2.2M238.3 17h2.2M227.7 11.7l1.6 1.6M236.7 20.7l1.6 1.6M227.7 22.3l1.6 -1.6M236.7 13.3l1.6 -1.6" /></g>
+      <text x="246" y="22" class="fa-chip-text fa-mono fa-clock">03:12</text>
+    </g>
+
+
+    <!-- 1. The task, defined by the senior -->
+    <g class="fa-station" data-step="1">
+      <rect x="96" y="168" width="104" height="70" rx="8" class="fa-paper fa-paper--back" transform="rotate(-5 148 203)" />
+      <rect x="90" y="172" width="104" height="70" rx="8" class="fa-paper" />
+      <rect x="104" y="186" width="52" height="7" rx="3.5" class="fa-ink" />
+      <rect x="104" y="202" width="74" height="5" rx="2.5" class="fa-line" />
+      <rect x="104" y="213" width="62" height="5" rx="2.5" class="fa-line" />
+      <rect x="104" y="224" width="70" height="5" rx="2.5" class="fa-line" />
+      <g transform="translate(190 172)"><circle r="14" class="fa-senior" /><circle cy="-3.5" r="4" class="fa-senior-glyph" /><path d="M-7 8a7 6 0 0 1 14 0" class="fa-senior-glyph" /></g>
+      <text x="142" y="274" class="fa-label">Oppgave</text>
+      <text x="142" y="292" class="fa-sub">Senior definerer</text>
+    </g>
+
+    <!-- 2. The plan, approved by the senior -->
+    <g class="fa-station" data-step="2">
+      <rect x="236" y="158" width="86" height="104" rx="8" class="fa-paper" />
+      <rect x="250" y="172" width="40" height="7" rx="3.5" class="fa-ink" />
+      <circle cx="254" cy="196" r="3" class="fa-dot" /><rect x="262" y="193.5" width="46" height="5" rx="2.5" class="fa-line" />
+      <circle cx="254" cy="212" r="3" class="fa-dot" /><rect x="262" y="209.5" width="38" height="5" rx="2.5" class="fa-line" />
+      <circle cx="254" cy="228" r="3" class="fa-dot" /><rect x="262" y="225.5" width="44" height="5" rx="2.5" class="fa-line" />
+      <circle cx="254" cy="244" r="3" class="fa-dot" /><rect x="262" y="241.5" width="30" height="5" rx="2.5" class="fa-line" />
+      <g transform="translate(318 160)"><circle r="14" class="fa-senior" /><path d="M-6 0.5l4 4l8 -8.5" class="fa-check" /></g>
+      <text x="279" y="294" class="fa-label">Plan</text>
+      <text x="279" y="312" class="fa-sub">Senior godkjenner</text>
+    </g>
+
+    <!-- 3. Agents: three lanes running in parallel, nobody in between -->
+    <g class="fa-station" data-step="3">
+      {lanes.map((y) => (
+        <g>
+          <line x1="352" y1={y} x2="772" y2={y} class="fa-track" />
+          <circle cx="562" cy={y} r="24" class="fa-ring" />
+          <circle cx="562" cy={y} r="17" class="fa-agent" />
+          <path d={spark(562, y)} class="fa-agent-glyph" />
         </g>
       ))}
-      {step === 2 && (
-        <g>
-          <path d="M61 52v18M23 94V70h76v24M61 70v24" stroke-width="3"/>
-          <rect x="39" y="37" width="44" height="20" rx="5" fill="#ffda87"/>
-          {[12,50,88].map(x => <rect x={x} y="87" width="22" height="20" rx="4" fill="#a1d5ad"/>)}
-        </g>
-      )}
-      {step === 3 && (
-        <g stroke-width="5">
-          <path d="M16 41h19m10 0h40M29 57h32M29 73h17M16 105h9" stroke="#ffe09b"/>
-          <path d="M71 57h26M56 73h31M29 89h54" stroke="#abefbe"/>
-        </g>
-      )}
-      {step === 4 && (
-        <g>
-          <rect x="14" y="38" width="96" height="37" rx="4" fill="#c6e9cc"/>
-          <path d="M24 64l17 -12 17 9 17 -14 22 8" stroke-width="3"/>
-          <path d="M17 89h51M17 101h34" stroke-width="6" stroke="#487a61"/>
-        </g>
-      )}
+      <text x="562" y="318" class="fa-label">Agentene bygger og tester</text>
+      <text x="562" y="336" class="fa-sub">Tre løp parallelt, uten pause</text>
     </g>
-    {step === 1 && (
-      <g transform="translate(189 77) rotate(31)">
-        <rect x="-8" y="-9" width="16" height="85" rx="4" fill="#ffd17c"/>
-        <path d="M-8 74 0 94 8 74Z" fill="#fff4cd"/>
-        <path d="M0 13V73M-8 4H8M0 94v-7" stroke-width="3"/>
-      </g>
-    )}
-    {step === 2 && <path d="M162 120l10 48 10 -15 14 16 9 -8 -15 -16 17 -6Z" fill="#ffda87"/>}
-    {step === 3 && (
-      <g transform="translate(171 150)">
-        <rect x="-34" y="-22" width="68" height="44" rx="9" fill="#ffda87"/>
-        <path d="M-14 -7l-8 7 8 7M14 -7l8 7 -8 7M4 -11l-8 22" stroke-width="4"/>
-      </g>
-    )}
-    {step === 4 && (
-      <g transform="translate(171 145)">
-        <circle r="32" fill="#ffd17c"/>
-        <path d="M-14 0l10 10 19 -21" stroke-width="7"/>
-        <path d="M12 -41l5 -12M32 -31l10 -9M42 -14l11 -3" stroke="var(--text-link)" stroke-width="3"/>
-      </g>
-    )}
-  </g>
-</svg>
+
+    <!-- 4. The gate: checks, then the senior's review -->
+    <g class="fa-station" data-step="4">
+      <rect x="786" y="132" width="10" height="160" rx="3" class="fa-post" />
+      <rect x="846" y="132" width="10" height="160" rx="3" class="fa-post" />
+      <path d="M806 166l5 5l9 -10" class="fa-tick" /><rect x="824" y="164" width="14" height="5" rx="2.5" class="fa-line" />
+      <path d="M806 196l5 5l9 -10" class="fa-tick" /><rect x="824" y="194" width="14" height="5" rx="2.5" class="fa-line" />
+      <path d="M806 226l5 5l9 -10" class="fa-tick" /><rect x="824" y="224" width="14" height="5" rx="2.5" class="fa-line" />
+      <path d="M806 256l5 5l9 -10" class="fa-tick" /><rect x="824" y="254" width="14" height="5" rx="2.5" class="fa-line" />
+      <g transform="translate(851 128)"><circle r="14" class="fa-senior" /><circle cy="-3.5" r="4" class="fa-senior-glyph" /><path d="M-7 8a7 6 0 0 1 14 0" class="fa-senior-glyph" /></g>
+      <text x="821" y="318" class="fa-label">Kontroll</text>
+      <text x="821" y="336" class="fa-sub">Senior går gjennom</text>
+    </g>
+
+    <!-- 5. Out into production -->
+    <g class="fa-station" data-step="4">
+      <line x1="866" y1="210" x2="940" y2="210" class="fa-track" />
+      <rect x="944" y="166" width="120" height="26" rx="6" class="fa-server" /><circle cx="960" cy="179" r="4" class="fa-live" /><rect x="974" y="176.5" width="60" height="5" rx="2.5" class="fa-line" />
+      <rect x="944" y="198" width="120" height="26" rx="6" class="fa-server" /><circle cx="960" cy="211" r="4" class="fa-live fa-live--2" /><rect x="974" y="208.5" width="48" height="5" rx="2.5" class="fa-line" />
+      <rect x="944" y="230" width="120" height="26" rx="6" class="fa-server" /><circle cx="960" cy="243" r="4" class="fa-live fa-live--3" /><rect x="974" y="240.5" width="54" height="5" rx="2.5" class="fa-line" />
+      <text x="1004" y="282" class="fa-label">Produksjon</text>
+    </g>
+
+    <!-- The work itself, placed by the script: one task card, then one card per lane, then the
+         change on its way out. The no-script position is the finished state. -->
+    <rect class="fa-card fa-card--task" x="-11" y="-7" width="22" height="14" rx="3" transform="translate(942 210)" />
+    {lanes.map((y) => (
+      <rect class="fa-card fa-card--lane" data-lane={y} x="-11" y="-7" width="22" height="14" rx="3" transform={`translate(772 ${y})`} />
+    ))}
+  </svg>
+
+  <svg class="fa-v" data-orient="v" viewBox="0 0 360 710" role="img" aria-labelledby="factory-title-v factory-desc-v">
+    <title id="factory-title-v">Programvarefabrikken</title>
+    <desc id="factory-desc-v">
+      En seniorutvikler definerer oppgaven og godkjenner planen. Agenter bygger og tester i tre
+      parallelle løp døgnet rundt. Seniorutvikleren går gjennom resultatet før det går i produksjon.
+    </desc>
+
+    <g class="fa-status">
+      <rect x="20" y="2" width="258" height="30" rx="15" class="fa-chip" />
+      <circle cx="40" cy="17" r="5" class="fa-live" />
+      <text x="54" y="22" class="fa-chip-text">Kjører døgnet rundt</text>
+      <path d="M212 10.5a7 7 0 1 0 8.5 9.5a5.5 5.5 0 0 1 -8.5 -9.5z" class="fa-moon" />
+      <g class="fa-sun"><circle cx="213" cy="17" r="3.6" /><path d="M213 9.5v2.2M213 22.3v2.2M205.5 17h2.2M218.3 17h2.2M207.7 11.7l1.6 1.6M216.7 20.7l1.6 1.6M207.7 22.3l1.6 -1.6M216.7 13.3l1.6 -1.6" /></g>
+      <text x="226" y="22" class="fa-chip-text fa-mono fa-clock">03:12</text>
+    </g>
+
+
+    <g class="fa-station" data-step="1">
+      <rect x="64" y="72" width="92" height="56" rx="8" class="fa-paper fa-paper--back" transform="rotate(-5 110 100)" />
+      <rect x="58" y="74" width="92" height="56" rx="8" class="fa-paper" />
+      <rect x="70" y="86" width="44" height="7" rx="3.5" class="fa-ink" />
+      <rect x="70" y="100" width="64" height="5" rx="2.5" class="fa-line" />
+      <rect x="70" y="110" width="54" height="5" rx="2.5" class="fa-line" />
+      <rect x="70" y="120" width="60" height="5" rx="2.5" class="fa-line" />
+      <g transform="translate(150 74)" set:html={senior} />
+      <text x="190" y="98" class="fa-label fa-start">Oppgave</text>
+      <text x="190" y="116" class="fa-sub fa-start">Senior definerer</text>
+    </g>
+
+    <g class="fa-station" data-step="2">
+      <rect x="72" y="150" width="76" height="92" rx="8" class="fa-paper" />
+      <rect x="84" y="162" width="36" height="7" rx="3.5" class="fa-ink" />
+      {[184, 200, 216, 232].map((y, i) => (
+        <>
+          <circle cx="88" cy={y} r="3" class="fa-dot" />
+          <rect x="96" y={y - 2.5} width={[40, 32, 38, 26][i]} height="5" rx="2.5" class="fa-line" />
+        </>
+      ))}
+      <g transform="translate(146 152)" set:html={approved} />
+      <text x="190" y="190" class="fa-label fa-start">Plan</text>
+      <text x="190" y="208" class="fa-sub fa-start">Senior godkjenner</text>
+    </g>
+
+    <g class="fa-station" data-step="3">
+      {lanesV.map((x) => (
+        <g>
+          <line x1={x} y1="262" x2={x} y2="448" class="fa-track" />
+          <circle cx={x} cy="355" r="24" class="fa-ring" />
+          <circle cx={x} cy="355" r="17" class="fa-agent" />
+          <path d={spark(x, 355)} class="fa-agent-glyph" />
+        </g>
+      ))}
+      <text x="180" y="478" class="fa-label">Agentene bygger og tester</text>
+      <text x="180" y="496" class="fa-sub">Tre løp parallelt, uten pause</text>
+    </g>
+
+    <g class="fa-station" data-step="4">
+      <rect x="60" y="508" width="8" height="74" rx="3" class="fa-post" />
+      <rect x="152" y="508" width="8" height="74" rx="3" class="fa-post" />
+      {[522, 540, 558].map((y) => (
+        <>
+          <path d={`M80 ${y}l5 5l9 -10`} class="fa-tick" />
+          <rect x="100" y={y - 2} width="40" height="5" rx="2.5" class="fa-line" />
+        </>
+      ))}
+      <g transform="translate(170 524)" set:html={senior} />
+      <text x="190" y="540" class="fa-label fa-start">Kontroll</text>
+      <text x="190" y="558" class="fa-sub fa-start">Senior går gjennom</text>
+    </g>
+
+    <g class="fa-station" data-step="4">
+      <line x1="110" y1="586" x2="110" y2="622" class="fa-track" />
+      <rect x="60" y="626" width="100" height="22" rx="6" class="fa-server" /><circle cx="74" cy="637" r="4" class="fa-live" /><rect x="86" y="634.5" width="50" height="5" rx="2.5" class="fa-line" />
+      <rect x="60" y="652" width="100" height="22" rx="6" class="fa-server" /><circle cx="74" cy="663" r="4" class="fa-live fa-live--2" /><rect x="86" y="660.5" width="40" height="5" rx="2.5" class="fa-line" />
+      <rect x="60" y="678" width="100" height="22" rx="6" class="fa-server" /><circle cx="74" cy="689" r="4" class="fa-live fa-live--3" /><rect x="86" y="686.5" width="46" height="5" rx="2.5" class="fa-line" />
+      <text x="190" y="668" class="fa-label fa-start">Produksjon</text>
+    </g>
+
+    <rect class="fa-card fa-card--task" x="-11" y="-7" width="22" height="14" rx="3" transform="translate(110 612)" />
+    {lanesV.map((x) => (
+      <rect class="fa-card fa-card--lane" data-lane={x} x="-11" y="-7" width="22" height="14" rx="3" transform={`translate(${x} 448)`} />
+    ))}
+  </svg>
+</figure>
+
 <style>
-  svg { display: block; width: min(100%, 240px); margin: 0 auto 1.25rem; overflow: visible; }
-  @media (prefers-reduced-motion: no-preference) {
-    .panel { transition: transform .35s ease; }
-    :global(.step.is-current) .panel { transform: translateY(-10px); }
+  .factory { margin: 0 0 var(--space-8); }
+  .factory svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-sans); }
+  .fa-h { max-height: 50vh; }
+  .fa-v { display: none !important; max-width: 460px; margin: 0 auto; }
+  /* Below 900 px the wide drawing's labels get too small to read: tablets in portrait get the upright one */
+  @media (max-width: 900px) {
+    .fa-h { display: none !important; }
+    .fa-v { display: block !important; }
   }
+
+  .fa-chip { fill: var(--bg-canvas); stroke: var(--border-default); stroke-width: 1.2; }
+  .fa-chip-text { font-size: 13px; font-weight: 600; fill: var(--text-secondary); }
+  .fa-mono { font-family: var(--font-mono); font-weight: 500; }
+  .fa-moon { fill: var(--text-tertiary); }
+  /* Day (08–16, the seniors' hours) shows a sun, night a moon; the script sets is-day */
+  .fa-sun { display: none; }
+  .fa-sun circle { fill: var(--o-warning); }
+  .fa-sun path { stroke: var(--o-warning); stroke-width: 1.6; stroke-linecap: round; }
+  :global(svg.is-day) .fa-sun { display: inline; }
+  :global(svg.is-day) .fa-moon { display: none; }
+  .fa-live { fill: var(--o-success); }
+
+
+  .fa-paper { fill: var(--bg-canvas); stroke: var(--border-default); stroke-width: 1.2; }
+  .fa-paper--back { fill: var(--bg-subtle); }
+  .fa-ink { fill: var(--text-primary); }
+  .fa-line { fill: var(--border-default); }
+  .fa-dot { fill: var(--text-link); }
+
+  /* :global because the badges are also inserted with set:html, which scoped styles don't reach */
+  .factory :global(.fa-senior) { fill: var(--o-warning); }
+  .factory :global(.fa-senior-glyph) { fill: none; stroke: var(--o-white); stroke-width: 2; stroke-linecap: round; }
+  .factory :global(.fa-check) { fill: none; stroke: var(--o-white); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  .fa-track { stroke: var(--border-default); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+  .fa-agent { fill: var(--accent-bg); }
+  .fa-agent-glyph { fill: var(--accent-fg); }
+  .fa-ring { fill: none; stroke: var(--text-link); stroke-width: 2; stroke-dasharray: 10 8; opacity: 0.55; transform-box: fill-box; transform-origin: center; }
+
+  /* A card is a task (outline) until an agent has worked on it (filled) */
+  .fa-card { fill: var(--bg-canvas); stroke: var(--text-link); stroke-width: 1.5; }
+  .fa-card.is-built { fill: var(--accent-bg); stroke: var(--accent-bg); }
+
+  /* The station the task is at stands out; the others step back */
+  .fa-station { transition: opacity 0.3s ease; }
+  .factory.is-scrolling .fa-station { opacity: 0.35; }
+  .factory.is-scrolling .fa-station.is-active { opacity: 1; }
+
+  .fa-post { fill: var(--bg-muted); stroke: var(--border-strong); stroke-width: 1.2; }
+  .fa-tick { fill: none; stroke: var(--o-success); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .fa-server { fill: var(--bg-canvas); stroke: var(--border-default); stroke-width: 1.2; }
+
+  .fa-label { font-size: 15px; font-weight: 700; fill: var(--text-primary); text-anchor: middle; }
+  .fa-sub { font-size: 12.5px; fill: var(--text-tertiary); text-anchor: middle; }
+  .fa-label.fa-start, .fa-sub.fa-start { text-anchor: start; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fa-ring { animation: fa-spin 6s linear infinite; }
+    .fa-live { animation: fa-pulse 2s ease-in-out infinite; }
+    .fa-live--2 { animation-delay: 0.6s; }
+    .fa-live--3 { animation-delay: 1.2s; }
+  }
+
+  /* Pinned while the wrapper scrolls past (the script sets the wrapper's height) */
+  :global(.scrolly.is-pinned .scrolly__pin) { position: sticky; top: 88px; }
+
+  @keyframes fa-spin { to { transform: rotate(360deg); } }
+  @keyframes fa-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 </style>
+
+<script>
+  // Scroll position → progress p (0–1). Each quarter of p is one step. The card positions are
+  // given per drawing: wide (h) runs left to right, upright (v) top to bottom.
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+  // The clock in the status pill, in minutes since midnight, per step: the senior engineer works
+  // 08–16 (steps 1, 2 and 4), the agents build through the evening and night (step 3).
+  const clockStops: [number, number][] = [
+    [0, 9 * 60], [0.25, 11 * 60 + 30],
+    [0.25, 13 * 60], [0.5, 15 * 60 + 45],
+    [0.5, 16 * 60 + 5], [0.75, 24 * 60 + 7 * 60 + 40],
+    [0.75, 24 * 60 + 8 * 60 + 10], [1, 24 * 60 + 10 * 60],
+  ];
+  const clockAt = (p: number) => {
+    for (let i = 0; i < clockStops.length; i += 2) {
+      const [p0, m0] = clockStops[i];
+      const [p1, m1] = clockStops[i + 1];
+      if (p <= p1 || i === clockStops.length - 2) return Math.round(lerp(m0, m1, clamp((p - p0) / (p1 - p0)))) % (24 * 60);
+    }
+    return 0;
+  };
+  const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+  type Pt = [number, number];
+  const geometry = {
+    h: {
+      task: (t: number): Pt => [lerp(142, 279, t), lerp(206, 210, t)],
+      lane: (lane: number, t: number): Pt => [lerp(341, 772, t), lerp(210, lane, clamp(t * 4))],
+      built: ([x]: Pt) => x > 562,
+      ship: (t: number): Pt => [lerp(877, 942, t), 210],
+    },
+    v: {
+      task: (t: number): Pt => [110, lerp(102, 196, t)],
+      lane: (lane: number, t: number): Pt => [lerp(110, lane, clamp(t * 4)), lerp(258, 448, t)],
+      built: ([, y]: Pt) => y > 355,
+      ship: (t: number): Pt => [110, lerp(590, 612, t)],
+    },
+  };
+
+  for (const fig of document.querySelectorAll<HTMLElement>('.factory')) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+    // The caption panel: its list items are the steps, its bar has one segment per step
+    const panel = document.querySelector<HTMLElement>(fig.dataset.steps ?? '');
+    const steps = Array.from(panel?.querySelectorAll('li') ?? []);
+    const bar = Array.from(panel?.querySelectorAll('.steps-bar span') ?? []);
+    panel?.classList.add('is-live');
+    fig.classList.add('is-scrolling');
+
+    const place = (el: SVGRectElement, [x, y]: Pt, show: boolean, built: boolean) => {
+      el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      el.style.opacity = show ? '1' : '0';
+      el.classList.toggle('is-built', built);
+    };
+
+    // The drawing on screen, picked again on resize
+    let svg: SVGSVGElement;
+    let geo: (typeof geometry)['h'];
+    const pick = () => {
+      svg = Array.from(fig.querySelectorAll<SVGSVGElement>('svg')).find((el) => getComputedStyle(el).display !== 'none')!;
+      geo = geometry[(svg.dataset.orient as 'h' | 'v') ?? 'h'];
+    };
+
+    // Wide, inside a [data-scrolly] wrapper: the figure and the steps are pinned while the wrapper
+    // scrolls past, and p runs over that pinned stretch. Otherwise p follows a line at 60 % of the
+    // viewport height down the figure, so the active station is the one at that height.
+    const scrolly = fig.closest<HTMLElement>('[data-scrolly]');
+    const pin = scrolly?.querySelector<HTMLElement>('.scrolly__pin');
+    const pinTop = 88;
+    let pinned = false;
+    const layout = () => {
+      pick();
+      if (!scrolly || !pin) return;
+      scrolly.style.height = '';
+      pinned = svg.dataset.orient === 'h' && pin.offsetHeight + pinTop < innerHeight;
+      scrolly.classList.toggle('is-pinned', pinned);
+      if (pinned) scrolly.style.height = `${pin.offsetHeight + innerHeight * 1.1}px`;
+    };
+
+    const progress = () => {
+      if (pinned && scrolly && pin) {
+        const r = scrolly.getBoundingClientRect();
+        return clamp((pinTop - r.top) / (r.height - pin.offsetHeight));
+      }
+      const r = svg.getBoundingClientRect();
+      return clamp((innerHeight * 0.6 - r.top) / r.height);
+    };
+
+    const render = () => {
+      const p = progress();
+      const step = Math.min(4, Math.floor(p * 4) + 1);
+      const task = svg.querySelector<SVGRectElement>('.fa-card--task')!;
+
+      const minutes = clockAt(p);
+      const clock = svg.querySelector<SVGTextElement>('.fa-clock');
+      if (clock) clock.textContent = hhmm(minutes);
+      svg.classList.toggle('is-day', minutes >= 8 * 60 && minutes < 16 * 60);
+
+      svg.querySelectorAll<SVGGElement>('.fa-station').forEach((g) => g.classList.toggle('is-active', Number(g.dataset.step) === step));
+      steps.forEach((el, i) => el.classList.toggle('is-current', i + 1 === step));
+      bar.forEach((el, i) => el.classList.toggle('is-done', i < step));
+
+      // Lanes: one card per lane fans out from the plan and crosses the agents to the gate
+      const cross = clamp((p - 0.5) / 0.25);
+      svg.querySelectorAll<SVGRectElement>('.fa-card--lane').forEach((el) => {
+        const pt = geo.lane(Number(el.dataset.lane), cross);
+        place(el, pt, p >= 0.5 && p < 0.86, geo.built(pt));
+      });
+
+      // The task sits on the task card, slides onto the plan, and after review leaves for production
+      if (p < 0.5) place(task, geo.task(clamp((p - 0.15) / 0.12)), true, false);
+      else place(task, geo.ship(clamp((p - 0.84) / 0.14)), p >= 0.84, true);
+    };
+
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; render(); });
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', () => { layout(); onScroll(); });
+    layout();
+    render();
+  }
+</script>
