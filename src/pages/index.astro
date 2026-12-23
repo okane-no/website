@@ -13,20 +13,27 @@ import CTA from '~/components/sections/CTA.astro';
   <Hero />
   <section class="block" id="samarbeid">
     <div class="container">
-      <h2 class="block__title">To måter å jobbe sammen på</h2>
+      <h2 class="block__title">Tre måter å jobbe sammen på</h2>
       <div class="models">
         <article>
-          <Icon name="tabler:file-check" size={36} />
-          <h3>Fastpris</h3>
-          <p>Trenger dere et verktøy til egen virksomhet? Vi går gjennom en konkret oppgave med dem som gjør jobben. Sammen avtaler vi hva løsningen skal klare, hvordan vi tester den og hva den skal koste.</p>
-          <p>Seniorutviklerne våre leder arbeidet i programvarefabrikken, der AI-agenter skriver og tester kode. Vi tar regningen hvis den avtalte leveransen krever flere timer enn planlagt.</p>
+          <Icon name="tabler:tag" size={36} />
+          <h3>White-label</h3>
+          <p>Vil dere utvide tilbudet til kundene deres? Dere selger en av løsningene våre under eget navn og med egen profil.</p>
+          <p>Dere har kontakten med kundene. Vi tar oss av teknologien og driften.</p>
+          <a href="/partners">Se hvordan vi jobber med partnere →</a>
+        </article>
+        <article>
+          <Icon name="tabler:settings" size={36} />
+          <h3>Utvikling og drift</h3>
+          <p>Trenger dere en løsning til egen virksomhet? Vi avtaler hva den skal gjøre og bygger den til fastpris i programvarefabrikken vår.</p>
+          <p>Etter lansering drifter, overvåker og videreutvikler vi løsningen på en månedlig avtale.</p>
           <a href="/how-we-work#fire-vegger">Se hvordan fabrikken fungerer →</a>
         </article>
         <article>
           <Icon name="tabler:affiliate" size={36} />
-          <h3>Partnerskap med inntektsdeling</h3>
-          <p>Har dere kunder som trenger den samme løsningen? Dere kjenner markedet og står for salget. Sammen velger vi hva den første versjonen må kunne for at kundene skal kjøpe den.</p>
-          <p>Okane dekker utviklingskostnadene og tar risikoen hvis salget uteblir. Når dere selger produktet, får vi en avtalt andel av inntektene.</p>
+          <h3>Inntektsdeling</h3>
+          <p>Har dere kunder til et nytt produkt? Vi utvikler det sammen. Okane dekker alle utviklingskostnader frem til lansering og tar risikoen hvis salget uteblir.</p>
+          <p>Dere står for salget. Når kundene betaler, får vi en avtalt andel av inntektene.</p>
           <a href="/how-we-work#samarbeid">Sammenlign avtalene →</a>
         </article>
       </div>
@@ -42,8 +49,9 @@ import CTA from '~/components/sections/CTA.astro';
 </Layout>
 
 <style>
-  .models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-8); }
-  article { display: flex; flex-direction: column; gap: var(--space-4); padding: clamp(20px, 3vw, 44px); background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: 20px; }
+  .models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-8); }
+  article { display: flex; flex-direction: column; gap: var(--space-4); padding: clamp(20px, 2.3vw, 32px); background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: 20px; }
+  article:nth-child(2) { background: var(--accent-soft-bg); }
   article:last-child {
     background: var(--o-spruce-dark);
     border-color: transparent;
@@ -56,5 +64,5 @@ import CTA from '~/components/sections/CTA.astro';
   p { color: var(--text-secondary); line-height: 1.6; }
   article a { border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); margin-top: auto; padding-top: var(--space-4); color: var(--text-link); font-weight: 600; }
   article a:hover { text-decoration: underline; }
-  @media (max-width: 760px) { .models { grid-template-columns: 1fr; } }
+  @media (max-width: 930px) { .models { grid-template-columns: 1fr; } }
 </style>

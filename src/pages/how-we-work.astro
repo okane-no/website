@@ -12,11 +12,24 @@ import forside from '~/assets/prosjekter/peakpower/forside-2026-12.png';
 // How Okane delivers software: an in-house software factory of agents writes the code, and our
 // engineers build the four walls the agents work inside. That is why we price the delivery, not hours.
 
+const models = ['White-label', 'Utvikling og drift', 'Inntektsdeling'];
 const compare = [
-  { q: 'Når passer det?', fixed: 'Dere vet hva dere trenger og vil kjenne prisen på forhånd.', partner: 'Dere har en salgskanal og flere kunder med samme behov.' },
-  { q: 'Hvem betaler for utviklingen?', fixed: 'Dere betaler avtalt pris for leveransen.', partner: 'Okane dekker utviklingen og tar risikoen hvis ingen kjøper.' },
-  { q: 'Hva gjør dere?', fixed: 'Dere viser oss arbeidsflyten og tester løsningen mot avtalte krav.', partner: 'Dere henter inn behov fra kundene og står for salget.' },
-  { q: 'Hva avtaler vi først?', fixed: 'Omfang, pris og kriterier for godkjenning.', partner: 'Første versjon, salgsansvar og hvordan vi beregner og fordeler inntektene.' },
+  {
+    q: 'Når passer det?',
+    answers: ['Dere vil selge en eksisterende løsning under eget navn.', 'Dere trenger programvare til egen virksomhet.', 'Dere har et marked for et nytt produkt vi kan bygge sammen.'],
+  },
+  {
+    q: 'Hvordan betaler dere?',
+    answers: ['Vi avtaler vilkår for videresalg av løsningen.', 'Fastpris for utvikling og en månedlig avtale for drift og videreutvikling.', 'Okane dekker hele utviklingen frem til lansering. Vi får en avtalt andel av salgsinntektene og tar risikoen hvis salget uteblir.'],
+  },
+  {
+    q: 'Hva gjør dere?',
+    answers: ['Dere profilerer løsningen, selger den og følger opp kundene.', 'Dere viser oss arbeidsflyten og tester løsningen mot avtalte krav.', 'Dere avklarer behov med kundene og står for salget.'],
+  },
+  {
+    q: 'Hva avtaler vi først?',
+    answers: ['Hvilken løsning dere vil tilby og hvordan den skal se ut under deres merkevare.', 'Omfang, pris, kriterier for godkjenning og hva driften omfatter.', 'Første versjon, salgsansvar og hvordan vi beregner og fordeler inntektene.'],
+  },
 ];
 
 // From task to production: the senior engineer at steps 1, 2 and 4, the agents at 3
@@ -76,15 +89,15 @@ const faq = [
     a: 'Vi går gjennom endringen sammen og avtaler eventuell ny pris før vi utvider leveransen.',
   },
   {
-    q: 'Hvordan starter vi et partnerskap?',
+    q: 'Hvordan starter vi et samarbeid med inntektsdeling?',
     a: 'Ta med et eksempel på en kunde som vil kjøpe løsningen. Vi ser sammen på behovet, hva kunden vil betale og hvordan dere kan nå flere med samme behov. Deretter vurderer vi om vi kan finansiere utviklingen mot en andel av salgsinntektene.',
   },
 ];
 ---
 
 <Layout
-  title="Slik jobber vi – fastpris og inntektsdeling · Okane"
-  description="Sammenlign fastpris og partnerskap med inntektsdeling. Se hvordan seniorutviklere og AI-agenter jobber sammen i programvarefabrikken vår."
+  title="Slik jobber vi – tre samarbeidsformer · Okane"
+  description="Sammenlign white-label, utvikling og drift til avtalt pris og partnerskap med inntektsdeling. Se hvordan seniorutviklere og AI-agenter jobber sammen i programvarefabrikken vår."
   breadcrumbs={[{ name: 'Slik jobber vi', path: '/how-we-work' }]}
 >
   <Header ctaLabel="Ta kontakt" ctaHref="/agents/form" ctaEvent="slik-jobber-vi" />
@@ -120,7 +133,7 @@ const faq = [
         <div class="block__sub-wrap">
           <h2 class="block__title">Hvilken avtale passer dere?</h2>
           <p class="block__sub">
-            Vi bygger i den samme programvarefabrikken uansett avtale. Forskjellen ligger i hvem som finansierer utviklingen og hvordan vi får betalt.
+            Start med hvem som skal bruke løsningen. Skal dere selge den videre, er neste spørsmål om dere kan bruke et produkt vi allerede har, eller om vi skal utvikle noe nytt sammen.
           </p>
         </div>
       </header>
@@ -130,16 +143,16 @@ const faq = [
           <thead>
             <tr>
               <th scope="col"><span class="sr-only">Spørsmål</span></th>
-              <th scope="col">Fastpris</th>
-              <th scope="col">Inntektsdeling</th>
+              {models.map((model) => <th scope="col">{model}</th>)}
             </tr>
           </thead>
           <tbody>
             {compare.map((r) => (
               <tr>
                 <th scope="row">{r.q}</th>
-                <td><span aria-hidden="true">Fastpris</span>{r.fixed}</td>
-                <td><span aria-hidden="true">Inntektsdeling</span>{r.partner}</td>
+                {r.answers.map((answer, i) => (
+                  <td><span aria-hidden="true">{models[i]}</span>{answer}</td>
+                ))}
               </tr>
             ))}
           </tbody>
@@ -230,7 +243,7 @@ const faq = [
   .table td span { display: none; }
   .table thead th { font-size: var(--text-md); font-weight: 600; color: var(--text-primary); }
   .table tr > :last-child { background: var(--accent-soft-bg); }
-  @media (max-width: 680px) {
+  @media (max-width: 840px) {
     .table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
     .table, .table tbody, .table tr, .table td, .table th { display: block; }
     .table tbody th { background: var(--bg-subtle); font-size: var(--text-md); }
