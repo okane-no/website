@@ -1,8 +1,8 @@
 # Okane
 
-> Okane AS (organisasjonsnummer 938 401 934, Tønsberg) utvikler programvare og AI-agenter sammen med kundene. Vi bygger til fastpris og tilbyr drift og videreutvikling på en månedlig avtale. Med white-label selger partnere løsningene våre under egen merkevare. Ved inntektsdeling dekker Okane alle utviklingskostnader frem til lansering og tar risikoen mot en andel av inntektene. Partneren står for salget.
+> Okane AS (organisasjonsnummer 938 401 934, Tønsberg) utvikler programvare og AI-agenter sammen med kundene. Vi bygger til fastpris og tilbyr drift og videreutvikling på en månedlig avtale.
 
-- [Slik jobber vi](https://okane.no/how-we-work): white-label, utvikling og drift, og inntektsdeling.
+- [Slik jobber vi](https://okane.no/how-we-work): utvikling til fastpris, drift og videreutvikling.
 
 ## [Prosjekter](https://okane.no/showcase)
 

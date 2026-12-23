@@ -12,26 +12,6 @@ import forside from '~/assets/prosjekter/peakpower/forside-2026-12.png';
 // How Okane delivers software: an in-house software factory of agents writes the code, and our
 // engineers build the four walls the agents work inside. That is why we price the delivery, not hours.
 
-const models = ['White-label', 'Utvikling og drift', 'Inntektsdeling'];
-const compare = [
-  {
-    q: 'Når passer det?',
-    answers: ['Dere vil selge en eksisterende løsning under eget navn.', 'Dere trenger programvare til egen virksomhet.', 'Dere har et marked for et nytt produkt vi kan bygge sammen.'],
-  },
-  {
-    q: 'Hvordan betaler dere?',
-    answers: ['Vi avtaler vilkår for videresalg av løsningen.', 'Fastpris for utvikling og en månedlig avtale for drift og videreutvikling.', 'Okane dekker hele utviklingen frem til lansering. Vi får en avtalt andel av salgsinntektene og tar risikoen hvis salget uteblir.'],
-  },
-  {
-    q: 'Hva gjør dere?',
-    answers: ['Dere profilerer løsningen, selger den og følger opp kundene.', 'Dere viser oss arbeidsflyten og tester løsningen mot avtalte krav.', 'Dere avklarer behov med kundene og står for salget.'],
-  },
-  {
-    q: 'Hva avtaler vi først?',
-    answers: ['Hvilken løsning dere vil tilby og hvordan den skal se ut under deres merkevare.', 'Omfang, pris, kriterier for godkjenning og hva driften omfatter.', 'Første versjon, salgsansvar og hvordan vi beregner og fordeler inntektene.'],
-  },
-];
-
 // From task to production: the senior engineer at steps 1, 2 and 4, the agents at 3
 const steps = [
   {
@@ -89,15 +69,15 @@ const faq = [
     a: 'Vi går gjennom endringen sammen og avtaler eventuell ny pris før vi utvider leveransen.',
   },
   {
-    q: 'Hvordan starter vi et samarbeid med inntektsdeling?',
-    a: 'Ta med et eksempel på en kunde som vil kjøpe løsningen. Vi ser sammen på behovet, hva kunden vil betale og hvordan dere kan nå flere med samme behov. Deretter vurderer vi om vi kan finansiere utviklingen mot en andel av salgsinntektene.',
+    q: 'Hva skjer når løsningen er i drift?',
+    a: 'Vi tilbyr en månedlig avtale for drift og videreutvikling. Vi overvåker løsningen, følger opp feil og prioriterer forbedringer sammen med dere.',
   },
 ];
 ---
 
 <Layout
-  title="Slik jobber vi – tre samarbeidsformer · Okane"
-  description="Sammenlign white-label, utvikling og drift til avtalt pris og partnerskap med inntektsdeling. Se hvordan seniorutviklere og AI-agenter jobber sammen i programvarefabrikken vår."
+  title="Slik jobber vi – utvikling og drift · Okane"
+  description="Se hvordan seniorutviklere og AI-agenter jobber sammen i programvarefabrikken vår."
   breadcrumbs={[{ name: 'Slik jobber vi', path: '/how-we-work' }]}
 >
   <Header ctaLabel="Ta kontakt" ctaHref="/agents/form" ctaEvent="slik-jobber-vi" />
@@ -124,40 +104,6 @@ const faq = [
         <span><b>Færre timer</b> per leveranse</span>
       </div>
       <FactoryHeroArt />
-    </div>
-  </section>
-
-  <section class="block" id="samarbeid">
-    <div class="container">
-      <header class="block__header reveal">
-        <div class="block__sub-wrap">
-          <h2 class="block__title">Hvilken avtale passer dere?</h2>
-          <p class="block__sub">
-            Start med hvem som skal bruke løsningen. Skal dere selge den videre, er neste spørsmål om dere kan bruke et produkt vi allerede har, eller om vi skal utvikle noe nytt sammen.
-          </p>
-        </div>
-      </header>
-
-      <div class="table-wrap reveal">
-        <table class="table">
-          <thead>
-            <tr>
-              <th scope="col"><span class="sr-only">Spørsmål</span></th>
-              {models.map((model) => <th scope="col">{model}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {compare.map((r) => (
-              <tr>
-                <th scope="row">{r.q}</th>
-                {r.answers.map((answer, i) => (
-                  <td><span aria-hidden="true">{models[i]}</span>{answer}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
     </div>
   </section>
 
@@ -232,7 +178,7 @@ const faq = [
 
   <CTA
     title="Hva vil dere bygge?"
-    text="Fortell oss hva dere trenger, og om dere vil ha et tilbud til fastpris eller diskutere et partnerskap."
+    text="Fortell oss hva dere trenger, så avklarer vi sammen hva en første leveranse til fastpris skal omfatte."
     primary={{ label: 'Fortell hva dere vil bygge', href: '/agents/form', event: 'slik-jobber-vi' }}
   />
 
@@ -240,16 +186,6 @@ const faq = [
 </Layout>
 
 <style>
-  .table td span { display: none; }
-  .table thead th { font-size: var(--text-md); font-weight: 600; color: var(--text-primary); }
-  .table tr > :last-child { background: var(--accent-soft-bg); }
-  @media (max-width: 840px) {
-    .table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-    .table, .table tbody, .table tr, .table td, .table th { display: block; }
-    .table tbody th { background: var(--bg-subtle); font-size: var(--text-md); }
-    .table td span { display: block; font-weight: 700; color: var(--text-link); margin-bottom: var(--space-1); }
-  }
-
   /* Section headers: the title takes a third, the text the other two thirds */
   .block__sub-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .block__sub { max-width: 46em; font-size: var(--text-lg); }
