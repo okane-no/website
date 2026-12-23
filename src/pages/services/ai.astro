@@ -129,13 +129,16 @@ const faq = [
       </div>
     </section>
     <section class="block agents" id="agenter">
+      <div class="container">
+        <h2 class="block__title">Hva kan dere overlate til en AI-agent?</h2>
+        <p class="hero__sub">En agent kan hente opplysninger, sammenligne dokumenter og gjøre en sak klar til godkjenning. Dere bestemmer når den skal stoppe og hva dere vil kontrollere selv.</p>
+      </div>
       <div class="container split">
         <div>
-          <div class="eyebrow">AI-agenter</div>
-          <h2 class="block__title">Bruk tiden på avvikene</h2>
-          <p>En AI-agent kan sammenligne hver faktura med bestillingen og sende avvik til innkjøperen. Da slipper teamet å lete frem og kontrollere alle varelinjene for hånd.</p>
-          <p>Dere bestemmer hva agenten får gjøre selv. Prøv de to fakturaene og se hvordan et frakttillegg endrer hvem som må følge opp.</p>
-          <a href="/how-we-work">Se hvordan vi selv bruker AI-agenter →</a>
+          <div class="eyebrow">Fakturakontroll</div>
+          <h3>Bruk tiden på avvikene</h3>
+          <p>Når en faktura kommer inn, sjekker agenten varelinjene mot bestillingen. Hvis leverandøren har lagt til frakt, får innkjøperen se beløpet og begge dokumentene.</p>
+          <p>Bytt mellom fakturaene og se når agenten ber om hjelp.</p>
         </div>
         <aside class="demo" aria-label="Interaktivt eksempel på fakturakontroll">
           <div class="eyebrow"><Icon name="tabler:receipt" size={21} /> Eksempel på fakturakontroll</div>
@@ -163,15 +166,13 @@ const faq = [
           </div>
         </aside>
       </div>
-    </section>
 
-    <section class="block proof-section" id="prinsipper">
-      <div class="container split">
+      <div class="container split" id="prinsipper">
         <div>
-          <div class="eyebrow">Brage · Rapportering til Altinn</div>
-          <h2 class="block__title">Hvor kommer tallene fra?</h2>
-          <p>Når Brage fyller ut aksjonærregisteroppgaven, kan dere åpne kilden ved hvert felt og kontrollere tallet mot aksjeeierboken. Mangler det dokumentasjon, lar Brage feltet stå tomt.</p>
-          <p>Dere ser hva agenten har gjort, retter eventuelle feil og godkjenner før noe sendes inn.</p>
+          <div class="eyebrow">Rapportering til Altinn</div>
+          <h3>Hvor kommer tallene fra?</h3>
+          <p>En faktura kan dere sjekke mot en bestilling. Men hvordan sjekker dere et skjema med tall fra flere dokumenter?</p>
+          <p>Brage, AI-agenten vår for Altinn, viser kilden ved hvert felt. Når Brage fyller ut aksjonærregisteroppgaven, kan dere åpne aksjeeierboken rett fra feltet «Antall aksjer» og sjekke tallene før dere godkjenner.</p>
           <a href="/agents/brage" data-umami-event="nav-product" data-umami-event-location="ai-transformasjon" data-umami-event-label="brage">Se hvordan Brage fungerer →</a>
         </div>
         <figure class="preview__body--shot">
@@ -194,9 +195,9 @@ const faq = [
 
 <style>
   .split { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 7%; }
-  .agents .split > div p { margin: 18px 0; font-size: var(--text-lg); color: var(--text-secondary); line-height: 1.55; }
+  .agents .split > div p { margin-top: 14px; color: var(--text-secondary); line-height: 1.6; }
   a { font-weight: 600; }
-  article a, .proof-section a { display: inline-flex; align-items: center; min-height: 44px; }
+  article a, .agents a { display: inline-flex; align-items: center; min-height: 44px; }
   .demo { background: var(--bg-canvas); color: var(--text-primary); padding: clamp(20px, 3vw, 36px); border-radius: 18px; box-shadow: var(--shadow-xl); }
   .eyebrow, strong { display: flex; align-items: center; gap: 8px; color: var(--text-link); font-weight: 600; }
   .eyebrow { font-size: var(--text-md); }
@@ -222,20 +223,23 @@ const faq = [
   article :global(svg) { color: var(--text-link); }
   article .measure { font-weight: 600; color: var(--text-primary); margin-top: auto; }
   h3 { font-weight: 700; font-size: var(--text-lg); line-height: 1.25; }
-  article p, .proof-section p { color: var(--text-secondary); line-height: 1.6; }
+  article p { color: var(--text-secondary); line-height: 1.6; }
   .rollout .split { align-items: start; }
   .rollout h2 { margin: 15px 0 22px; }
   .rollout p { color: var(--text-secondary); line-height: 1.6; margin-top: 8px; }
   .rollout h3 { border-top: 1px solid var(--border-default); padding-top: 16px; }
   .rollout p + h3 { margin-top: 24px; }
-  .agents h2 { margin-top: 16px; }
   .agents { background: var(--bg-subtle); }
-  .proof-section .split { grid-template-columns: 2fr 3fr; }
-  .proof-section h2 { margin-block: 14px 20px; }
-  .proof-section p { margin-bottom: 14px; }
+  .agents .hero__sub { margin-top: 18px; max-width: 48em; }
+  .agents .split { margin-top: clamp(32px, 4vw, 60px); }
+  .agents h3 { margin-top: 10px; font-size: clamp(1.6rem, 3vw, 2.375rem); letter-spacing: var(--tracking-tight); line-height: 1.12; }
+  .agents a { margin-top: 12px; }
+  #prinsipper { scroll-margin-top: 70px; }
+  #prinsipper::before { content: ""; grid-column: 1 / -1; border-top: 1px solid var(--border-default); }
+  .agents #prinsipper { row-gap: clamp(32px, 4vw, 60px); }
   figure img { border-radius: 12px; border: 1px solid var(--border-default); box-shadow: var(--shadow-lg); }
   @media (max-width: 880px) {
-    .split, .proof-section .split, .examples { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .split, .examples { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     article { gap: 10px; padding-top: 18px; }
     .examples { gap: 20px; }
   }
