@@ -2,6 +2,7 @@
 cover: ../../assets/blog/altinn-messages-many-companies.webp
 coverAlt: 'Brev fra tre virksomheter samles i én innboks.'
 title: 'Altinn-meldinger for mange selskaper: slik slipper dere å logge inn i hver innboks'
+seoTitle: 'Hent Altinn-meldinger for flere selskaper automatisk'
 description: 'Regnskapsbyråer, inkassoselskaper og konsern får brev fra etatene i én Altinn-innboks per selskap. Slik henter dere meldingene automatisk og leverer dem der dere jobber.'
 date: 2026-11-04
 tag: 'Altinn'
