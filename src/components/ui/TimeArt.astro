@@ -1,0 +1,47 @@
+<svg viewBox="0 0 460 320" fill="none" stroke="#102f25" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <ellipse cx="228" cy="287" rx="174" ry="10" fill="var(--text-link)" opacity=".14" stroke="none" />
+
+  <!-- A stack of tasks behind the clock -->
+  <g transform="rotate(11 305 145)">
+    <rect x="229" y="49" width="154" height="196" rx="14" fill="#76b598" />
+    <rect x="218" y="39" width="154" height="196" rx="14" fill="#fcfff8" />
+    <path d="M243 67h68" stroke-width="7" />
+    {[93, 133, 173].map(y => (
+      <g transform={`translate(242 ${y})`}>
+        <rect width="19" height="19" rx="4" fill="#cff5ac" stroke-width="3" />
+        <path d="m5 9 4 4 12-15" stroke-width="3" />
+        <path d="M36 5h68M36 15h44" stroke="#76978a" />
+      </g>
+    ))}
+  </g>
+
+  <!-- Clock case, dial and hands -->
+  <circle cx="185" cy="179" r="110" fill="#164937" />
+  <circle cx="169" cy="179" r="110" fill="#93d8b1" />
+  <circle cx="169" cy="179" r="94" fill="#fcfff8" />
+  <g transform="translate(169 179)">
+    {Array.from({length: 12}, (_, i) => (
+      <path transform={`rotate(${30 * i})`} d={i % 3 ? 'M0 -80v6' : 'M0 -80v12'} />
+    ))}
+    <path d="M-37 -24 0 0 46 -45" stroke-width="10" />
+    <path d="M-9 -16 29 53" stroke="#e6743d" stroke-width="3" />
+    <circle r="9" fill="#cff5ac" />
+  </g>
+
+  <g transform="rotate(-9 318 243)">
+    <rect x="252" y="218" width="138" height="62" rx="31" fill="#102f25" />
+    <rect x="248" y="212" width="138" height="62" rx="31" fill="#cff5ac" />
+    <path d="m271 242 9 9 17-19M313 243h50" stroke-width="6" />
+  </g>
+  <g stroke="var(--text-link)" stroke-width="3">
+    <path d="M81 43 95 61M56 70l21 7M113 30l2 18" />
+    <path d="M413 120q0 21-18 21 18 0 18 21 0-21 18-21-18 0-18-21ZM35 206q0 14-12 14 12 0 12 14 0-14 12-14-12 0-12-14Z" fill="var(--text-link)" />
+  </g>
+</svg>
+
+<style>
+  svg { width: min(100%, 440px); height: auto; justify-self: center; }
+  @media (max-width: 760px) {
+    svg { width: min(100%, 200px); }
+  }
+</style>

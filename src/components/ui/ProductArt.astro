@@ -1,0 +1,86 @@
+---
+const ink = '#092f26';
+---
+<svg viewBox="0 0 580 444" fill="none" stroke={ink} stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <defs>
+    <pattern id="product-grid" width="44" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 11 22 0 44 11 22 22Z" stroke="#a7ecc0" stroke-width="1" opacity=".18"/>
+      <circle cx="22" r="2" fill="#b6f1bf" stroke="none"/>
+    </pattern>
+    <radialGradient id="grid-fade">
+      <stop offset=".4" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="floor"><ellipse cx="290" cy="286" rx="316" ry="172" fill="url(#grid-fade)"/></mask>
+    <linearGradient id="panel" x2=".8" y2="1">
+      <stop stop-color="#fffef2"/><stop offset="1" stop-color="#d9f6d3"/>
+    </linearGradient>
+  </defs>
+  <rect width="580" height="444" fill="url(#product-grid)" mask="url(#floor)" stroke="none"/>
+  <g stroke="#bdf9ba">
+    <path d="M32 259 290 130 548 259 290 388Z" stroke-dasharray="3 9" opacity=".55"/>
+    <path d="M135 106v12m-6 -6h12M504 137v18m-9 -9h18M62 204v12m-6 -6h12M396 36v12m-6 -6h12"/>
+    <path d="M86 164q14 -1 15 -17 1 16 15 17 -14 1 -15 17 -1 -16 -15 -17Z" fill="#c6efb6"/>
+  </g>
+  <!-- A shared base for the editor, browser and phone. -->
+  <path d="M64 291 286 180 516 295 294 406Z" fill="#061f1a" opacity=".36" stroke="none"/>
+  <path d="M64 261v21l230 115 222 -111v-21" fill="#5caf89"/>
+  <path d="M294 376v21l222 -111v-21" fill="#2a7359"/>
+  <path d="M64 261 286 150 516 265 294 376Z" fill="#a4dcb1"/>
+  <path d="M99 261 286 168 481 265 294 358Z" stroke="#417b5c" stroke-dasharray="5 6" stroke-width="1.5"/>
+  <path d="M242 361l5 2.5m8 4 5 2.5m8 4 5 2.5" stroke-width="4"/>
+  <path d="M319 374l40 -20" stroke="#b8ffbb" stroke-width="4"/>
+  <path d="M167 241l88 44 191 -94 -92 -47Z" fill="#134f3a" opacity=".28" stroke="none"/>
+
+  <g transform="matrix(1 -.38 0 1 168 121)">
+    <rect x="-9" y="-6" width="273" height="207" rx="13" fill="#5caf89"/>
+    <rect width="273" height="207" rx="13" fill="url(#panel)"/>
+    <path d="M0 31H273M62 31V206"/>
+    {['#ffba74','#ffdf95','#74c28a'].map((fill,i) => <circle cx={16+i*14} cy="16" r="4" fill={fill} stroke-width="1.3"/>)}
+    <path d="M79 16h157" stroke="#bbd9bf" stroke-width="8"/>
+    <path d="M14 51h31M14 69h23M14 87h28M14 105h19" stroke="#528061" stroke-width="6"/>
+    <path d="M80 53h65" stroke-width="8"/>
+    <rect x="78" y="72" width="175" height="79" rx="7" fill="#bfe9b9"/>
+    <path class="chart" pathLength="1" d="M91 133l28 -24 24 10 29 -29 25 12 38 -16" stroke="#247454" stroke-width="4"/>
+    <circle cx="235" cy="86" r="6" fill="#ffcf71"/>
+    <path d="M81 168h66m-66 15h41" stroke="#81af91" stroke-width="6"/>
+    <rect x="182" y="163" width="71" height="25" rx="6" fill="#276c50"/>
+    <path d="M202 175h31" stroke="#ddffd2" stroke-width="4"/>
+  </g>
+
+  <g transform="matrix(1 .37 0 1 36 202)">
+    <rect x="7" y="-5" width="158" height="115" rx="10" fill="#80c79b"/>
+    <rect width="158" height="115" rx="10" fill="#123f33"/>
+    <path d="M1 24h156" stroke="#78b292" stroke-width="1.5"/>
+    <path d="M15 12h1m9 0h1m9 0h1" stroke="#ffe199" stroke-width="5"/>
+    <path d="M17 42h20m10 0h44M32 74h28M17 90h12" stroke="#ffcd7c" stroke-width="6"/>
+    <path d="M32 58h33m11 0h52M71 74h37M41 90h40" stroke="#b9f4c1" stroke-width="6"/>
+    <path class="caret" d="M91 84v12" stroke="#fff" stroke-width="3"/>
+  </g>
+
+  <g transform="matrix(1 -.39 0 1 419 226)">
+    <rect x="-7" y="-5" width="105" height="169" rx="15" fill="#569675"/>
+    <rect width="105" height="169" rx="15" fill="#f8fff2"/>
+    <path d="M42 10h21M37 158h31" stroke-width="4"/>
+    <circle cx="52" cy="64" r="30" fill="#c6efb6"/>
+    <path d="M39 64l9 9 18 -19" stroke-width="6"/>
+    <path d="M24 109h56m-43 12h30" stroke="#81af91" stroke-width="5"/>
+    <rect x="18" y="134" width="69" height="11" rx="5" fill="#276c50" stroke="none"/>
+  </g>
+  <g class="pointer">
+    <path d="M318 211l18 73 15 -23 21 25 15 -13 -22 -25 27 -9Z" fill="#ffcb72" stroke-width="3.5"/>
+    <path d="M308 199l-12 -13m21 4 1 -14m-19 37 -16 1" stroke="#ffda8b" stroke-width="4"/>
+  </g>
+</svg>
+<style>
+  svg { width: 100%; max-width: 580px; height: auto; margin: auto; }
+  @media (max-width: 880px) { svg { max-width: 430px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .pointer { animation: point 4s ease-in-out infinite; }
+    .chart { stroke-dasharray: 1; animation: trace 1.4s ease-out; }
+    .caret { animation: blink 1.4s steps(1) infinite; }
+  }
+  @keyframes point { 50% { transform: translate(6px, 9px); } }
+  @keyframes trace { from { stroke-dashoffset: 1; } }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>

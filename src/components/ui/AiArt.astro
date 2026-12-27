@@ -1,0 +1,58 @@
+---
+const sources = [
+  { y: 63, icon: 'M-20 -14H20V14H-20ZM-20 -14L0 2 20 -14' },
+  { y: 179, icon: 'M-15 -20H5L15 -10V20H-15ZM5 -20V-10H15M-7 -1H7M-7 7H3' },
+  { y: 295, icon: 'M-18 -17H18V17H-18ZM-18 -6H18M-18 5H18M-6 -6V17' },
+];
+---
+<svg viewBox="0 0 560 360" fill="none" stroke="#123e31" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <defs>
+    <pattern id="ai-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.2" fill="var(--text-link)" opacity=".22" stroke="none"/>
+    </pattern>
+  </defs>
+  <ellipse cx="277" cy="179" rx="274" ry="176" fill="url(#ai-dots)" stroke="none"/>
+  {sources.map(({y, icon}) => (
+    <g>
+      <path class="flow" d={`M86 ${y}H110Q138 ${y} 138 ${y+(179-y)*.25}V${179+(y-179)*.25}Q138 179 166 179H220`} />
+      <g transform={`translate(52 ${y})`}>
+        <rect x="-38" y="-32" width="76" height="76" rx="14" fill="#7db899"/>
+        <rect x="-38" y="-38" width="76" height="76" rx="14" fill="#f9fff5"/>
+        <path d={icon} stroke-width="3"/>
+      </g>
+    </g>
+  ))}
+  <path class="flow" d="M285 179H400"/>
+  <g transform="translate(229 179)">
+    <path d="M-70 0v13L0 55l70 -42V0" fill="#519574"/>
+    <path d="M-70 0 0 -42 70 0 0 42Z" fill="#d4f5cb"/>
+    <path d="M-70 -22v13L0 33l70 -42v-13" fill="#87caa3"/>
+    <path d="M-70 -22 0 -64 70 -22 0 20Z" fill="#f4fff0"/>
+    <path d="M0 -108Q3 -66 36 -61Q3 -56 0 -14Q-3 -56 -36 -61Q-3 -66 0 -108Z" fill="#ffd17c"/>
+    <path d="M36 -111v22m-11 -11h22M-47 -91v12m-6 -6h12" stroke="var(--text-link)" stroke-width="3"/>
+  </g>
+  <g transform="translate(344 73) rotate(-5)">
+    <rect x="-5" y="7" width="184" height="230" rx="14" fill="#78b996"/>
+    <rect width="184" height="230" rx="14" fill="#fcfff8"/>
+    <path d="M0 37V14Q0 0 14 0H170Q184 0 184 14V37Z" fill="#226249"/>
+    <path d="M17 19h1m12 0h1m12 0h1" stroke="#c6efb6" stroke-width="6"/>
+    <path d="M20 60h76" stroke-width="8"/>
+    {[83,126,169].map((y,i) => (
+      <g transform={`translate(18 ${y})`}>
+        <rect width="26" height="26" rx="6" fill={i === 2 ? '#ffdc94' : '#c6efb6'}/>
+        <path d={i === 2 ? 'M13 6v8M13 20v.2' : 'M6 13l5 5 10 -11'} stroke-width="3"/>
+        <path d="M40 7h86M40 19h49" stroke="#719e86" stroke-width="5"/>
+      </g>
+    ))}
+    <path d="M133 181l13 59 13 -17 18 20 12 -11 -19 -20 22 -8Z" fill="#ffd17c"/>
+  </g>
+</svg>
+<style>
+  svg { display: block; width: 100%; max-width: 540px; margin: auto; }
+  .flow { stroke: var(--text-link); stroke-width: 3; stroke-dasharray: 5 10; }
+  @media (max-width: 880px) { svg { max-width: 380px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .flow { animation: flow 2.4s linear infinite; }
+  }
+  @keyframes flow { to { stroke-dashoffset: -60; } }
+</style>

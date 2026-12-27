@@ -1,0 +1,62 @@
+---
+// Adjustable illustrative inputs. No data leaves the browser.
+const fields = [
+  { label: 'Saker per uke', value: 120, max: 1000000 },
+  { label: 'Minutter per sak i dag', value: 15, max: 1440 },
+  { label: 'Minutter med AI, inkludert kontroll', value: 10, max: 1440 },
+];
+---
+<section class="estimate" id="regnestykke">
+  <div class="container">
+    <div>
+      <h2 class="block__title">Hvor mye tid kan dere frigjøre?</h2>
+      <p>Start med én oppgave, for eksempel å svare på en kundehenvendelse. Ta med tiden dere bruker på å sjekke kilder og rette forslag fra AI.</p>
+      <p>Tallene er et regneeksempel. Bytt dem ut med deres egne for å se forskjellen.</p>
+    </div>
+    <fieldset>
+      <legend class="sr-only">Beregn endring i ukentlig tidsbruk</legend>
+      {fields.map(({label, value, max}) => (
+        <label>{label}<input type="number" min="0" max={max} value={value} required inputmode="numeric" /></label>
+      ))}
+      <output aria-live="polite">10 timer frigjort per uke</output>
+    </fieldset>
+  </div>
+</section>
+
+<script>
+  const estimate = document.querySelector<HTMLFieldSetElement>('.estimate fieldset');
+  if (estimate) {
+    const inputs = Array.from(estimate.querySelectorAll('input'));
+    const output = estimate.querySelector('output')!;
+    const format = new Intl.NumberFormat('nb-NO', { maximumFractionDigits: 1 });
+    const calculate = () => {
+      if (inputs.some(input => !input.validity.valid)) {
+        output.value = 'Sjekk at alle feltene har gyldige heltall.';
+        return;
+      }
+      const [cases, before, after] = inputs.map(input => input.valueAsNumber);
+      const minutes = cases * (before - after);
+      const total = Math.abs(minutes);
+      const amount = total < 60
+        ? `${total} ${total === 1 ? 'minutt' : 'minutter'}`
+        : `${format.format(total / 60)} ${total === 60 ? 'time' : 'timer'}`;
+      output.value = minutes === 0 ? 'Uendret tidsbruk' : `${amount} ${minutes > 0 ? 'frigjort' : 'ekstra'} per uke`;
+    };
+    estimate.addEventListener('input', calculate);
+    calculate();
+  }
+</script>
+
+<style>
+  .estimate { background: #0b3025; color: #fbfcfa; padding-block: clamp(42px, 6vw, 80px); scroll-margin-top: 70px; }
+  .container { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 9%; }
+  h2 { color: inherit; }
+  p { margin-top: 18px; color: #d9e7de; line-height: 1.55; font-size: var(--text-lg); }
+  p + p { font-size: var(--text-sm); }
+  fieldset { min-width: 0; }
+  label { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ffffff38; }
+  input { width: 7em; min-height: 44px; border-radius: 6px; padding: 8px; background: #f4faf3; color: #102b20; text-align: right; font-weight: 600; font-size: 16px; }
+  input:focus-visible { outline: 3px solid #ffce78; outline-offset: 2px; }
+  output { display: block; margin-top: 22px; font-weight: 700; font-size: var(--type-card); color: #c6efb6; }
+  @media (max-width: 880px) { .container { grid-template-columns: minmax(0,1fr); gap: 20px; } }
+</style>

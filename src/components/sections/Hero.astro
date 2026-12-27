@@ -1,30 +1,50 @@
 ---
-import HeroArt from '~/components/ui/HeroArt.astro';
+import ProductArt from '~/components/ui/ProductArt.astro';
 ---
 
-<section class="hero">
-  <div class="container hero-grid">
+<section class="intro">
+  <div class="container">
     <div>
-      <h1 class="hero__headline">
-        <span>Agenten gjør grovarbeidet.</span><br>
-        <em>Fagfolkene tar beslutningene.</em>
-      </h1>
-
-      <p class="hero__sub">
-        Vi bygger og drifter AI-agenter som tar rutinearbeidet, så dere får tid til det som krever faglig skjønn. Dere bestemmer hvor mye agenten gjør på egen hånd.
-      </p>
-
-      <div class="hero__cta">
-        <a href="/agents/form" class="btn btn--primary btn--lg" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="automatisering">Fortell hva dere vil automatisere</a>
-      </div>
-
-      <div class="hero__meta">
-        <span><b>Kjørende agent</b> første uke</span>
-        <span><b>I deres sky</b> eller på egne servere</span>
-        <span><b>Språkmodeller</b> i Norge</span>
+      <h1>Vi gjør forretningsmuligheter <em>til digitale produkter.</em></h1>
+      <p>Vi hjelper virksomheter med å utvikle nye produkter, automatisere arbeidsprosesser og skape digitale tjenester. Fra første idé til lansering, drift og videreutvikling.</p>
+      <div class="actions">
+        <a class="btn btn--lg" href="#tjenester" data-umami-event="cta-click" data-umami-event-location="hero" data-umami-event-label="tjenester">Utforsk mulighetene</a>
+        <a href="/projects">Se hva vi har bygget ↗</a>
       </div>
     </div>
-
-    <HeroArt />
+    <ProductArt />
   </div>
 </section>
+
+<style>
+  .intro {
+    background: radial-gradient(ellipse at 85% 85%, #235b45, transparent 58%), #0b2b22;
+    color: #fbfcfa;
+    padding-block: clamp(48px, 6vw, 96px);
+  }
+  .container { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; }
+  h1 { text-wrap: balance; font-size: clamp(38px, 4.45vw, 57px); line-height: 1.04; letter-spacing: -.05em; font-weight: 650; }
+  em { color: #c6efb6; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.045em; font-size: 1.08em; }
+  p { margin-top: 26px; max-width: 28em; font-size: var(--type-lede); line-height: 1.55; color: #d9e7de; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 26px; margin-top: 36px; }
+  a { color: inherit; font-weight: 600; }
+  .btn { background: #c6efb6; color: #0b2b22; border-radius: 8px; }
+  .btn:hover { background: #ddffd0; }
+  @media (max-width: 880px) {
+    .intro { padding-block: 36px 24px; }
+    .container { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    h1 { font-size: clamp(28px, 8.5vw, 60px); overflow-wrap: anywhere; }
+    p { margin-top: 18px; line-height: 1.5; max-width: 36em; }
+    .actions { margin-top: 22px; gap: 4px 18px; }
+    .actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  }
+  @media (max-width: 560px) {
+    p { font-size: var(--text-base); }
+    .actions a { font-size: var(--text-sm); }
+    .btn { padding-inline: 14px; }
+  }
+  @media (max-width: 385px) {
+    .actions a { width: 100%; }
+    .container { gap: 12px; }
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+import CTA from '~/components/sections/CTA.astro';
+
+const services = [
+  { name: 'Produktutvikling', icon: 'app-window', href: '/services/software', text: 'Lanser en digital tjeneste eller bygg et internt verktøy til fastpris.' },
+  { name: 'AI-transformasjon', icon: 'file-search', href: '/services/ai', text: 'Test hvor mye tid AI kan spare på saker dere behandler hver dag.' },
+  { name: 'Integrasjoner', icon: 'arrows-exchange', href: '/integrations', text: 'Registrer opplysningene én gang og la systemene dele dem.' },
+  { name: 'Nettbutikk', icon: 'shopping-bag', href: '/services/ecommerce', text: 'En plattform for norske nettbutikker med innebygd AI, Vipps, Bring og Fiken.' },
+];
+
+---
+
+<Layout
+  title="Tjenester – programvare, AI-transformasjon og integrasjoner · Okane"
+  description="Se hvordan Okane hjelper dere med produktutvikling, AI-transformasjon, integrasjoner og nettbutikker."
+  breadcrumbs={[{ name: 'Tjenester', path: '/services' }]}
+>
+  <Header />
+  <main>
+    <section class="hero">
+      <div class="container intro">
+        <div>
+          <div class="hero__eyebrow">Tjenester</div>
+          <h1 class="hero__headline hero__headline--page">Hva vil dere få til?</h1>
+          <p class="hero__sub">Vi utvikler programvare sammen med norske bedrifter. Dere jobber direkte med utviklerne som bygger løsningen, fra første skisse til daglig drift.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="/contact" data-umami-event="cta-click" data-umami-event-location="services" data-umami-event-label="prosjekt">Fortell om prosjektet</a>
+            <a class="btn btn--secondary btn--lg" href="/projects">Se prosjekter</a>
+          </div>
+        </div>
+        <nav aria-label="Tjenester">
+          {services.map(({name, icon, text, href}) => (
+            <a href={href} data-umami-event="nav-product" data-umami-event-location="services-overview" data-umami-event-label={name}>
+              <span class="symbol"><Icon name={`tabler:${icon}`} size={26} /></span>
+              <span><strong>{name}</strong>{text}</span>
+              <Icon name="tabler:arrow-right" size={22} />
+            </a>
+          ))}
+        </nav>
+      </div>
+    </section>
+
+    <CTA
+      title="Usikker på hva dere trenger?"
+      text="Fortell hva som tar tid i dag eller hva kundene deres spør etter. Vi hjelper dere å finne et sted å starte."
+      primary={{label: 'Ta kontakt', href: '/contact', event: 'prosjekt'}}
+      secondary={{label: 'Slik jobber vi →', href: '/how-we-work', event: 'slik-jobber-vi'}}
+    />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .intro { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 96px); }
+  .hero__sub { max-width: 29em; }
+  nav { border-bottom: 1px solid var(--border-default); }
+  nav a {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+    padding: 22px 0; border-top: 1px solid var(--border-default);
+    font-size: var(--text-base); font-weight: 400; color: var(--text-secondary); line-height: 1.45;
+  }
+  .symbol, .stage span { display: grid; place-items: center; border-radius: 50%; }
+  .symbol { width: 52px; height: 52px; background: var(--bg-canvas); color: var(--text-link); }
+  strong { font-size: var(--text-xl); letter-spacing: var(--tracking-tight); line-height: 1.2; }
+  strong { display: block; margin-bottom: 5px; color: var(--text-primary); }
+  nav a:is(:hover, :focus-visible) { text-decoration: none; }
+  nav a:is(:hover, :focus-visible) strong { color: var(--text-link); text-decoration: underline; text-underline-offset: 4px; }
+  nav a:is(:hover, :focus-visible) .symbol { color: var(--accent-fg); background: var(--accent-bg); }
+  @media (max-width: 1000px) {
+    .intro { grid-template-columns: 1fr; }
+    .hero__sub { max-width: 38em; }
+  }
+  @media (max-width: 560px) {
+    nav a { padding: 18px 0; gap: 10px; font-size: var(--text-sm); }
+    strong { font-size: var(--text-md); }
+    .symbol { width: 38px; height: 38px; align-self: start; }
+    .symbol :global(svg) { width: 21px; }
+    .hero__cta { margin-top: 24px; }
+    .hero__cta a { flex-grow: 1; }
+  }
+</style>

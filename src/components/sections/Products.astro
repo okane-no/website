@@ -5,7 +5,7 @@ import skjema from '~/assets/produkter/brage/skjema.webp';
 
 <section class="block" id="produkter">
   <div class="container">
-    <div class="spotlight reveal">
+    <div class="spotlight">
       <div class="spotlight__text">
         <h2 class="block__title">Brage fyller ut<br>Altinn-skjemaene.</h2>
         <p class="block__sub">
@@ -20,7 +20,7 @@ import skjema from '~/assets/produkter/brage/skjema.webp';
 
         <div class="spotlight__cta">
           <a href="/agents/brage" class="btn btn--primary btn--lg" data-umami-event="nav-product" data-umami-event-location="spotlight" data-umami-event-label="brage">Se Brage</a>
-          <a href="/agents/form" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="spotlight" data-umami-event-label="din-agent">Din egen agent?</a>
+          <a href="/contact" class="btn btn--secondary btn--lg" data-umami-event="cta-click" data-umami-event-location="spotlight" data-umami-event-label="din-agent">Din egen agent?</a>
         </div>
       </div>
 
@@ -32,7 +32,8 @@ import skjema from '~/assets/produkter/brage/skjema.webp';
         <div class="preview__body preview__body--shot">
           <Image
             src={skjema}
-            alt="Et utkast til aksjonærregisteroppgaven i Brage: feltene er fylt ut med kilde til hvert, kontrollene er bestått, og agenten forklarer hva den har gjort i et panel til høyre"
+            alt="Brage viser aksjekapital og antall aksjer i aksjonærregisteroppgaven for Eksempel AS. Agenten oppsummerer endringene i aksjeeierboken."
+            loading="eager"
             widths={[640, 960, 1400, 2000]}
             sizes="(max-width: 880px) 100vw, 640px"
           />
@@ -41,3 +42,15 @@ import skjema from '~/assets/produkter/brage/skjema.webp';
     </div>
   </div>
 </section>
+
+<style>
+  #produkter { padding-block: clamp(28px, 4vw, 64px); background: var(--accent-soft-bg); }
+  .spotlight { border: none; padding: 0; }
+  .spotlight__shot { box-shadow: var(--shadow-xl); }
+  @media (max-width: 880px) {
+    .spotlight__text { display: contents; }
+    .spotlight { gap: var(--space-5); }
+    .spotlight__shot { grid-row: 3; }
+    .spotlight__points, .spotlight__cta, .spotlight__text .block__sub { margin: 0; }
+  }
+</style>
