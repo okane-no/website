@@ -2,6 +2,7 @@
 cover: ../../assets/blog/rf-1086-shareholder-register.webp
 coverAlt: 'En åpen aksjeeierbok med oversikt over eierandeler og et kontrollert skjema.'
 title: 'Aksjonærregisteroppgaven for 2026: slik fyller dere den ut fra dokumentene dere har'
+seoTitle: 'Aksjonærregisteroppgaven 2026 (RF-1086) – slik gjør dere'
 description: 'Fristen er 31. januar 2027. Hva RF-1086 spør om, hvilke dokumenter tallene kommer fra, feilene som går igjen, og hvordan et system kan sende den inn for dere.'
 date: 2026-11-27
 tag: 'Altinn-skjema'

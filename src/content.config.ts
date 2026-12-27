@@ -7,6 +7,7 @@ const blog = defineCollection({
     cover: image(),
     coverAlt: z.string(),
     title: z.string(),
+    seoTitle: z.string().optional(),
     description: z.string(),
     date: z.coerce.date(),
     tag: z.string().optional(),

@@ -4,8 +4,9 @@ import '~/styles/global.css';
 interface Props {
   title?: string;
   description?: string;
-  // Share image under public/, 1200×630
-  image?: string;
+  // Public 1200×630 card or an imported image with its own dimensions
+  image?: string | ImageMetadata;
+  article?: { headline: string; published: string; section?: string };
   imageAlt?: string;
   // Structured data for this page, added to the organisation's own
   schema?: Record<string, unknown>[];
@@ -20,6 +21,7 @@ const {
   description = 'Vi utvikler programvare til fastpris og tilbyr en månedlig avtale for drift og videreutvikling.',
   image = '/og/okane.png',
   imageAlt = 'Okane: Agenten gjør grovarbeidet. Fagfolkene tar beslutningene. AI-agenter for norsk fagarbeid.',
+  article,
   schema = [],
   noindex = false,
   breadcrumbs = [],
@@ -27,7 +29,8 @@ const {
 
 // Pages are served without a trailing slash (nginx redirects to that form), so the canonical matches the URL that answers
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
-const imageUrl = new URL(image, Astro.site);
+const card = typeof image === 'string' ? { src: image, width: 1200, height: 630 } : image;
+const imageUrl = new URL(card.src, Astro.site);
 
 // Who Okane is, on every page, so search engines and AI answers can tie the site to the registered company
 const organisation = {
@@ -52,6 +55,22 @@ const trail = breadcrumbs.length
     }]
   : [];
 const graph = { '@context': 'https://schema.org', '@graph': [organisation, website, ...schema, ...trail] };
+if (article) {
+  graph['@graph'].push({
+    '@type': 'BlogPosting',
+    '@id': canonical.href + '#article',
+    mainEntityOfPage: canonical.href,
+    isPartOf: { '@id': new URL('/blog#blog', Astro.site).href },
+    headline: article.headline,
+    description,
+    image: imageUrl.href,
+    datePublished: article.published,
+    articleSection: article.section,
+    inLanguage: website.inLanguage,
+    author: { '@id': organisation['@id'] },
+    publisher: { '@id': organisation['@id'] },
+  });
+}
 ---
 
 <!doctype html>
@@ -62,18 +81,20 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, websi
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    {article && <meta property="article:published_time" content={article.published} />}
+    {article?.section && <meta property="article:section" content={article.section} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="nb_NO" />
     <meta property="og:site_name" content="Okane" />
     <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={card.width} />
+    <meta property="og:image:height" content={card.height} />
     <meta property="og:image:alt" content={imageAlt} />
 
     <!-- Twitter Card -->
@@ -83,7 +104,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, websi
     <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
 
     <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />

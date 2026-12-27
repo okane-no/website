@@ -16,7 +16,7 @@ const examples = products.filter(product => product.id !== featured.id);
 ---
 
 <Layout
-  title="Produktutvikling – fra idé til drift · Okane"
+  title="Digital produktutvikling til fastpris · Okane"
   description={description}
   breadcrumbs={[{ name: 'Tjenester', path: '/services' }, { name: title, path }]}
   schema={[{ '@type': 'Service', name: title, description, url: new URL(path, Astro.site).href, provider: { '@id': 'https://okane.no/#org' } }]}

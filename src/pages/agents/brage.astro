@@ -65,7 +65,7 @@ const questions = [
         </div>
         <figure class="preview__body--shot">
           <Image src={skjema} alt="Brage viser aksjekapital og antall aksjer for Eksempel AS ved siden av agentens oppsummering av aksjeeierboken."
-            widths={[480, 800, 1280, 2000, 2560]} sizes="(max-width: 880px) 94vw, (max-width: 1280px) 50vw, 645px" loading="eager" quality={90} />
+            widths={[480, 800, 1280, 2000, 2560]} sizes="(max-width: 880px) 94vw, (max-width: 1280px) 50vw, 645px" loading="eager" fetchpriority="high" quality={90} />
         </figure>
       </div>
     </section>
@@ -83,6 +83,7 @@ const questions = [
             </li>
           ))}
         </ol>
+        <a class="guide" href="/blog/rf-1086-shareholder-register">Slik fyller dere ut aksjonærregisteroppgaven (RF-1086) →</a>
       </div>
     </section>
 
@@ -107,7 +108,7 @@ const questions = [
             </figure>
           ))}
         </div>
-        <a class="private" href="/agents/brage/private-ai">Slik søker Brage i egne dokumenter →</a>
+        <a class="guide" href="/agents/brage/private-ai">Slik søker Brage i egne dokumenter →</a>
       </div>
     </section>
     <Zoom />
@@ -144,7 +145,7 @@ const questions = [
   .tour:has(input[value="0"]:checked) figure:nth-of-type(1),
   .tour:has(input[value="1"]:checked) figure:nth-of-type(2),
   .tour:has(input[value="2"]:checked) figure:nth-of-type(3) { display: block; }
-  .private { display: inline-block; margin-top: 28px; font-weight: 600; }
+  .guide { display: inline-block; margin-top: 28px; font-weight: 600; }
   @media (max-width: 880px) {
     .split, .tour, ol { grid-template-columns: minmax(0, 1fr); gap: 26px; }
     h1 { font-size: clamp(30px, 9.5vw, 56px); }

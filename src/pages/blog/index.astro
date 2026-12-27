@@ -10,12 +10,21 @@ const posts = (await getCollection('blog')).sort(
 );
 
 const fmt = (d: Date) =>
-  d.toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' });
+  d.toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <Layout
-  title="Blogg · Okane"
-  description="Om AI-agenter, språkmodeller og drift i norske virksomheter, fra teamet i Okane."
+  title="Blogg om Altinn, AI og programvareutvikling · Okane"
+  description="Les hvordan dere kan hente Altinn-meldinger for flere selskaper, fylle ut aksjonærregisteroppgaven og velge drift for en privat språkmodell."
+  breadcrumbs={[{ name: 'Blogg', path: '/blog' }]}
+  schema={[{
+    '@type': 'Blog',
+    '@id': new URL('/blog#blog', Astro.site).href,
+    url: new URL('/blog', Astro.site).href,
+    name: 'Notater fra verkstedet',
+    publisher: { '@id': 'https://okane.no/#org' },
+    blogPost: posts.map(post => ({ '@id': new URL(`/blog/${post.id}#article`, Astro.site).href })),
+  }]}
   noindex={posts.length === 0}
 >
   <Header />
@@ -36,7 +45,7 @@ const fmt = (d: Date) =>
             <Image src={post.data.cover} alt="" widths={[360, 640, 960, 1280]} sizes="(max-width: 720px) 92vw, 360px" loading={i === 0 ? 'eager' : 'lazy'} />
             <div class="post__body">
               <div class="article__meta">
-                <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+                <time datetime={post.data.date.toISOString().slice(0, 10)}>{fmt(post.data.date)}</time>
                 {post.data.tag && <span class="chip">{post.data.tag}</span>}
               </div>
               <h2>{post.data.title}</h2>
